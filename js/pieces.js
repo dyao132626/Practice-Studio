@@ -1,0 +1,209 @@
+// Multi-Piece Registry for Chopin Études Practice Studio
+// Supports Op. 10, No. 1 (C Major) and Op. 25, No. 11 ("Winter Wind", A Minor)
+
+function buildCombinedExcerpts(singleExcerpts) {
+  return singleExcerpts.slice(0, -1).map((ex, i) => {
+    const next = singleExcerpts[i + 1];
+    return {
+      id: `link-${i + 1}`,
+      index: i,
+      start: ex.start,
+      end: next.end,
+      seamAfter: ex.end,
+      seamBefore: next.start,
+      firstExcerptId: ex.id,
+      secondExcerptId: next.id,
+      section: ex.section === next.section ? ex.section : `${ex.section} → ${next.section}`,
+      label: `Seam m.${ex.end} → m.${next.start}`,
+    };
+  });
+}
+
+// --- Op. 10, No. 1 (C Major) — Rounded Ternary Form (A – B – Retransition – A′ – Coda) ---
+const OP10_NO1_SINGLE = [
+  { id: 'ex-1',  index: 0,  start: 1,  end: 2,  section: 'Section A',    label: 'C major opening' },
+  { id: 'ex-2',  index: 1,  start: 3,  end: 4,  section: 'Section A',    label: 'F / F#dim7' },
+  { id: 'ex-3',  index: 2,  start: 5,  end: 6,  section: 'Section A',    label: 'G – G# – A sequence' },
+  { id: 'ex-4',  index: 3,  start: 7,  end: 8,  section: 'Section A',    label: 'G7 dominant wave' },
+  { id: 'ex-5',  index: 4,  start: 9,  end: 10, section: 'Section A',    label: 'C major second period' },
+  { id: 'ex-6',  index: 5,  start: 11, end: 12, section: 'Section A',    label: 'A7 → Dm transition' },
+  { id: 'ex-7',  index: 6,  start: 13, end: 14, section: 'Section A',    label: 'D minor wave' },
+  { id: 'ex-8',  index: 7,  start: 15, end: 16, section: 'Section A',    label: 'C / G pedal' },
+  { id: 'ex-9',  index: 8,  start: 17, end: 18, section: 'Section A',    label: 'A minor → D7' },
+  { id: 'ex-10', index: 9,  start: 19, end: 20, section: 'Section A',    label: 'D7 → G major' },
+  { id: 'ex-11', index: 10, start: 21, end: 22, section: 'Section A',    label: 'G major → E7' },
+  { id: 'ex-12', index: 11, start: 23, end: 24, section: 'Section A',    label: 'A minor → D7' },
+  { id: 'ex-13', index: 12, start: 25, end: 26, section: 'Section A',    label: 'Cadence in G major (V)' },
+  { id: 'ex-14', index: 13, start: 27, end: 28, section: 'Section B',    label: 'G7 modulation' },
+  { id: 'ex-15', index: 14, start: 29, end: 30, section: 'Section B',    label: 'C7 → F minor (Eb)' },
+  { id: 'ex-16', index: 15, start: 31, end: 32, section: 'Section B',    label: 'F minor → Bb7' },
+  { id: 'ex-17', index: 16, start: 33, end: 34, section: 'Section B',    label: 'Eb7 / Ab crescendo' },
+  { id: 'ex-18', index: 17, start: 35, end: 36, section: 'Section B',    label: 'F#dim7 → G#dim7' },
+  { id: 'ex-19', index: 18, start: 37, end: 38, section: 'Section B',    label: 'E7 → A minor' },
+  { id: 'ex-20', index: 19, start: 39, end: 40, section: 'Section B',    label: 'A minor → D7' },
+  { id: 'ex-21', index: 20, start: 41, end: 44, section: 'Retransition', label: '4-bar sequential crescendo' },
+  { id: 'ex-22', index: 21, start: 45, end: 46, section: 'Retransition', label: 'Forte dominant descent' },
+  { id: 'ex-23', index: 22, start: 47, end: 48, section: 'Retransition', label: 'Dominant G pedal preparation' },
+  { id: 'ex-24', index: 23, start: 49, end: 50, section: 'Section A′',   label: 'C major return' },
+  { id: 'ex-25', index: 24, start: 51, end: 52, section: 'Section A′',   label: 'F / F#dim7' },
+  { id: 'ex-26', index: 25, start: 53, end: 54, section: 'Section A′',   label: 'G – G# – A sequence' },
+  { id: 'ex-27', index: 26, start: 55, end: 56, section: 'Section A′',   label: 'G7 dominant wave' },
+  { id: 'ex-28', index: 27, start: 57, end: 58, section: 'Section A′',   label: 'C major second period' },
+  { id: 'ex-29', index: 28, start: 59, end: 60, section: 'Section A′',   label: 'A7 → Bb7 shift' },
+  { id: 'ex-30', index: 29, start: 61, end: 62, section: 'Section A′',   label: 'D minor wave' },
+  { id: 'ex-31', index: 30, start: 63, end: 64, section: 'Section A′',   label: 'F#dim7 → G7' },
+  { id: 'ex-32', index: 31, start: 65, end: 66, section: 'Section A′',   label: 'E7 → A minor' },
+  { id: 'ex-33', index: 32, start: 67, end: 68, section: 'Section A′',   label: 'D7 → G7' },
+  { id: 'ex-34', index: 33, start: 69, end: 70, section: 'Section A′',   label: 'Crescendo wave' },
+  { id: 'ex-35', index: 34, start: 71, end: 72, section: 'Section A′',   label: 'Pre-coda descent' },
+  { id: 'ex-36', index: 35, start: 73, end: 74, section: 'Coda',         label: 'Coda — tonic C pedal I' },
+  { id: 'ex-37', index: 36, start: 75, end: 76, section: 'Coda',         label: 'Coda — tonic C pedal II' },
+  { id: 'ex-38', index: 37, start: 77, end: 79, section: 'Coda',         label: 'Final arpeggio & fermata' },
+];
+
+// --- Op. 25, No. 11 ("Winter Wind", A Minor) — Introduction – Ternary Form (A – B – B′ – Retransition – A′ – Coda) ---
+// Conservative 1-bar excerpts throughout the dense Allegro con brio (24 sextuplets/bar),
+// pairing only the sparse Lento intro (mm. 1-2, 3-4) and final cadential bars (mm. 93-94, 95-96).
+function buildOp25No11Excerpts() {
+  const list = [];
+  const push = (start, end, section, label) => {
+    const idx = list.length;
+    list.push({ id: `ex-${idx + 1}`, index: idx, start, end, section, label });
+  };
+
+  // Sparse Lento Introduction
+  push(1, 2, 'Introduction', 'Lento — solo lament motif');
+  push(3, 4, 'Introduction', 'Lento — harmonized pp response');
+
+  // Musicological formal divisions of Op. 25, No. 11
+  const sectionFor = (m) => {
+    if (m <= 22) return 'Section A';
+    if (m <= 40) return 'Section B';
+    if (m <= 60) return 'Section B′';
+    if (m <= 68) return 'Retransition';
+    if (m <= 82) return 'Section A′';
+    return 'Coda';
+  };
+
+  const specialLabels = {
+    5:  'Allegro con brio — storm entry',
+    6:  'A minor chromatic cascade',
+    7:  'LH theme continuation',
+    8:  'Dominant E7 turnaround',
+    9:  'Theme repeat — A minor',
+    10: 'Chromatic descent',
+    11: 'High 8va surge (LH treble)',
+    12: 'Cadential fall to C major',
+    13: 'C major theme entry',
+    14: 'C major cascade',
+    15: 'Modulatory shift',
+    16: 'Dominant bridge',
+    17: 'A minor 8va peak',
+    18: 'Chromatic plunge',
+    19: '8va storm crest',
+    20: 'Chromatic resolution',
+    21: 'LH treble clef lift',
+    22: 'Exposition close',
+    23: 'Development — new harmonic wave',
+    31: '8va climax turn',
+    37: 'High chromatic ascent',
+    40: 'LH treble crossover',
+    41: 'Counterpoint transition',
+    42: 'LH treble echo',
+    45: '8va chromatic crest',
+    53: 'Pre-recapitulation surge',
+    60: 'Dominant tension peak',
+    61: 'LH treble shift',
+    64: 'Rapid clef jump',
+    68: 'Dominant preparation (8va)',
+    69: 'Recapitulation — ff storm return',
+    75: 'High 8va surge (LH treble)',
+    81: 'Coda buildup — 8va crest',
+    83: 'Coda — relentless chromatic drive',
+    85: 'LH treble clef ascent',
+    87: 'Plunge back to bass',
+    89: 'Final 8va storm crest',
+    92: 'ff chromatic triplet descent',
+  };
+
+  for (let m = 5; m <= 92; m++) {
+    const sec = sectionFor(m);
+    const lbl = specialLabels[m] || `${sec} · bar ${m}`;
+    push(m, m, sec, lbl);
+  }
+
+  // Final thunderous chords & 4-octave A melodic minor scale
+  push(93, 94, 'Coda', 'fff theme chords');
+  push(95, 96, 'Coda', '4-octave A minor scale & finish');
+
+  return list;
+}
+
+const OP25_NO11_SINGLE = buildOp25No11Excerpts();
+
+export const PIECES = {
+  'chopin-op25-no11': {
+    id: 'chopin-op25-no11',
+    storageKey: 'chopin_op25_no11_practice_v1',
+    shortLabel: 'Op. 25, No. 11',
+    title: 'Op. 25, No. 11',
+    subtitle: 'in A Minor · "Winter Wind"',
+    composer: 'Frédéric Chopin',
+    tempoMarking: 'Allegro con brio',
+    scoreTempo: 138, // half = 69 -> quarter = 138 BPM
+    totalMeasures: 96,
+    kernPath: 'data/op25_no11.krn',
+    excerptUnitLabel: '1-Bar Excerpts',
+    branchTitleLeft: 'SINGLE EXCERPTS · CONSERVATIVE PHRASES',
+    sections: [
+      { value: 'Introduction', label: 'Introduction — Lento (mm. 1–4)' },
+      { value: 'Section A',    label: 'Section A — Main Theme in A Minor (mm. 5–22)' },
+      { value: 'Section B',    label: 'Section B — Modulatory Episode (mm. 23–40)' },
+      { value: 'Section B′',   label: 'Section B′ — LH Sextuplet Counterpoint (mm. 41–60)' },
+      { value: 'Retransition', label: 'Retransition — Dominant Surge (mm. 61–68)' },
+      { value: 'Section A′',   label: 'Section A′ — Return in A Minor (mm. 69–82)' },
+      { value: 'Coda',         label: 'Coda (mm. 83–96)' },
+    ],
+    singleExcerpts: OP25_NO11_SINGLE,
+    combinedExcerpts: buildCombinedExcerpts(OP25_NO11_SINGLE),
+  },
+  'chopin-op10-no1': {
+    id: 'chopin-op10-no1',
+    storageKey: 'chopin_op10_no1_practice_v1',
+    shortLabel: 'Op. 10, No. 1',
+    title: 'Op. 10, No. 1',
+    subtitle: 'in C Major',
+    composer: 'Frédéric Chopin',
+    tempoMarking: 'Allegro',
+    scoreTempo: 176,
+    totalMeasures: 79,
+    kernPath: 'data/op10_no1.krn',
+    excerptUnitLabel: '2-Measure Excerpts',
+    branchTitleLeft: 'SINGLE EXCERPTS · 2-BAR PHRASES',
+    sections: [
+      { value: 'Section A',    label: 'Section A — Opening Periods to V (mm. 1–26)' },
+      { value: 'Section B',    label: 'Section B — Sequential Modulations (mm. 27–40)' },
+      { value: 'Retransition', label: 'Retransition — Dominant Preparation (mm. 41–48)' },
+      { value: 'Section A′',   label: 'Section A′ — Tonic Return (mm. 49–72)' },
+      { value: 'Coda',         label: 'Coda (mm. 73–79)' },
+    ],
+    singleExcerpts: OP10_NO1_SINGLE,
+    combinedExcerpts: buildCombinedExcerpts(OP10_NO1_SINGLE),
+  },
+};
+
+export const DEFAULT_PIECE_ID = 'chopin-op25-no11';
+
+export function formatMeasureRange(start, end) {
+  return start === end ? `m. ${start}` : `mm. ${start}–${end}`;
+}
+
+export function getMeasuresInRange(start, end) {
+  const arr = [];
+  for (let m = start; m <= end; m++) arr.push(m);
+  return arr;
+}
+
+export function findExcerptIndexForMeasure(piece, measureNum) {
+  return piece.singleExcerpts.findIndex((ex) => measureNum >= ex.start && measureNum <= ex.end);
+}

@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chopin Études — Practice Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://verovio-script.humdrum.org/scripts/verovio-toolkit-wasm.js" defer></script>
+</head>
+<body>
+  <!-- Airy Minimalist Pastel Aura & Geometric Wireframe Backdrop -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="wire-circle wire-left"></div>
+    <div class="wire-circle wire-right"></div>
+  </div>
+
+  <!-- =========================================================
+       VIEW 1: FUTURISTIC HERO TITLE SCREEN
+       ========================================================= -->
+  <section class="view active" id="view-hero" aria-label="Piece Overview">
+    <header class="floating-topbar">
+      <div class="brand-chip">
+        <span class="brand-dot"></span>
+        <span>ATELIER · CHOPIN ÉTUDES</span>
+      </div>
+
+      <!-- Minimalist Centered Piece Switcher -->
+      <nav class="piece-switcher" id="pieceSwitcher" aria-label="Select Piece">
+        <button class="piece-pill" data-piece="chopin-op10-no1">Op. 10, No. 1</button>
+        <button class="piece-pill active" data-piece="chopin-op25-no11">Op. 25, No. 11</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="cloud-pill" id="cloudSyncBtn" title="Configure Supabase Cloud Sync">
+          <span class="cloud-dot" id="cloudDot"></span>
+          <span id="cloudStatusText">Cloud Sync</span>
+        </button>
+        <div class="goal-pill" title="Target tempo goal">
+          <span class="goal-pill-label" id="heroGoalLabel">Goal ♩ =</span>
+          <input type="number" id="goalBpmInput" class="goal-pill-input" min="30" max="260" value="138" aria-label="Target Goal BPM" />
+          <span class="goal-pill-unit">BPM</span>
+          <button id="resetGoalBtn" class="pill-reset-btn" hidden title="Reset to score tempo">↺</button>
+        </div>
+        <button class="glass-icon-btn" id="exportBtn" title="Export progress backup">↓</button>
+        <button class="glass-icon-btn" id="importBtn" title="Import progress backup">↑</button>
+        <input type="file" id="importFile" accept=".json" hidden />
+        <button class="glass-icon-btn danger" id="resetBtn" title="Reset all progress">✕</button>
+      </div>
+    </header>
+
+    <div class="hero-center">
+      <button class="hero-card" id="enterMindmapBtn" type="button">
+        <div class="hero-card-glow"></div>
+
+        <div class="hero-ring-container">
+          <svg class="hero-ring" viewBox="0 0 160 160">
+            <defs>
+              <linearGradient id="heroRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f3d285" />
+                <stop offset="55%" stop-color="#56d4c8" />
+                <stop offset="100%" stop-color="#34d399" />
+              </linearGradient>
+            </defs>
+            <circle class="hero-ring-track" cx="80" cy="80" r="68" />
+            <circle class="hero-ring-fill" id="heroRingFill" cx="80" cy="80" r="68" stroke-dasharray="427.26" stroke-dashoffset="427.26" />
+          </svg>
+          <div class="hero-ring-inner">
+            <span class="hero-pct" id="heroPctText">0%</span>
+            <span class="hero-pct-label">MASTERY</span>
+          </div>
+        </div>
+
+        <div class="hero-meta">FRÉDÉRIC CHOPIN · ÉTUDES</div>
+        <h1 class="hero-title" id="heroTitle">Op. 25, No. 11</h1>
+        <p class="hero-subtitle" id="heroSubtitle">in A Minor · "Winter Wind" · <em>Allegro con brio</em> · <span id="heroTempoReadout">♩ = 138</span></p>
+
+        <div class="hero-progress-wrap">
+          <div class="hero-progress-track">
+            <div class="hero-progress-bar" id="heroProgressBar" style="width: 0%"></div>
+          </div>
+          <div class="hero-stats-row">
+            <span id="heroStatBars">0 / 79 bars practiced</span>
+            <span>·</span>
+            <span id="heroStatSeams">0 / 37 fluidity links</span>
+          </div>
+        </div>
+
+        <div class="hero-cta">
+          <span>Explore Practice Map</span>
+          <span class="cta-arrow">→</span>
+        </div>
+      </button>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       VIEW 2: INTERACTIVE PRACTICE MAP OF EXCERPT TYPES
+       ========================================================= -->
+  <section class="view" id="view-mindmap" aria-label="Practice Map">
+    <header class="floating-topbar">
+      <button class="back-pill" id="mindmapBackBtn">← Op. 10, No. 1</button>
+      <div class="view-title-pill">Practice Map</div>
+      <div class="goal-pill compact">
+        <span class="goal-pill-label">Target ♩ =</span>
+        <span class="goal-pill-val" id="mmGoalDisplay">176</span>
+        <span class="goal-pill-unit">BPM</span>
+      </div>
+    </header>
+
+    <div class="mindmap-stage" id="mindmapStage">
+      <!-- Dynamic Glowing SVG Connectors -->
+      <svg class="mindmap-svg" id="mindmapSvg" aria-hidden="true"></svg>
+
+      <div class="mindmap-layout">
+        <!-- Left Column: Single Excerpts -->
+        <div class="mm-col mm-col-left">
+          <div class="mm-branch-label" id="mmLeftBranchLabel">SINGLE EXCERPTS · CONSERVATIVE PHRASES</div>
+
+          <button class="mm-node" data-scope="single" data-hand="both" id="node-single-both">
+            <div class="mm-node-head">
+              <span class="mm-node-icon gold">◈</span>
+              <div class="mm-node-titles">
+                <h3>Both Hands</h3>
+                <span id="sub-single-both">92 Excerpts · Grand Staff</span>
+              </div>
+              <span class="mm-node-pct" id="pct-single-both">0%</span>
+            </div>
+            <div class="mm-bar"><div class="mm-bar-fill gold" id="bar-single-both" style="width:0%"></div></div>
+            <div class="mm-node-foot" id="meta-single-both">0 / 96 measures · avg 0 BPM</div>
+          </button>
+
+          <button class="mm-node" data-scope="single" data-hand="rh" id="node-single-rh">
+            <div class="mm-node-head">
+              <span class="mm-node-icon sky">𝄞</span>
+              <div class="mm-node-titles">
+                <h3>Right Hand Only</h3>
+                <span id="sub-single-rh">92 Excerpts · Treble</span>
+              </div>
+              <span class="mm-node-pct" id="pct-single-rh">0%</span>
+            </div>
+            <div class="mm-bar"><div class="mm-bar-fill sky" id="bar-single-rh" style="width:0%"></div></div>
+            <div class="mm-node-foot" id="meta-single-rh">0 / 96 measures · avg 0 BPM</div>
+          </button>
+
+          <button class="mm-node" data-scope="single" data-hand="lh" id="node-single-lh">
+            <div class="mm-node-head">
+              <span class="mm-node-icon violet">𝄢</span>
+              <div class="mm-node-titles">
+                <h3>Left Hand Only</h3>
+                <span id="sub-single-lh">92 Excerpts · Bass</span>
+              </div>
+              <span class="mm-node-pct" id="pct-single-lh">0%</span>
+            </div>
+            <div class="mm-bar"><div class="mm-bar-fill violet" id="bar-single-lh" style="width:0%"></div></div>
+            <div class="mm-node-foot" id="meta-single-lh">0 / 96 measures · avg 0 BPM</div>
+          </button>
+        </div>
+
+        <!-- Center Core Node -->
+        <div class="mm-core-wrap">
+          <div class="mm-core" id="mmCoreNode">
+            <svg class="mm-core-ring" viewBox="0 0 120 120">
+              <circle class="hero-ring-track" cx="60" cy="60" r="52" />
+              <circle class="hero-ring-fill" id="mmCoreRingFill" cx="60" cy="60" r="52" stroke-dasharray="326.73" stroke-dashoffset="326.73" />
+            </svg>
+            <div class="mm-core-inner">
+              <span class="mm-core-kicker">CHOPIN</span>
+              <h2 id="mmCoreTitle">Op. 25, No. 11</h2>
+              <span class="mm-core-pct" id="mmCorePct">0%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Combined Consecutive Excerpts (Fluidity — Both Hands) -->
+        <div class="mm-col mm-col-right">
+          <div class="mm-branch-label">COMBINED FLUIDITY · CONSECUTIVE PAIRS</div>
+
+          <button class="mm-node" data-scope="combined" data-hand="both" id="node-combined-both">
+            <div class="mm-node-head">
+              <span class="mm-node-icon emerald">⇄</span>
+              <div class="mm-node-titles">
+                <h3>Both Hands · Fluidity</h3>
+                <span id="sub-combined-both">91 Combined Pairs · Seamless Transitions</span>
+              </div>
+              <span class="mm-node-pct" id="pct-combined-both">0%</span>
+            </div>
+            <div class="mm-bar"><div class="mm-bar-fill emerald" id="bar-combined-both" style="width:0%"></div></div>
+            <div class="mm-node-foot" id="meta-combined-both">0 / 91 fluidity links</div>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       VIEW 3: CALM CHAPTER-BASED EXCERPT SELECTOR
+       ========================================================= -->
+  <section class="view" id="view-selector" aria-label="Select Measures">
+    <header class="floating-topbar">
+      <button class="back-pill" id="selectorBackBtn">← Practice Map</button>
+      <div class="selector-title-group">
+        <h2 id="selectorTitle">Op. 25, No. 11 · Both Hands</h2>
+        <span class="selector-pct-badge" id="selectorModePct">0%</span>
+      </div>
+      <div class="selector-controls">
+        <div class="jump-pill">
+          <span>Go to m.</span>
+          <input type="number" id="jumpMeasureInput" class="jump-input" min="1" max="96" placeholder="—" aria-label="Jump to measure number" />
+        </div>
+        <button id="sortWeakestBtn" class="glass-pill-btn">Focus Weakest</button>
+      </div>
+    </header>
+
+    <div class="selector-body">
+      <!-- Calm "Up Next" Spotlight Card -->
+      <div class="upnext-card" id="upnextCard">
+        <div class="upnext-left">
+          <span class="upnext-kicker" id="upnextKicker">UP NEXT</span>
+          <div class="upnext-title-row">
+            <h3 id="upnextTitle">mm. 1–2</h3>
+            <span class="upnext-label" id="upnextLabel">Lento — solo lament motif</span>
+          </div>
+          <span class="upnext-meta" id="upnextMeta">Not practiced yet · Target ♩ = 138 BPM</span>
+        </div>
+        <button class="upnext-cta" id="upnextBtn">Practice Now →</button>
+      </div>
+
+      <!-- Collapsible Musical Chapters (only 1 open at a time!) -->
+      <div class="chapter-list" id="chapterList"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       VIEW 4: DISTRACTION-FREE ZEN PRACTICE VIEW
+       ========================================================= -->
+  <section class="view" id="view-practice" aria-label="Practice Excerpt">
+    <header class="practice-topbar">
+      <div class="practice-nav-left">
+        <button class="back-pill" id="practiceBackBtn">← Measures</button>
+        <button class="ghost-pill" id="practiceMindmapBtn">Practice Map</button>
+      </div>
+
+      <div class="practice-center-nav">
+        <button class="nav-circle" id="prevBtn" title="Previous excerpt (←)">←</button>
+        <div class="practice-title-stack">
+          <div class="practice-title-row">
+            <h2 id="activeExcerptTitle">mm. 1–2</h2>
+            <span class="mode-chip" id="activeModeChip">Both Hands</span>
+            <span class="mode-chip seam" id="activeSeamChip" hidden>Seam m.2 → m.3</span>
+          </div>
+          <span class="practice-sub" id="activeExcerptSubtitle">C major opening · 1 / 38</span>
+        </div>
+        <button class="nav-circle" id="nextBtn" title="Next excerpt (→)">→</button>
+      </div>
+
+      <div class="practice-nav-right"></div>
+    </header>
+
+    <!-- Pure Centered Engraved Sheet Music -->
+    <main class="practice-stage">
+      <div class="score-sheet" id="scoreStage">
+        <div class="score-loading" id="scoreLoading">
+          <div class="spinner"></div>
+          <span>Engraving sheet music…</span>
+        </div>
+        <div class="score-svg-host" id="scoreSvgHost"></div>
+      </div>
+    </main>
+
+    <!-- Sleek Bottom Practice Bar: Measure Input + Metronome -->
+    <footer class="practice-dock">
+      <!-- Per-Measure Speed Input Strip -->
+      <div class="dock-measures-row" id="measureCards"></div>
+
+      <!-- Metronome + Log Bar -->
+      <div class="dock-metro-row">
+        <div class="metro-left">
+          <button class="play-orb" id="metroPlayBtn" title="Start / Stop Metronome (Space)">
+            <span id="metroPlayIcon">▶</span>
+          </button>
+          <div class="beat-dots" id="beatDots">
+            <span class="beat-dot" data-beat="0">1</span>
+            <span class="beat-dot" data-beat="1">2</span>
+            <span class="beat-dot" data-beat="2">3</span>
+            <span class="beat-dot" data-beat="3">4</span>
+          </div>
+          <div class="bpm-control">
+            <button class="nudge-btn" data-delta="-4">−4</button>
+            <button class="nudge-btn" data-delta="-1">−1</button>
+            <input type="number" id="metroBpmInput" class="metro-bpm-input" min="30" max="240" value="88" aria-label="Metronome BPM" />
+            <button class="nudge-btn" data-delta="1">+1</button>
+            <button class="nudge-btn" data-delta="4">+4</button>
+          </div>
+          <span class="bpm-pct-tag" id="metroPctLabel">50%</span>
+        </div>
+
+        <div class="metro-center">
+          <input type="range" id="metroSlider" class="metro-slider" min="36" max="210" value="88" aria-label="Metronome slider" />
+          <div class="metro-subrow">
+            <div class="pct-pills">
+              <button class="pct-pill" data-pct="0.5">50%</button>
+              <button class="pct-pill" data-pct="0.65">65%</button>
+              <button class="pct-pill" data-pct="0.8">80%</button>
+              <button class="pct-pill" data-pct="0.9">90%</button>
+              <button class="pct-pill" data-pct="1.0">100%</button>
+            </div>
+            <div class="subdiv-pills" id="subdivPills">
+              <button class="sub-pill active" data-sub="1" title="Quarter note">♩</button>
+              <button class="sub-pill" data-sub="2" title="Eighth note">♪</button>
+              <button class="sub-pill" data-sub="4" title="Sixteenth note">♬</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="metro-actions">
+          <button class="log-btn primary" id="logTempoBtn" title="Log current BPM (L)">
+            Log <strong id="logBtnBpm">88</strong> BPM
+          </button>
+          <button class="log-btn bump" id="bumpLogBtn" title="Log current BPM and bump +4">
+            Clean! +4 &amp; Log
+          </button>
+        </div>
+      </div>
+    </footer>
+  </section>
+
+  <!-- Cloud Sync Setup Modal -->
+  <div class="modal-backdrop" id="cloudModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="cloudModalTitle">
+      <div class="modal-head">
+        <h3 id="cloudModalTitle">Cloud Sync (Supabase)</h3>
+        <button class="modal-close" id="cloudModalClose" aria-label="Close">✕</button>
+      </div>
+      <p class="modal-desc">Sync your practice progress across Mac, iPad, and phone using your own free Supabase project.</p>
+
+      <div class="modal-field">
+        <label for="cloudUrlInput">Supabase Project URL</label>
+        <input type="url" id="cloudUrlInput" placeholder="https://xxxxxxxxxxxx.supabase.co" />
+      </div>
+      <div class="modal-field">
+        <label for="cloudKeyInput">Supabase Anon Public Key</label>
+        <input type="password" id="cloudKeyInput" placeholder="eyJhbGciOiJIUzI1NiIs..." />
+      </div>
+      <div class="modal-field">
+        <label for="cloudSyncKeyInput">Personal Sync Key (use the same phrase on every device)</label>
+        <input type="text" id="cloudSyncKeyInput" placeholder="e.g. david-chopin-2026" />
+      </div>
+
+      <div class="modal-status" id="cloudModalStatus"></div>
+
+      <div class="modal-actions">
+        <button class="modal-btn ghost" id="cloudDisconnectBtn" hidden>Disconnect</button>
+        <button class="modal-btn primary" id="cloudConnectBtn">Connect &amp; Sync</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
