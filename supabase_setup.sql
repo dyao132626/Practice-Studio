@@ -9,7 +9,10 @@ create table if not exists practice_progress (
   primary key (sync_key, piece_id)
 );
 
--- Enable Row Level Security and allow read/write via your anon key
+-- Grant table privileges to Supabase API roles
+grant select, insert, update, delete on table public.practice_progress to anon, authenticated;
+
+-- Enable Row Level Security and allow read/write via your publishable/anon key
 alter table practice_progress enable row level security;
 
 create policy "Allow sync_key read/write"

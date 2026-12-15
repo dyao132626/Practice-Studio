@@ -1,7 +1,7 @@
 // Lightweight Supabase Cloud Sync Client (zero external dependencies)
 // Uses Supabase's PostgREST API directly over HTTPS.
 
-import { DEFAULT_CLOUD_CONFIG } from './cloudConfig.js';
+import { DEFAULT_CLOUD_CONFIG } from './cloudConfig.js?v=2';
 
 const CRED_STORAGE_KEY = 'chopin_studio_cloud_creds_v1';
 
@@ -68,11 +68,16 @@ export class CloudSyncClient {
   }
 
   _headers() {
-    return {
+    const h = {
       apikey: this.config.supabaseKey,
-      Authorization: `Bearer ${this.config.supabaseKey}`,
       'Content-Type': 'application/json',
     };
+    // Only send Authorization Bearer for legacy JWT anon keys (eyJ...);
+    // new sb_publishable_ keys authenticate via the apikey header alone.
+    if (this.config.supabaseKey.startsWith('eyJ')) {
+      h.Authorization = `Bearer ${this.config.supabaseKey}`;
+    }
+    return h;
   }
 
   async pull(pieceId) {

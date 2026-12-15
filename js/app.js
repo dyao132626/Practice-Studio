@@ -13,7 +13,7 @@ import { PracticeStore } from './storage.js';
 
 const ui = {
   pieceId: DEFAULT_PIECE_ID,
-  view: 'hero',        // 'hero' | 'mindmap' | 'selector' | 'practice'
+  view: 'home',        // 'home' | 'hero' | 'mindmap' | 'selector' | 'practice'
   scopeMode: 'single', // 'single' | 'combined'
   handMode: 'both',    // 'both' | 'rh' | 'lh'
   exIdx: 0,
@@ -30,6 +30,7 @@ function getPiece() {
 const store = new PracticeStore(getPiece());
 
 const views = {
+  home: document.getElementById('view-home'),
   hero: document.getElementById('view-hero'),
   mindmap: document.getElementById('view-mindmap'),
   selector: document.getElementById('view-selector'),
@@ -37,6 +38,12 @@ const views = {
 };
 
 const el = {
+  // Home
+  navStudioBtn: document.getElementById('navStudioBtn'),
+  homeTopEnterBtn: document.getElementById('homeTopEnterBtn'),
+  homeEnterBtn: document.getElementById('homeEnterBtn'),
+  heroHomeBtn: document.getElementById('heroHomeBtn'),
+
   // Hero
   pieceSwitcher: document.getElementById('pieceSwitcher'),
   enterMindmapBtn: document.getElementById('enterMindmapBtn'),
@@ -654,6 +661,19 @@ function logCurrentMetronome({ bumpAfter = false } = {}) {
 
 // --- Bind Events ---
 function bindEvents() {
+  // Home <-> Studio navigation
+  el.navStudioBtn.addEventListener('click', () => navigateTo('hero'));
+  el.homeTopEnterBtn.addEventListener('click', () => navigateTo('hero'));
+  el.homeEnterBtn.addEventListener('click', () => navigateTo('hero'));
+  el.heroHomeBtn.addEventListener('click', () => navigateTo('home'));
+
+  document.querySelectorAll('[data-open-piece]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      selectPiece(btn.dataset.openPiece);
+      navigateTo('hero');
+    });
+  });
+
   // Piece switcher on Hero
   el.pieceSwitcher.addEventListener('click', (e) => {
     const btn = e.target.closest('.piece-pill');
@@ -865,6 +885,7 @@ function bindEvents() {
       if (ui.view === 'practice') navigateTo('selector');
       else if (ui.view === 'selector') navigateTo('mindmap');
       else if (ui.view === 'mindmap') navigateTo('hero');
+      else if (ui.view === 'hero') navigateTo('home');
       return;
     }
 
