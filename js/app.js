@@ -9,7 +9,7 @@ import {
 } from './pieces.js';
 import { KernScore } from './kernSlicer.js';
 import { MetronomeEngine } from './metronome.js';
-import { PracticeStore } from './storage.js';
+import { PracticeStore } from './storage.js?v=4';
 
 const ui = {
   pieceId: DEFAULT_PIECE_ID,

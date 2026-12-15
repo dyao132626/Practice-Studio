@@ -1,7 +1,7 @@
 // Lightweight Supabase Cloud Sync Client (zero external dependencies)
 // Uses Supabase's PostgREST API directly over HTTPS.
 
-import { DEFAULT_CLOUD_CONFIG } from './cloudConfig.js?v=2';
+import { DEFAULT_CLOUD_CONFIG } from './cloudConfig.js?v=4';
 
 const CRED_STORAGE_KEY = 'chopin_studio_cloud_creds_v1';
 

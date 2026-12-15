@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=4" />
   <script src="https://verovio-script.humdrum.org/scripts/verovio-toolkit-wasm.js" defer></script>
 </head>
 <body>
@@ -42,21 +42,21 @@
 
     <div class="home-container">
       <div class="home-hero">
-        <p class="home-eyebrow">PIANO PRACTICE · CHOPIN ÉTUDES</p>
-        <h1 class="home-headline">One bar at a time.</h1>
+        <p class="home-eyebrow">CHOPIN ÉTUDES</p>
+        <h1 class="home-headline">Practice one bar at a time.</h1>
         <p class="home-lead">
-          A full page of music invites you to play through what you already know, glossing over the same few bars every session.
-          Isolating a single excerpt removes the momentum to hide behind—every weak spot has to stand on its own.
+          When you look at a full page of sheet music, it is easy to play through the parts you already know and gloss over the same hard bars.
+          Splitting a piece into short excerpts forces you to actually fix the weak spots.
         </p>
 
         <div class="home-actions">
           <button class="home-primary-btn" id="homeEnterBtn">
-            <span>Open the Studio</span>
+            <span>Open Studio</span>
             <span class="cta-arrow">→</span>
           </button>
           <div class="home-quick-pieces">
             <button class="home-piece-link" data-open-piece="chopin-op25-no11">Op. 25, No. 11</button>
-            <span class="home-sep">·</span>
+            <span class="home-sep">/</span>
             <button class="home-piece-link" data-open-piece="chopin-op10-no1">Op. 10, No. 1</button>
           </div>
         </div>
@@ -65,20 +65,20 @@
       <div class="home-pillars">
         <div class="pillar">
           <span class="pillar-num">01</span>
-          <h3>Isolate the bar</h3>
-          <p>Strip away the rest of the page. Work one or two measures at a time—right hand, left hand, then together—until the passage sits quietly under the fingers.</p>
+          <h3>Short excerpts</h3>
+          <p>View one or two bars at a time, hands separate or together, without the rest of the page distracting you.</p>
         </div>
 
         <div class="pillar">
           <span class="pillar-num">02</span>
-          <h3>Stitch the seams</h3>
-          <p>Knowing two bars separately isn't knowing the turn between them. Pair consecutive excerpts to practise the transition without falling back into running the whole piece.</p>
+          <h3>Connected pairs</h3>
+          <p>Combine two consecutive excerpts once you know them individually so the transitions stay smooth.</p>
         </div>
 
         <div class="pillar">
           <span class="pillar-num">03</span>
-          <h3>Honest tempo</h3>
-          <p>Record the metronome speed each excerpt actually holds cleanly. Piece-wide progress reflects every bar—especially the ones you'd rather skip.</p>
+          <h3>Tempo tracking</h3>
+          <p>Log your metronome speed for each excerpt. Overall progress covers the whole piece, so slow bars are easy to spot.</p>
         </div>
       </div>
     </div>
@@ -427,6 +427,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="js/app.js?v=3"></script>
+  <script type="module" src="js/app.js?v=4"></script>
 </body>
 </html>

@@ -4,7 +4,7 @@
 // Total Mastery Weighting: Both Hands Excerpts 40% · Both Hands Fluidity 30% · RH 15% · LH 15%
 
 import { getMeasuresInRange } from './pieces.js';
-import { CloudSyncClient } from './cloudSync.js';
+import { CloudSyncClient } from './cloudSync.js?v=4';
 
 function createInitialState(piece) {
   return {
