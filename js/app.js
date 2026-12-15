@@ -226,7 +226,9 @@ function navigateTo(viewName) {
     node.classList.toggle('active', name === viewName);
   });
 
-  if (viewName === 'hero') {
+  if (viewName === 'home') {
+    renderHomeStats();
+  } else if (viewName === 'hero') {
     renderHero();
   } else if (viewName === 'mindmap') {
     renderMindMap();
@@ -340,6 +342,17 @@ async function renderScore() {
     el.scoreLoading.classList.remove('hidden');
     el.scoreLoading.innerHTML = `<span style="color:#991b1b;">Unable to engrave ${formatMeasureRange(item.start, item.end)}: ${err.message}</span>`;
   }
+}
+
+// --- VIEW 0: HOME PIECE LIVE PROGRESS ---
+function renderHomeStats() {
+  const el25 = document.getElementById('homePctOp25');
+  const el10 = document.getElementById('homePctOp10');
+  if (!el25 || !el10) return;
+  const s25 = new PracticeStore(PIECES['chopin-op25-no11']).getSummary();
+  const s10 = new PracticeStore(PIECES['chopin-op10-no1']).getSummary();
+  el25.textContent = `${Math.round(s25.totalPct)}%`;
+  el10.textContent = `${Math.round(s10.totalPct)}%`;
 }
 
 // --- VIEW 1: HERO ---
@@ -915,6 +928,7 @@ function bindEvents() {
 
   // Re-render active view when progress changes
   store.subscribe(() => {
+    renderHomeStats();
     if (ui.view === 'hero') renderHero();
     else if (ui.view === 'mindmap') renderMindMap();
     else if (ui.view === 'selector') renderSelector();
@@ -927,6 +941,7 @@ async function boot() {
   bindEvents();
   const piece = getPiece();
   setMetronomeBpm(store.state.lastMetronomeBpm || Math.round(piece.scoreTempo * 0.5));
+  renderHomeStats();
   renderHero();
 
   if (store.cloud.isConfigured()) {
