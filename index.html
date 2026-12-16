@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Armonía · Chopin Études Practice Studio</title>
+  <title>Armonía · Piano Practice Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=27" />
+  <link rel="stylesheet" href="styles.css?v=28" />
   <script src="https://verovio-script.humdrum.org/scripts/verovio-toolkit-wasm.js" defer></script>
 </head>
 <body>
@@ -33,6 +33,7 @@
         <button class="piece-pill active" id="navHomeBtn">Overview</button>
         <button class="piece-pill" data-open-piece="chopin-op10-no1">Op. 10, No. 1</button>
         <button class="piece-pill" data-open-piece="chopin-op25-no11">Op. 25, No. 11</button>
+        <button class="piece-pill" data-open-piece="tchaikovsky-pas-de-deux">Pas de Deux</button>
       </nav>
 
       <div class="topbar-actions">
@@ -103,6 +104,10 @@
             <span class="mp-name">Op. 10, No. 1</span>
             <span class="mp-pct" id="homePctOp10">0%</span>
           </button>
+          <button class="monolith-piece-pill" data-open-piece="tchaikovsky-pas-de-deux">
+            <span class="mp-name">Pas de Deux</span>
+            <span class="mp-pct" id="homePctPas">0%</span>
+          </button>
         </div>
 
         <div class="monolith-scroll-hint reveal" style="--d:520ms">
@@ -149,6 +154,14 @@
               </div>
               <span class="swiss-row-pct"><span id="swissPctOp10">0%</span> →</span>
             </button>
+
+            <button class="swiss-row" data-open-piece="tchaikovsky-pas-de-deux">
+              <div class="swiss-row-left">
+                <span class="swiss-row-meta">03 · G MAJOR · ♩ = 69 · 74 EXCERPTS</span>
+                <span class="swiss-row-title">Pas de Deux</span>
+              </div>
+              <span class="swiss-row-pct"><span id="swissPctPas">0%</span> →</span>
+            </button>
           </div>
 
           <div class="swiss-weights">
@@ -184,6 +197,7 @@
         <button class="piece-pill" id="studioOverviewBtn">Overview</button>
         <button class="piece-pill" data-piece="chopin-op10-no1">Op. 10, No. 1</button>
         <button class="piece-pill active" data-piece="chopin-op25-no11">Op. 25, No. 11</button>
+        <button class="piece-pill" data-piece="tchaikovsky-pas-de-deux">Pas de Deux</button>
       </nav>
 
       <div class="topbar-actions">
@@ -515,6 +529,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="js/app.js?v=27"></script>
+  <script type="module" src="js/app.js?v=29"></script>
 </body>
 </html>

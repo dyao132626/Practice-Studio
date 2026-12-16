@@ -6,7 +6,7 @@ import {
   DEFAULT_PIECE_ID,
   formatMeasureRange,
   findExcerptIndexForMeasure,
-} from './pieces.js';
+} from './pieces.js?v=29';
 import { KernScore } from './kernSlicer.js';
 import { MetronomeEngine } from './metronome.js';
 import { PracticeStore } from './storage.js?v=4';
@@ -21,6 +21,7 @@ const ui = {
   sortWeakest: false,
   vrvToolkit: null,
   kernCache: new Map(), // pieceId -> KernScore
+  manifestCache: new Map(), // pieceId -> Map(measureNum -> {file, width, height, splitY})
 };
 
 function getPiece() {
@@ -178,11 +179,26 @@ function getLevelClass(bpm, goal) {
 async function ensureKernLoaded(pieceId) {
   if (ui.kernCache.has(pieceId)) return ui.kernCache.get(pieceId);
   const piece = PIECES[pieceId];
+  if (piece.renderMode === 'image') return null;
   const resp = await fetch(piece.kernPath);
   if (!resp.ok) throw new Error(`Failed to load ${piece.kernPath} (${resp.status})`);
   const score = new KernScore(await resp.text());
   ui.kernCache.set(pieceId, score);
   return score;
+}
+
+async function ensureManifestLoaded(pieceId) {
+  if (ui.manifestCache.has(pieceId)) return ui.manifestCache.get(pieceId);
+  const piece = PIECES[pieceId];
+  const resp = await fetch(`${piece.imageBasePath}/manifest.json`);
+  if (!resp.ok) throw new Error(`Failed to load ${piece.imageBasePath}/manifest.json (${resp.status})`);
+  const json = await resp.json();
+  const map = new Map();
+  for (const m of json.measures || []) {
+    map.set(m.measure, m);
+  }
+  ui.manifestCache.set(pieceId, map);
+  return map;
 }
 
 async function selectPiece(pieceId) {
@@ -206,8 +222,12 @@ async function selectPiece(pieceId) {
     renderMindMap();
     requestAnimationFrame(() => drawMindMapLines());
   }
-  // Preload Kern score in background
-  ensureKernLoaded(pieceId).catch((err) => console.error(err));
+  // Preload score asset in background
+  if (piece.renderMode === 'image') {
+    ensureManifestLoaded(pieceId).catch((err) => console.error(err));
+  } else {
+    ensureKernLoaded(pieceId).catch((err) => console.error(err));
+  }
 }
 
 // --- View Switching ---
@@ -279,9 +299,61 @@ function initVerovio() {
 }
 
 async function renderScore() {
-  if (!ui.vrvToolkit) return;
   const piece = getPiece();
   const item = getActiveItem();
+
+  // Image-backed engraved PDF excerpts (e.g., Tchaikovsky Pas de Deux)
+  if (piece.renderMode === 'image') {
+    el.scoreLoading.classList.remove('hidden');
+    el.scoreLoading.innerHTML = '<div class="spinner"></div><span>Loading engraved excerpt…</span>';
+    try {
+      const manifest = await ensureManifestLoaded(piece.id);
+      const wrap = document.createElement('div');
+      wrap.className = item.end > item.start ? 'pdf-excerpt-pair' : 'pdf-excerpt-single';
+
+      const loadPromises = [];
+      for (let m = item.start; m <= item.end; m++) {
+        const meta = manifest.get(m);
+        if (!meta) continue;
+        const frame = document.createElement('div');
+        frame.className = 'pdf-excerpt-frame';
+
+        const img = document.createElement('img');
+        img.className = 'pdf-excerpt-img';
+        img.alt = `${piece.shortLabel} m. ${m}`;
+        img.src = `${piece.imageBasePath}/${meta.file}`;
+        loadPromises.push(new Promise((res) => { img.onload = res; img.onerror = res; }));
+        frame.appendChild(img);
+
+        // Clean frosted hand-isolation mask for Right Hand Only / Left Hand Only
+        if (ui.handMode === 'rh') {
+          const veil = document.createElement('div');
+          veil.className = 'hand-veil veil-lh';
+          veil.style.top = `${((meta.splitY || 0.52) * 100).toFixed(1)}%`;
+          frame.appendChild(veil);
+        } else if (ui.handMode === 'lh') {
+          const veil = document.createElement('div');
+          veil.className = 'hand-veil veil-rh';
+          veil.style.height = `${((meta.splitY || 0.52) * 100).toFixed(1)}%`;
+          frame.appendChild(veil);
+        }
+
+        wrap.appendChild(frame);
+      }
+
+      el.scoreSvgHost.innerHTML = '';
+      el.scoreSvgHost.appendChild(wrap);
+      await Promise.all(loadPromises);
+      el.scoreLoading.classList.add('hidden');
+    } catch (err) {
+      console.error('Image score render error:', err);
+      el.scoreLoading.classList.remove('hidden');
+      el.scoreLoading.innerHTML = `<span style="color:#991b1b;">Unable to load ${formatMeasureRange(item.start, item.end)}: ${err.message}</span>`;
+    }
+    return;
+  }
+
+  if (!ui.vrvToolkit) return;
 
   el.scoreLoading.classList.remove('hidden');
   el.scoreLoading.innerHTML = '<div class="spinner"></div><span>Engraving sheet music…</span>';
@@ -340,8 +412,10 @@ async function renderScore() {
 function renderHomeStats() {
   const s25 = new PracticeStore(PIECES['chopin-op25-no11']).getSummary();
   const s10 = new PracticeStore(PIECES['chopin-op10-no1']).getSummary();
+  const sPas = new PracticeStore(PIECES['tchaikovsky-pas-de-deux']).getSummary();
   const p25 = `${Math.round(s25.totalPct)}%`;
   const p10 = `${Math.round(s10.totalPct)}%`;
+  const pPas = `${Math.round(sPas.totalPct)}%`;
   ['homePctOp25', 'swissPctOp25'].forEach((id) => {
     const node = document.getElementById(id);
     if (node) node.textContent = p25;
@@ -349,6 +423,10 @@ function renderHomeStats() {
   ['homePctOp10', 'swissPctOp10'].forEach((id) => {
     const node = document.getElementById(id);
     if (node) node.textContent = p10;
+  });
+  ['homePctPas', 'swissPctPas'].forEach((id) => {
+    const node = document.getElementById(id);
+    if (node) node.textContent = pPas;
   });
 }
 
@@ -502,7 +580,8 @@ function renderMindMap() {
   const sum = store.getSummary();
   const pieceSub = `${piece.subtitle.replace(/^in\s+/i, '')} · ${piece.tempoMarking}`;
 
-  if (el.mmCoreKicker) el.mmCoreKicker.textContent = 'FRÉDÉRIC CHOPIN';
+  const composerKicker = (piece.composer || 'Frédéric Chopin').toUpperCase();
+  if (el.mmCoreKicker) el.mmCoreKicker.textContent = composerKicker;
   el.mmCoreTitle.textContent = piece.shortLabel;
   el.mmCoreSub.textContent = pieceSub;
 
@@ -535,7 +614,7 @@ function renderMindMap() {
   ];
 
   orreryMetaCache = {
-    defaultKicker: 'FRÉDÉRIC CHOPIN',
+    defaultKicker: composerKicker,
     defaultTitle: piece.shortLabel,
     defaultSub: pieceSub,
     defaultPct: `${Math.round(totalPct)}%`,

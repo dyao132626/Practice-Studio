@@ -141,6 +141,59 @@ function buildOp25No11Excerpts() {
 
 const OP25_NO11_SINGLE = buildOp25No11Excerpts();
 
+// Tchaikovsky — The Nutcracker, Act II, No. 14 Pas de Deux (Taneyev Piano Reduction, 74 measures)
+// Conservative 1-bar excerpts across all 74 measures (74 single + 73 fluidity pairs)
+function buildPasDeDeuxExcerpts() {
+  const list = [];
+  const push = (start, end, section, label) => {
+    const id = `m${start}-${end}`;
+    list.push({ id, index: list.length, start, end, section, label });
+  };
+
+  const sectionFor = (m) => {
+    if (m <= 2)  return 'Introduction';
+    if (m <= 24) return 'Section A';
+    if (m <= 33) return 'Section B';
+    if (m <= 45) return 'Development';
+    if (m <= 57) return 'Section A′';
+    return 'Coda';
+  };
+
+  const specialLabels = {
+    1:  'Andante maestoso · G major harp arpeggios',
+    2:  'Harp arpeggio continuation',
+    3:  'Main descending-scale theme preparation',
+    4:  'ff ben marcato la melodia',
+    10: 'Main theme lyric continuation',
+    12: 'Triplet chordal surge',
+    14: 'ff high octave statement',
+    20: 'Theme return over harp arpeggios',
+    25: 'poco stringendo transition',
+    26: 'Poco più mosso (♩ = 76) · p espress.',
+    30: 'cantabile bass melody',
+    34: 'Incalzando · chromatic drive',
+    39: 'animando · rising chordal climax',
+    42: 'ritenuto · accented descending octaves',
+    46: 'Tempo I · f grand harp restatement',
+    47: 'marcato · ff full-chord theme',
+    51: 'poco stringendo · rapid octave ascent',
+    55: 'Tempo I · fff sf climactic chords',
+    58: 'Coda · harp flourishes & ff echoes',
+    66: 'Chromatic triplet build to fff',
+    68: 'Extended treble trill over bass arpeggios',
+    70: 'High trill ascent',
+    74: 'Final G major chords & fermata',
+  };
+
+  for (let m = 1; m <= 74; m++) {
+    const sec = sectionFor(m);
+    push(m, m, sec, specialLabels[m] || `${sec} · bar ${m}`);
+  }
+  return list;
+}
+
+const PAS_DE_DEUX_SINGLE = buildPasDeDeuxExcerpts();
+
 export const PIECES = {
   'chopin-op25-no11': {
     id: 'chopin-op25-no11',
@@ -152,6 +205,7 @@ export const PIECES = {
     tempoMarking: 'Allegro con brio',
     scoreTempo: 138, // half = 69 -> quarter = 138 BPM
     totalMeasures: 96,
+    renderMode: 'kern',
     kernPath: 'data/op25_no11.krn',
     excerptUnitLabel: '1-Bar Excerpts',
     branchTitleLeft: 'SINGLE EXCERPTS · CONSERVATIVE PHRASES',
@@ -177,6 +231,7 @@ export const PIECES = {
     tempoMarking: 'Allegro',
     scoreTempo: 176,
     totalMeasures: 79,
+    renderMode: 'kern',
     kernPath: 'data/op10_no1.krn',
     excerptUnitLabel: '2-Measure Excerpts',
     branchTitleLeft: 'SINGLE EXCERPTS · 2-BAR PHRASES',
@@ -189,6 +244,31 @@ export const PIECES = {
     ],
     singleExcerpts: OP10_NO1_SINGLE,
     combinedExcerpts: buildCombinedExcerpts(OP10_NO1_SINGLE),
+  },
+  'tchaikovsky-pas-de-deux': {
+    id: 'tchaikovsky-pas-de-deux',
+    storageKey: 'tchaikovsky_pas_de_deux_practice_v1',
+    shortLabel: 'Pas de Deux',
+    title: 'Pas de Deux',
+    subtitle: 'in G Major · The Nutcracker, No. 14',
+    composer: 'Pyotr Ilyich Tchaikovsky',
+    tempoMarking: 'Andante maestoso',
+    scoreTempo: 69,
+    totalMeasures: 74,
+    renderMode: 'kern',
+    kernPath: 'data/pas_de_deux.krn',
+    excerptUnitLabel: '1-Bar Excerpts',
+    branchTitleLeft: 'SINGLE EXCERPTS · 1-BAR PHRASES',
+    sections: [
+      { value: 'Introduction', label: 'Introduction — Harp Arpeggios (mm. 1–2)' },
+      { value: 'Section A',    label: 'Section A — Main Descending-Scale Theme (mm. 3–24)' },
+      { value: 'Section B',    label: 'Section B — Poco più mosso Lyrical Episode (mm. 25–33)' },
+      { value: 'Development',  label: 'Development — Incalzando & Climax (mm. 34–45)' },
+      { value: 'Section A′',   label: 'Section A′ — Tempo I Grand Restatements (mm. 46–57)' },
+      { value: 'Coda',         label: 'Coda — Chromatic Ascent & Extended Trills (mm. 58–74)' },
+    ],
+    singleExcerpts: PAS_DE_DEUX_SINGLE,
+    combinedExcerpts: buildCombinedExcerpts(PAS_DE_DEUX_SINGLE),
   },
 };
 
