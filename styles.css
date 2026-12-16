@@ -147,7 +147,7 @@ html, body {
   to   { transform: rotate(0deg); }
 }
 
-/* Apple-Style Staggered Spatial View Transitions (Zero Ghosting) */
+/* Crisp, Zero-Blur View Transitions */
 .view {
   position: fixed;
   inset: 0;
@@ -156,25 +156,20 @@ html, body {
   flex-direction: column;
   opacity: 0;
   pointer-events: none;
-  transform: scale(0.985);
-  filter: blur(6px);
-  will-change: opacity, transform, filter;
+  transform: translateY(6px);
   transition:
-    opacity 0.16s cubic-bezier(0.4, 0, 1, 1) 0s,
-    transform 0.18s cubic-bezier(0.4, 0, 1, 1) 0s,
-    filter 0.16s ease 0s;
+    opacity 0.12s ease-out 0s,
+    transform 0.12s ease-out 0s;
 }
 
 .view.active {
   z-index: 2;
   opacity: 1;
   pointer-events: auto;
-  transform: scale(1);
-  filter: blur(0px);
+  transform: translateY(0);
   transition:
-    opacity 0.34s cubic-bezier(0.16, 1, 0.3, 1) 0.11s,
-    transform 0.38s cubic-bezier(0.16, 1, 0.3, 1) 0.11s,
-    filter 0.32s cubic-bezier(0.16, 1, 0.3, 1) 0.11s;
+    opacity 0.22s cubic-bezier(0.16, 1, 0.3, 1) 0.06s,
+    transform 0.24s cubic-bezier(0.16, 1, 0.3, 1) 0.06s;
 }
 
 /* Minimalist Topbar */
@@ -192,9 +187,9 @@ html, body {
   align-items: center;
   gap: 10px;
   font-family: 'Space Grotesk', sans-serif;
-  font-size: 15px;
+  font-size: 18px;
   font-weight: 700;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.24em;
   color: var(--ink);
 }
 
