@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=8" />
+  <link rel="stylesheet" href="styles.css?v=10" />
   <script src="https://verovio-script.humdrum.org/scripts/verovio-toolkit-wasm.js" defer></script>
 </head>
 <body>
@@ -299,18 +299,20 @@
           </button>
         </div>
 
-        <!-- Center Kinetic Core Orb -->
+        <!-- Center Kinetic Sculptural Core Orb -->
         <div class="mm-core-wrap">
-          <div class="mm-core-orbit" aria-hidden="true"><span class="mm-core-sat"></span></div>
+          <div class="mm-core-orbit outer" aria-hidden="true"><span class="mm-core-sat"></span></div>
+          <div class="mm-core-orbit inner" aria-hidden="true"><span class="mm-core-sat gold"></span></div>
           <div class="mm-core" id="mmCoreNode">
             <svg class="mm-core-ring" viewBox="0 0 140 140">
               <defs>
                 <linearGradient id="coreRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#0e1015" />
-                  <stop offset="100%" stop-color="#10b981" />
+                  <stop offset="0%" stop-color="#f3d285" />
+                  <stop offset="50%" stop-color="#56d4c8" />
+                  <stop offset="100%" stop-color="#34d399" />
                 </linearGradient>
               </defs>
-              <circle class="hero-ring-track" cx="70" cy="70" r="61" />
+              <circle class="mm-core-ring-track" cx="70" cy="70" r="61" />
               <circle class="mm-core-ring-fill" id="mmCoreRingFill" cx="70" cy="70" r="61" stroke-dasharray="383.27" stroke-dashoffset="383.27" />
             </svg>
             <div class="mm-core-inner">
@@ -322,7 +324,7 @@
           </div>
         </div>
 
-        <!-- Right Column: Combined Consecutive Excerpts (Fluidity — Both Hands) -->
+        <!-- Right Column: Sculptural Featured Fluidity Card -->
         <div class="mm-col mm-col-right">
           <div class="mm-branch-label">COMBINED FLUIDITY · CONSECUTIVE PAIRS</div>
 
@@ -338,8 +340,21 @@
               </div>
               <span class="mm-node-pct" id="pct-combined-both">0%</span>
             </div>
+
+            <!-- Animated Seam Bridge Graphic -->
+            <div class="seam-bridge-viz" aria-hidden="true">
+              <div class="seam-box">Bar N</div>
+              <div class="seam-connector">
+                <span class="seam-pulse"></span>
+              </div>
+              <div class="seam-box">Bar N+1</div>
+            </div>
+
             <div class="mm-bar"><div class="mm-bar-fill emerald" id="bar-combined-both" style="width:0%"></div></div>
-            <div class="mm-node-foot" id="meta-combined-both">0 / 91 fluidity links</div>
+            <div class="mm-featured-foot">
+              <span class="mm-node-foot" id="meta-combined-both">0 / 91 fluidity links</span>
+              <span class="mm-featured-cta">Practice Seams →</span>
+            </div>
           </button>
         </div>
       </div>
@@ -407,7 +422,7 @@
         <button class="nav-circle" id="nextBtn" title="Next excerpt (→)">→</button>
       </div>
 
-      <div class="practice-nav-right"></div>
+      <div class="practice-nav-right" id="measureCards"></div>
     </header>
 
     <!-- Pure Centered Engraved Sheet Music -->
@@ -421,59 +436,42 @@
       </div>
     </main>
 
-    <!-- Sleek Bottom Practice Bar: Measure Input + Metronome -->
+    <!-- Ultra-Clean Single-Row Floating Metronome Capsule -->
     <footer class="practice-dock">
-      <!-- Per-Measure Speed Input Strip -->
-      <div class="dock-measures-row" id="measureCards"></div>
-
-      <!-- Metronome + Log Bar -->
-      <div class="dock-metro-row">
-        <div class="metro-left">
-          <button class="play-orb" id="metroPlayBtn" title="Start / Stop Metronome (Space)">
-            <span id="metroPlayIcon">▶</span>
-          </button>
-          <div class="beat-dots" id="beatDots">
-            <span class="beat-dot" data-beat="0">1</span>
-            <span class="beat-dot" data-beat="1">2</span>
-            <span class="beat-dot" data-beat="2">3</span>
-            <span class="beat-dot" data-beat="3">4</span>
-          </div>
-          <div class="bpm-control">
-            <button class="nudge-btn" data-delta="-4">−4</button>
-            <button class="nudge-btn" data-delta="-1">−1</button>
-            <input type="number" id="metroBpmInput" class="metro-bpm-input" min="30" max="240" value="88" aria-label="Metronome BPM" />
-            <button class="nudge-btn" data-delta="1">+1</button>
-            <button class="nudge-btn" data-delta="4">+4</button>
-          </div>
-          <span class="bpm-pct-tag" id="metroPctLabel">50%</span>
+      <div class="metro-left">
+        <button class="play-orb" id="metroPlayBtn" title="Start / Stop Metronome (Space)">
+          <span id="metroPlayIcon">▶</span>
+        </button>
+        <div class="beat-dots" id="beatDots">
+          <span class="beat-dot" data-beat="0"></span>
+          <span class="beat-dot" data-beat="1"></span>
+          <span class="beat-dot" data-beat="2"></span>
+          <span class="beat-dot" data-beat="3"></span>
         </div>
-
-        <div class="metro-center">
-          <input type="range" id="metroSlider" class="metro-slider" min="36" max="210" value="88" aria-label="Metronome slider" />
-          <div class="metro-subrow">
-            <div class="pct-pills">
-              <button class="pct-pill" data-pct="0.5">50%</button>
-              <button class="pct-pill" data-pct="0.65">65%</button>
-              <button class="pct-pill" data-pct="0.8">80%</button>
-              <button class="pct-pill" data-pct="0.9">90%</button>
-              <button class="pct-pill" data-pct="1.0">100%</button>
-            </div>
-            <div class="subdiv-pills" id="subdivPills">
-              <button class="sub-pill active" data-sub="1" title="Quarter note">♩</button>
-              <button class="sub-pill" data-sub="2" title="Eighth note">♪</button>
-              <button class="sub-pill" data-sub="4" title="Sixteenth note">♬</button>
-            </div>
-          </div>
+        <div class="bpm-control">
+          <button class="nudge-btn" data-delta="-4" title="-4 BPM">−</button>
+          <input type="number" id="metroBpmInput" class="metro-bpm-input" min="30" max="240" value="88" aria-label="Metronome BPM" />
+          <button class="nudge-btn" data-delta="4" title="+4 BPM">+</button>
         </div>
+        <span class="bpm-pct-tag" id="metroPctLabel">50%</span>
+      </div>
 
-        <div class="metro-actions">
-          <button class="log-btn primary" id="logTempoBtn" title="Log current BPM (L)">
-            Log <strong id="logBtnBpm">88</strong> BPM
-          </button>
-          <button class="log-btn bump" id="bumpLogBtn" title="Log current BPM and bump +4">
-            Clean! +4 &amp; Log
-          </button>
+      <div class="metro-center">
+        <input type="range" id="metroSlider" class="metro-slider" min="36" max="210" value="88" aria-label="Metronome slider" />
+        <div class="subdiv-pills" id="subdivPills">
+          <button class="sub-pill active" data-sub="1" title="Quarter note">♩</button>
+          <button class="sub-pill" data-sub="2" title="Eighth note">♪</button>
+          <button class="sub-pill" data-sub="4" title="Sixteenth note">♬</button>
         </div>
+      </div>
+
+      <div class="metro-actions">
+        <button class="log-btn primary" id="logTempoBtn" title="Log current BPM (L)">
+          Log <strong id="logBtnBpm">88</strong>
+        </button>
+        <button class="log-btn bump" id="bumpLogBtn" title="Log current BPM and bump +4">
+          +4 &amp; Log
+        </button>
       </div>
     </footer>
   </section>
@@ -511,6 +509,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="js/app.js?v=8"></script>
+  <script type="module" src="js/app.js?v=10"></script>
 </body>
 </html>

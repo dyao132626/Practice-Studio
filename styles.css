@@ -1060,32 +1060,111 @@ html, body {
 .mm-node {
   width: 100%;
   text-align: left;
-  background: rgba(255, 255, 255, 0.84);
+  background: rgba(255, 255, 255, 0.88);
   backdrop-filter: blur(22px);
-  border: 1px solid var(--border-hairline);
-  border-radius: 20px;
-  padding: 17px 19px;
+  border: 1px solid rgba(14, 16, 21, 0.1);
+  border-radius: 22px;
+  padding: 18px 20px;
   color: var(--ink);
   cursor: pointer;
   box-shadow: 0 12px 34px rgba(14, 16, 21, 0.05);
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, box-shadow 0.22s ease, background 0.2s ease, opacity 0.22s ease;
+}
+
+.mindmap-layout.has-hover .mm-node:not(:hover) {
+  opacity: 0.56;
+  transform: scale(0.985);
 }
 
 .mm-node:hover {
-  transform: translateY(-4px) scale(1.015);
+  transform: translateY(-5px) scale(1.02);
   border-color: var(--border-ink);
-  box-shadow: var(--shadow-hover);
+  box-shadow: 0 24px 56px rgba(14, 16, 21, 0.11);
   background: #ffffff;
 }
 
 .mm-node-featured {
-  border-color: rgba(16, 185, 129, 0.32);
-  box-shadow: 0 16px 40px rgba(16, 185, 129, 0.08);
+  padding: 24px 24px 22px;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.96), rgba(236, 253, 245, 0.72));
+  border-color: rgba(16, 185, 129, 0.35);
+  box-shadow: 0 20px 52px rgba(16, 185, 129, 0.1);
 }
 
 .mm-node-featured:hover {
   border-color: var(--mint);
-  box-shadow: 0 22px 50px rgba(16, 185, 129, 0.15);
+  box-shadow: 0 28px 64px rgba(16, 185, 129, 0.18);
+}
+
+/* Animated Seam Bridge Graphic inside Featured Fluidity Card */
+.seam-bridge-viz {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 20px 0 18px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+.seam-box {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink);
+  padding: 6px 12px;
+  border-radius: 9px;
+  background: var(--bg-subtle);
+  border: 1px solid rgba(14, 16, 21, 0.08);
+  white-space: nowrap;
+}
+
+.seam-connector {
+  flex: 1;
+  height: 2px;
+  background: rgba(16, 185, 129, 0.22);
+  position: relative;
+  overflow: hidden;
+  border-radius: 99px;
+}
+
+.seam-pulse {
+  position: absolute;
+  top: -1px;
+  left: -30%;
+  width: 38%;
+  height: 4px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, transparent, var(--mint), transparent);
+  animation: seamTravel 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes seamTravel {
+  0%   { left: -38%; }
+  100% { left: 105%; }
+}
+
+.mm-featured-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+.mm-featured-foot .mm-node-foot {
+  margin-top: 0;
+}
+
+.mm-featured-cta {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: #047857;
+  transition: transform 0.16s ease;
+}
+
+.mm-node-featured:hover .mm-featured-cta {
+  transform: translateX(3px);
 }
 
 .mm-title-line {
@@ -1176,7 +1255,7 @@ html, body {
   color: var(--ink-muted);
 }
 
-/* Center Kinetic Core Orb */
+/* Center Sculptural Obsidian Core Orb */
 .mm-core-wrap {
   position: relative;
   display: grid;
@@ -1185,50 +1264,74 @@ html, body {
 
 .mm-core-orbit {
   position: absolute;
-  width: 266px;
-  height: 266px;
   border-radius: 50%;
-  border: 1px dashed rgba(14, 16, 21, 0.14);
-  animation: slowOrbit 28s linear infinite;
   pointer-events: none;
+}
+
+.mm-core-orbit.outer {
+  width: 282px;
+  height: 282px;
+  border: 1px dashed rgba(14, 16, 21, 0.16);
+  animation: slowOrbit 28s linear infinite;
+}
+
+.mm-core-orbit.inner {
+  width: 256px;
+  height: 256px;
+  border: 1px solid rgba(14, 16, 21, 0.08);
+  animation: slowOrbitReverse 20s linear infinite;
 }
 
 .mm-core-sat {
   position: absolute;
   top: -4px;
   left: 50%;
-  width: 7px;
-  height: 7px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background: var(--mint);
-  box-shadow: 0 0 12px rgba(16, 185, 129, 0.75);
+  box-shadow: 0 0 14px rgba(16, 185, 129, 0.85);
+}
+
+.mm-core-sat.gold {
+  width: 6px;
+  height: 6px;
+  top: auto;
+  bottom: -3px;
+  background: #f3d285;
+  box-shadow: 0 0 12px rgba(243, 210, 133, 0.9);
 }
 
 .mm-core {
   position: relative;
-  width: 232px;
-  height: 232px;
+  width: 234px;
+  height: 234px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(20px);
-  border: 1.5px solid rgba(14, 16, 21, 0.18);
-  box-shadow: 0 24px 64px rgba(14, 16, 21, 0.09), inset 0 1px 0 #ffffff;
+  background: radial-gradient(circle at 32% 28%, #222733, #0b0d12 76%);
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 28px 70px rgba(14, 16, 21, 0.34), inset 0 1px 1px rgba(255, 255, 255, 0.15);
   display: grid;
   place-items: center;
   animation: coreBreathe 6s ease-in-out infinite alternate;
 }
 
 @keyframes coreBreathe {
-  from { box-shadow: 0 24px 64px rgba(14, 16, 21, 0.08), 0 0 0 0 rgba(16, 185, 129, 0); }
-  to   { box-shadow: 0 28px 74px rgba(14, 16, 21, 0.11), 0 0 36px 2px rgba(16, 185, 129, 0.12); }
+  from { box-shadow: 0 26px 66px rgba(14, 16, 21, 0.3), 0 0 0 0 rgba(16, 185, 129, 0); }
+  to   { box-shadow: 0 32px 80px rgba(14, 16, 21, 0.38), 0 0 42px 4px rgba(16, 185, 129, 0.18); }
 }
 
 .mm-core-ring {
   position: absolute;
-  inset: 8px;
-  width: calc(100% - 16px);
-  height: calc(100% - 16px);
+  inset: 9px;
+  width: calc(100% - 18px);
+  height: calc(100% - 18px);
   transform: rotate(-90deg);
+}
+
+.mm-core-ring-track {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.1);
+  stroke-width: 4.5;
 }
 
 .mm-core-ring-fill {
@@ -1236,20 +1339,21 @@ html, body {
   stroke: url(#coreRingGrad);
   stroke-width: 5;
   stroke-linecap: round;
+  filter: drop-shadow(0 0 6px rgba(52, 211, 153, 0.55));
   transition: stroke-dashoffset 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .mm-core-inner {
   text-align: center;
   z-index: 1;
-  padding: 0 16px;
+  padding: 0 18px;
 }
 
 .mm-core-kicker {
   font-family: 'Space Grotesk', sans-serif;
   font-size: 9px;
-  letter-spacing: 0.22em;
-  color: var(--ink-muted);
+  letter-spacing: 0.24em;
+  color: rgba(243, 210, 133, 0.85);
   font-weight: 600;
 }
 
@@ -1257,24 +1361,25 @@ html, body {
   font-family: 'Space Grotesk', sans-serif;
   font-size: 24px;
   font-weight: 700;
-  margin-top: 3px;
+  color: #ffffff;
+  margin-top: 4px;
   letter-spacing: -0.025em;
 }
 
 .mm-core-sub {
   display: block;
   font-size: 11px;
-  color: var(--ink-secondary);
-  margin-top: 2px;
+  color: rgba(255, 255, 255, 0.58);
+  margin-top: 3px;
 }
 
 .mm-core-pct {
   display: block;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 20px;
-  color: var(--mint);
+  font-size: 22px;
+  color: #34d399;
   font-weight: 700;
-  margin-top: 6px;
+  margin-top: 7px;
 }
 
 /* =========================================================
@@ -1631,18 +1736,25 @@ html, body {
    VIEW 4: GALLERY ZEN PRACTICE FOCUS
    ========================================================= */
 .practice-topbar {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
   gap: 16px;
-  padding: 18px 32px;
+  padding: 16px 32px;
   flex-shrink: 0;
 }
 
-.practice-nav-left, .practice-nav-right {
+.practice-nav-left {
   display: flex;
   align-items: center;
   gap: 8px;
+  justify-self: start;
+}
+
+.practice-nav-right {
+  display: flex;
+  align-items: center;
+  justify-self: end;
 }
 
 .practice-center-nav {
@@ -1809,20 +1921,48 @@ html, body {
   to { transform: rotate(360deg); }
 }
 
-/* Floating Bottom Practice Dock */
+/* Compact Single-Row Floating Metronome Capsule */
 .practice-dock {
-  width: calc(100% - 48px);
-  margin: 0 auto 18px;
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(22px);
-  border: 1px solid var(--border-hairline);
-  border-radius: 22px;
-  padding: 14px 22px;
-  box-shadow: var(--shadow-soft);
+  width: min(860px, calc(100% - 48px));
+  margin: 0 auto 22px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(14, 16, 21, 0.11);
+  border-radius: 99px;
+  padding: 10px 14px 10px 12px;
+  box-shadow: 0 18px 48px rgba(14, 16, 21, 0.08);
   display: flex;
-  flex-direction: column;
-  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
   flex-shrink: 0;
+}
+
+.beat-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(14, 16, 21, 0.14);
+  border: none;
+  transition: all 0.08s ease;
+}
+
+.beat-dot.lit {
+  background: var(--ink);
+  transform: scale(1.45);
+}
+
+.beat-dot.lit.downbeat {
+  background: var(--mint);
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.65);
+}
+
+.metro-center {
+  flex: 1;
+  min-width: 160px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
 .dock-measures-row {
@@ -1933,34 +2073,7 @@ html, body {
 
 .beat-dots {
   display: flex;
-  gap: 5px;
-}
-
-.beat-dot {
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: var(--bg-subtle);
-  border: 1px solid var(--border-hairline);
-  color: var(--ink-muted);
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10.5px;
-  font-weight: 600;
-  display: grid;
-  place-items: center;
-  transition: all 0.08s ease;
-}
-
-.beat-dot.lit {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: #ffffff;
-  transform: scale(1.16);
-}
-
-.beat-dot.lit.downbeat {
-  background: var(--mint);
-  border-color: var(--mint);
+  gap: 6px;
 }
 
 .bpm-control {
@@ -2009,16 +2122,8 @@ html, body {
   font-weight: 600;
 }
 
-.metro-center {
-  flex: 1;
-  min-width: 210px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
 .metro-slider {
-  width: 100%;
+  flex: 1;
   accent-color: var(--ink);
   cursor: pointer;
 }

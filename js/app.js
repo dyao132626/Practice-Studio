@@ -672,15 +672,12 @@ function renderPracticeMeta() {
 
   const pill = document.createElement('div');
   pill.className = `m-pill${ui.scopeMode === 'combined' ? ' seam-pill' : ''}${curBpm >= goal ? ' at-goal' : ''}`;
-  const labelText = ui.scopeMode === 'combined'
-    ? `Fluidity ${rangeLabel}`
-    : `Excerpt ${rangeLabel}`;
 
   pill.innerHTML = `
-    <span class="m-pill-name">${labelText}</span>
-    <input type="number" class="m-pill-input" min="0" max="260" placeholder="—" value="${curBpm || ''}" aria-label="${labelText} BPM" />
+    <span class="m-pill-name">Best</span>
+    <input type="number" class="m-pill-input" min="0" max="260" placeholder="—" value="${curBpm || ''}" aria-label="${rangeLabel} BPM" />
     <span class="m-pill-unit">BPM</span>
-    <span class="m-pill-pct">${curBpm ? `${curPct}% of ${goal}` : 'Not logged yet'}</span>
+    ${curBpm ? `<span class="m-pill-pct">${curPct}%</span>` : ''}
   `;
 
   const inp = pill.querySelector('input');
@@ -756,11 +753,14 @@ function bindEvents() {
   // Practice Map back & node clicks
   el.mindmapBackBtn.addEventListener('click', () => navigateTo('home'));
 
+  const mmLayout = el.mindmapStage.querySelector('.mindmap-layout');
   document.querySelectorAll('.mm-node').forEach((node) => {
     node.addEventListener('mouseenter', () => {
+      if (mmLayout) mmLayout.classList.add('has-hover');
       el.mindmapSvg.querySelectorAll(`[data-target-id="${node.id}"]`).forEach((c) => c.classList.add('lit'));
     });
     node.addEventListener('mouseleave', () => {
+      if (mmLayout) mmLayout.classList.remove('has-hover');
       el.mindmapSvg.querySelectorAll(`[data-target-id="${node.id}"]`).forEach((c) => c.classList.remove('lit'));
     });
     node.addEventListener('click', () => {
