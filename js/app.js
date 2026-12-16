@@ -432,7 +432,7 @@ function renderMindMap() {
   const sum = store.getSummary();
   el.mmCoreTitle.textContent = piece.shortLabel;
   el.mmCoreSub.textContent = `${piece.subtitle.replace(/^in\s+/i, '')} · ${piece.tempoMarking}`;
-  el.mmLeftBranchLabel.textContent = piece.branchTitleLeft;
+  el.mmLeftBranchLabel.textContent = 'HANDS TOGETHER';
 
   if (document.activeElement !== el.goalBpmInput) {
     el.goalBpmInput.value = sum.goal;

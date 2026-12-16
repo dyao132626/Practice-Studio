@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=11" />
+  <link rel="stylesheet" href="styles.css?v=12" />
   <script src="https://verovio-script.humdrum.org/scripts/verovio-toolkit-wasm.js" defer></script>
 </head>
 <body>
@@ -246,25 +246,9 @@
       <svg class="mindmap-svg" id="mindmapSvg" aria-hidden="true"></svg>
 
       <div class="mindmap-layout">
-        <!-- Left Column: Single Excerpts -->
+        <!-- Left Column: Individual Hands (2 balanced cards) -->
         <div class="mm-col mm-col-left">
-          <div class="mm-branch-label" id="mmLeftBranchLabel">SINGLE EXCERPTS · CONSERVATIVE PHRASES</div>
-
-          <button class="mm-node" data-scope="single" data-hand="both" id="node-single-both">
-            <div class="mm-node-head">
-              <span class="mm-node-icon gold">◈</span>
-              <div class="mm-node-titles">
-                <div class="mm-title-line">
-                  <h3>Both Hands</h3>
-                  <span class="mm-weight">40%</span>
-                </div>
-                <span id="sub-single-both">92 Excerpts · Grand Staff</span>
-              </div>
-              <span class="mm-node-pct" id="pct-single-both">0%</span>
-            </div>
-            <div class="mm-bar"><div class="mm-bar-fill gold" id="bar-single-both" style="width:0%"></div></div>
-            <div class="mm-node-foot" id="meta-single-both">0 / 96 measures · avg 0 BPM</div>
-          </button>
+          <div class="mm-branch-label">INDIVIDUAL HANDS</div>
 
           <button class="mm-node" data-scope="single" data-hand="rh" id="node-single-rh">
             <div class="mm-node-head">
@@ -299,17 +283,15 @@
           </button>
         </div>
 
-        <!-- Center Kinetic Sculptural Core Orb -->
+        <!-- Center Luminous White Core Orb -->
         <div class="mm-core-wrap">
           <div class="mm-core-orbit outer" aria-hidden="true"><span class="mm-core-sat"></span></div>
-          <div class="mm-core-orbit inner" aria-hidden="true"><span class="mm-core-sat gold"></span></div>
           <div class="mm-core" id="mmCoreNode">
             <svg class="mm-core-ring" viewBox="0 0 140 140">
               <defs>
                 <linearGradient id="coreRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#f3d285" />
-                  <stop offset="50%" stop-color="#56d4c8" />
-                  <stop offset="100%" stop-color="#34d399" />
+                  <stop offset="0%" stop-color="#0e1015" />
+                  <stop offset="100%" stop-color="#10b981" />
                 </linearGradient>
               </defs>
               <circle class="mm-core-ring-track" cx="70" cy="70" r="61" />
@@ -324,11 +306,27 @@
           </div>
         </div>
 
-        <!-- Right Column: Sculptural Featured Fluidity Card -->
+        <!-- Right Column: Hands Together (2 balanced cards) -->
         <div class="mm-col mm-col-right">
-          <div class="mm-branch-label">COMBINED FLUIDITY · CONSECUTIVE PAIRS</div>
+          <div class="mm-branch-label" id="mmLeftBranchLabel">HANDS TOGETHER</div>
 
-          <button class="mm-node mm-node-featured" data-scope="combined" data-hand="both" id="node-combined-both">
+          <button class="mm-node" data-scope="single" data-hand="both" id="node-single-both">
+            <div class="mm-node-head">
+              <span class="mm-node-icon gold">◈</span>
+              <div class="mm-node-titles">
+                <div class="mm-title-line">
+                  <h3>Both Hands · Excerpts</h3>
+                  <span class="mm-weight">40%</span>
+                </div>
+                <span id="sub-single-both">92 Excerpts · Grand Staff</span>
+              </div>
+              <span class="mm-node-pct" id="pct-single-both">0%</span>
+            </div>
+            <div class="mm-bar"><div class="mm-bar-fill gold" id="bar-single-both" style="width:0%"></div></div>
+            <div class="mm-node-foot" id="meta-single-both">0 / 96 measures · avg 0 BPM</div>
+          </button>
+
+          <button class="mm-node" data-scope="combined" data-hand="both" id="node-combined-both">
             <div class="mm-node-head">
               <span class="mm-node-icon emerald">⇄</span>
               <div class="mm-node-titles">
@@ -340,21 +338,8 @@
               </div>
               <span class="mm-node-pct" id="pct-combined-both">0%</span>
             </div>
-
-            <!-- Animated Seam Bridge Graphic -->
-            <div class="seam-bridge-viz" aria-hidden="true">
-              <div class="seam-box">Bar N</div>
-              <div class="seam-connector">
-                <span class="seam-pulse"></span>
-              </div>
-              <div class="seam-box">Bar N+1</div>
-            </div>
-
             <div class="mm-bar"><div class="mm-bar-fill emerald" id="bar-combined-both" style="width:0%"></div></div>
-            <div class="mm-featured-foot">
-              <span class="mm-node-foot" id="meta-combined-both">0 / 91 fluidity links</span>
-              <span class="mm-featured-cta">Practice Seams →</span>
-            </div>
+            <div class="mm-node-foot" id="meta-combined-both">0 / 91 fluidity links</div>
           </button>
         </div>
       </div>
@@ -469,8 +454,8 @@
         <button class="log-btn primary" id="logTempoBtn" title="Log current BPM (L)">
           Log <strong id="logBtnBpm">88</strong>
         </button>
-        <button class="log-btn bump" id="bumpLogBtn" title="Log current BPM and bump +4">
-          +4 &amp; Log
+        <button class="log-btn bump" id="bumpLogBtn" title="Log current BPM, then bump +4">
+          Log &amp; +4
         </button>
       </div>
     </footer>
@@ -509,6 +494,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="js/app.js?v=10"></script>
+  <script type="module" src="js/app.js?v=12"></script>
 </body>
 </html>

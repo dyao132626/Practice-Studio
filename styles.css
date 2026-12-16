@@ -1305,20 +1305,21 @@ html, body {
 
 .mm-core {
   position: relative;
-  width: 234px;
-  height: 234px;
+  width: 230px;
+  height: 230px;
   border-radius: 50%;
-  background: radial-gradient(circle at 32% 28%, #222733, #0b0d12 76%);
-  border: 1.5px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 28px 70px rgba(14, 16, 21, 0.34), inset 0 1px 1px rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(20px);
+  border: 1.5px solid rgba(14, 16, 21, 0.14);
+  box-shadow: 0 22px 60px rgba(14, 16, 21, 0.08), inset 0 1px 0 #ffffff;
   display: grid;
   place-items: center;
   animation: coreBreathe 6s ease-in-out infinite alternate;
 }
 
 @keyframes coreBreathe {
-  from { box-shadow: 0 26px 66px rgba(14, 16, 21, 0.3), 0 0 0 0 rgba(16, 185, 129, 0); }
-  to   { box-shadow: 0 32px 80px rgba(14, 16, 21, 0.38), 0 0 42px 4px rgba(16, 185, 129, 0.18); }
+  from { box-shadow: 0 22px 60px rgba(14, 16, 21, 0.07), 0 0 0 0 rgba(16, 185, 129, 0); }
+  to   { box-shadow: 0 26px 70px rgba(14, 16, 21, 0.11), 0 0 36px 2px rgba(16, 185, 129, 0.12); }
 }
 
 .mm-core-ring {
@@ -1331,7 +1332,7 @@ html, body {
 
 .mm-core-ring-track {
   fill: none;
-  stroke: rgba(255, 255, 255, 0.1);
+  stroke: rgba(14, 16, 21, 0.07);
   stroke-width: 4.5;
 }
 
@@ -1340,7 +1341,6 @@ html, body {
   stroke: url(#coreRingGrad);
   stroke-width: 5;
   stroke-linecap: round;
-  filter: drop-shadow(0 0 6px rgba(52, 211, 153, 0.55));
   transition: stroke-dashoffset 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -1354,7 +1354,7 @@ html, body {
   font-family: 'Space Grotesk', sans-serif;
   font-size: 9px;
   letter-spacing: 0.24em;
-  color: rgba(243, 210, 133, 0.85);
+  color: var(--ink-muted);
   font-weight: 600;
 }
 
@@ -1362,7 +1362,7 @@ html, body {
   font-family: 'Space Grotesk', sans-serif;
   font-size: 24px;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--ink);
   margin-top: 4px;
   letter-spacing: -0.025em;
 }
@@ -1370,15 +1370,15 @@ html, body {
 .mm-core-sub {
   display: block;
   font-size: 11px;
-  color: rgba(255, 255, 255, 0.58);
+  color: var(--ink-secondary);
   margin-top: 3px;
 }
 
 .mm-core-pct {
   display: block;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 22px;
-  color: #34d399;
+  font-size: 21px;
+  color: var(--mint);
   font-weight: 700;
   margin-top: 7px;
 }
