@@ -60,11 +60,15 @@ const el = {
   cloudDisconnectBtn: document.getElementById('cloudDisconnectBtn'),
 
   mindmapBackBtn: document.getElementById('mindmapBackBtn'),
-  mmLeftBranchLabel: document.getElementById('mmLeftBranchLabel'),
+  mmCoreKicker: document.getElementById('mmCoreKicker'),
   mmCoreTitle: document.getElementById('mmCoreTitle'),
   mmCoreSub: document.getElementById('mmCoreSub'),
   mindmapStage: document.getElementById('mindmapStage'),
-  mindmapSvg: document.getElementById('mindmapSvg'),
+  orreryStage: document.getElementById('orreryStage'),
+  orreryTicks: document.getElementById('orreryTicks'),
+  orreryTelemetry: document.getElementById('orreryTelemetry'),
+  orrProgBoth: document.getElementById('orrProgBoth'),
+  orrProgFl: document.getElementById('orrProgFl'),
   mmCoreNode: document.getElementById('mmCoreNode'),
   mmCoreRingFill: document.getElementById('mmCoreRingFill'),
   mmCorePct: document.getElementById('mmCorePct'),
@@ -332,38 +336,42 @@ async function renderScore() {
   }
 }
 
-// --- VIEW 0: HOME PIECE LIVE PROGRESS + KINETIC STAFF ANIMATION + 3D TILT ---
+// --- VIEW 0: HOME PIECE LIVE PROGRESS + KINETIC SPLIT-BAR THEATER + 3D TILT ---
 function renderHomeStats() {
   const el25 = document.getElementById('homePctOp25');
   const el10 = document.getElementById('homePctOp10');
+  const ring25 = document.getElementById('homeRingOp25');
+  const ring10 = document.getElementById('homeRingOp10');
   if (!el25 || !el10) return;
   const s25 = new PracticeStore(PIECES['chopin-op25-no11']).getSummary();
   const s10 = new PracticeStore(PIECES['chopin-op10-no1']).getSummary();
   el25.textContent = `${Math.round(s25.totalPct)}%`;
   el10.textContent = `${Math.round(s10.totalPct)}%`;
+  setSvgRing(ring25, 30, s25.totalPct);
+  setSvgRing(ring10, 30, s10.totalPct);
 }
 
 function initHomeAnimations() {
   const staffCard = document.getElementById('visualStaffCard');
   const spotlight = document.getElementById('cardSpotlight');
-  const playhead = document.getElementById('demoPlayhead');
-  const barHl = document.getElementById('demoBarHl');
-  const bar1 = document.getElementById('demoBar1');
-  const bar2 = document.getElementById('demoBar2');
+  const splitStage = document.getElementById('splitBarsStage');
+  const ph1 = document.getElementById('demoPlayhead1');
+  const ph2 = document.getElementById('demoPlayhead2');
   const phaseLabel = document.getElementById('demoPhaseLabel');
   const bpmLabel = document.getElementById('demoBpmLabel');
   const progFill = document.getElementById('demoProgFill');
   const progTxt = document.getElementById('demoProgTxt');
   const beats = document.querySelectorAll('#demoBeats .demo-beat');
+  const segBtns = document.querySelectorAll('#theaterSeg .t-seg-btn');
 
-  // 1. Subtle 3D perspective tilt + cursor spotlight on staff showcase card
+  // 1. Subtle 3D perspective tilt + cursor spotlight on floating showcase card
   if (staffCard) {
     staffCard.addEventListener('mousemove', (e) => {
       const r = staffCard.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width;
       const y = (e.clientY - r.top) / r.height;
-      const rotY = (x - 0.5) * 10;
-      const rotX = (0.5 - y) * 8;
+      const rotY = (x - 0.5) * 7;
+      const rotX = (0.5 - y) * 5;
       staffCard.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-2px)`;
       if (spotlight) {
         spotlight.style.setProperty('--mx', `${(x * 100).toFixed(1)}%`);
@@ -375,46 +383,78 @@ function initHomeAnimations() {
     });
   }
 
-  // 2. Live animated musical staff loop:
-  // Phase 0: Bar 1 isolated (88 BPM) -> Phase 1: Bar 2 isolated (112 BPM) -> Phase 2: Combined Pair (138 BPM, 100%)
-  if (!playhead || !barHl) return;
-  const noteXs = [44, 72, 100, 128, 156, 212, 240, 268, 296, 324];
+  // 2. Interactive Split-Bar Showcase Loop (User-clickable + Auto-cycling)
+  if (!splitStage || !ph1 || !ph2) return;
+  const localXs = [34, 64, 94, 124, 154];
   const phases = [
-    { label: 'BAR 1 · ISOLATED', bpm: 88,  pct: 64,  hlX: 14,  hlW: 168, dim1: false, dim2: true,  notes: [0, 1, 2, 3, 4] },
-    { label: 'BAR 2 · ISOLATED', bpm: 112, pct: 81,  hlX: 186, hlW: 156, dim1: true,  dim2: false, notes: [5, 6, 7, 8, 9] },
-    { label: 'PAIRED · FLUIDITY', bpm: 138, pct: 100, hlX: 14,  hlW: 328, dim1: false, dim2: false, notes: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] },
+    {
+      caption: 'Isolate one bar until it sits cleanly under the fingers.',
+      bpm: 88,
+      pct: 64,
+      notes: [0, 1, 2, 3, 4],
+    },
+    {
+      caption: 'Drill the next bar on its own so weak spots have nowhere to hide.',
+      bpm: 112,
+      pct: 81,
+      notes: [5, 6, 7, 8, 9],
+    },
+    {
+      caption: 'Snap consecutive excerpts together to master the seam at full speed.',
+      bpm: 138,
+      pct: 100,
+      notes: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+    },
   ];
 
   let phaseIdx = 0;
   let stepInPhase = 0;
 
+  const applyPhaseVisuals = (idx) => {
+    const p = phases[idx];
+    splitStage.dataset.phase = String(idx);
+    segBtns.forEach((b) => b.classList.toggle('active', Number(b.dataset.phase) === idx));
+    phaseLabel.textContent = p.caption;
+    bpmLabel.textContent = `♩ = ${p.bpm}`;
+    progFill.style.width = `${p.pct}%`;
+    progTxt.textContent = `${p.pct}%`;
+  };
+
+  segBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      phaseIdx = Number(btn.dataset.phase);
+      stepInPhase = 0;
+      applyPhaseVisuals(phaseIdx);
+    });
+  });
+
+  applyPhaseVisuals(0);
+
   setInterval(() => {
     if (ui.view !== 'home') return;
     const p = phases[phaseIdx];
+    if (stepInPhase === 0) applyPhaseVisuals(phaseIdx);
+
     const noteIdx = p.notes[stepInPhase];
-    const x = noteXs[noteIdx];
+    const isBar1 = noteIdx < 5;
+    const x = localXs[noteIdx % 5];
 
-    // Update phase visuals on first beat of phase
-    if (stepInPhase === 0) {
-      phaseLabel.textContent = p.label;
-      bpmLabel.textContent = `♩ = ${p.bpm}`;
-      progFill.style.width = `${p.pct}%`;
-      progTxt.textContent = `${p.pct}% of target`;
-      barHl.setAttribute('x', p.hlX);
-      barHl.setAttribute('width', p.hlW);
-      bar1.classList.toggle('dimmed', p.dim1);
-      bar2.classList.toggle('dimmed', p.dim2);
+    if (isBar1) {
+      ph1.setAttribute('x1', x);
+      ph1.setAttribute('x2', x);
+      ph1.style.opacity = '1';
+      ph2.style.opacity = '0';
+    } else {
+      ph2.setAttribute('x1', x);
+      ph2.setAttribute('x2', x);
+      ph2.style.opacity = '1';
+      ph1.style.opacity = '0';
     }
-
-    // Move playhead & pulse active notehead + halo
-    playhead.setAttribute('x1', x);
-    playhead.setAttribute('x2', x);
 
     document.querySelectorAll('.note-head, .note-halo').forEach((n) => {
       n.classList.toggle('lit', Number(n.dataset.note) === noteIdx);
     });
 
-    // Pulse beat dots
     const beatIdx = stepInPhase % 4;
     beats.forEach((b, i) => b.classList.toggle('active', i === beatIdx));
 
@@ -423,84 +463,105 @@ function initHomeAnimations() {
       stepInPhase = 0;
       phaseIdx = (phaseIdx + 1) % phases.length;
     }
-  }, 340);
+  }, 360);
 }
 
-// --- VIEW 1: PRACTICE MAP (UNIFIED STUDIO HUB) ---
+// --- VIEW 1: LIVING ORRERY PRACTICE MAP ---
+let orreryMetaCache = {};
+
+function initOrreryBezel() {
+  if (!el.orreryTicks || el.orreryTicks.childElementCount > 0) return;
+  for (let i = 0; i < 120; i++) {
+    const a = (i * 3) * (Math.PI / 180);
+    const major = i % 10 === 0;
+    const r1 = major ? 243 : 248;
+    const r2 = 254;
+    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    line.setAttribute('x1', (320 + r1 * Math.cos(a)).toFixed(1));
+    line.setAttribute('y1', (270 + r1 * Math.sin(a)).toFixed(1));
+    line.setAttribute('x2', (320 + r2 * Math.cos(a)).toFixed(1));
+    line.setAttribute('y2', (270 + r2 * Math.sin(a)).toFixed(1));
+    line.setAttribute('stroke', major ? 'rgba(14,16,21,0.22)' : 'rgba(14,16,21,0.09)');
+    line.setAttribute('stroke-width', major ? '1.2' : '0.8');
+    el.orreryTicks.appendChild(line);
+  }
+}
+
+function setSvgRing(ringEl, radius, pct) {
+  if (!ringEl) return;
+  const c = 2 * Math.PI * radius;
+  const clamped = Math.max(0, Math.min(100, pct));
+  ringEl.style.strokeDasharray = c.toFixed(2);
+  ringEl.style.strokeDashoffset = (c * (1 - clamped / 100)).toFixed(2);
+}
+
 function renderMindMap() {
+  initOrreryBezel();
   const piece = getPiece();
   const sum = store.getSummary();
+  const pieceSub = `${piece.subtitle.replace(/^in\s+/i, '')} · ${piece.tempoMarking}`;
+
+  if (el.mmCoreKicker) el.mmCoreKicker.textContent = 'FRÉDÉRIC CHOPIN';
   el.mmCoreTitle.textContent = piece.shortLabel;
-  el.mmCoreSub.textContent = `${piece.subtitle.replace(/^in\s+/i, '')} · ${piece.tempoMarking}`;
-  el.mmLeftBranchLabel.textContent = 'HANDS TOGETHER';
+  el.mmCoreSub.textContent = pieceSub;
 
   if (document.activeElement !== el.goalBpmInput) {
     el.goalBpmInput.value = sum.goal;
   }
   el.resetGoalBtn.hidden = !store.state.isCustomGoal;
 
-  const circ = 2 * Math.PI * 61; // 383.27
   const totalPct = Math.max(0, Math.min(100, sum.totalPct));
-  el.mmCoreRingFill.style.strokeDashoffset = (circ * (1 - totalPct / 100)).toFixed(2);
+  setSvgRing(el.mmCoreRingFill, 71, totalPct);
   el.mmCorePct.textContent = `${Math.round(totalPct)}%`;
 
-  const exCount = piece.singleExcerpts.length;
-  document.getElementById('sub-single-both').textContent = `${exCount} Excerpts · Grand Staff`;
-  document.getElementById('sub-single-rh').textContent = `${exCount} Excerpts · Treble`;
-  document.getElementById('sub-single-lh').textContent = `${exCount} Excerpts · Bass`;
-  document.getElementById('sub-combined-both').textContent = `${piece.combinedExcerpts.length} Combined Pairs · Transitions`;
+  // Live progress arcs directly along the concentric orbital tracks
+  setSvgRing(el.orrProgBoth, 178, sum.both.pct);
+  setSvgRing(el.orrProgFl, 236, sum.fluidity.pct);
 
-  const singleMap = [
-    { key: 'both', stat: sum.both },
-    { key: 'rh',   stat: sum.rh },
-    { key: 'lh',   stat: sum.lh },
+  const exCount = piece.singleExcerpts.length;
+  const flCount = piece.combinedExcerpts.length;
+
+  document.getElementById('sub-single-both').textContent = `${exCount} excerpts`;
+  document.getElementById('sub-single-rh').textContent = `${exCount} bars`;
+  document.getElementById('sub-single-lh').textContent = `${exCount} bars`;
+  document.getElementById('sub-combined-both').textContent = `${flCount} seams`;
+
+  const modules = [
+    { id: 'node-single-both', key: 'single-both', kicker: '40% WEIGHT', title: 'Both Hands', stat: sum.both, telemetry: `Both Hands · ${sum.both.practiced} / ${piece.totalMeasures} measures practiced · avg ${sum.both.avgBpm} BPM` },
+    { id: 'node-single-rh',   key: 'single-rh',   kicker: '15% WEIGHT', title: 'Right Hand', stat: sum.rh,   telemetry: `Right Hand · ${sum.rh.practiced} / ${piece.totalMeasures} measures practiced · avg ${sum.rh.avgBpm} BPM` },
+    { id: 'node-single-lh',   key: 'single-lh',   kicker: '15% WEIGHT', title: 'Left Hand',  stat: sum.lh,   telemetry: `Left Hand · ${sum.lh.practiced} / ${piece.totalMeasures} measures practiced · avg ${sum.lh.avgBpm} BPM` },
+    { id: 'node-combined-both', key: 'combined-both', kicker: '30% WEIGHT', title: 'Fluidity', stat: sum.fluidity, telemetry: `Fluidity Links · ${sum.fluidity.practiced} / ${sum.fluidity.total} consecutive pairs practiced` },
   ];
-  for (const { key, stat } of singleMap) {
-    document.getElementById(`pct-single-${key}`).textContent = `${Math.round(stat.pct)}%`;
-    document.getElementById(`bar-single-${key}`).style.width = `${stat.pct.toFixed(1)}%`;
-    document.getElementById(`meta-single-${key}`).textContent = `${stat.practiced} / ${piece.totalMeasures} measures · avg ${stat.avgBpm} BPM`;
+
+  orreryMetaCache = {
+    defaultKicker: 'FRÉDÉRIC CHOPIN',
+    defaultTitle: piece.shortLabel,
+    defaultSub: pieceSub,
+    defaultPct: `${Math.round(totalPct)}%`,
+    defaultTelemetry: 'Hover to pause orbit · Select any module to practice',
+    byId: {},
+  };
+
+  for (const m of modules) {
+    const pctRounded = Math.round(m.stat.pct);
+    document.getElementById(`pct-${m.key}`).textContent = `${pctRounded}%`;
+    setSvgRing(document.getElementById(`ring-${m.key}`), 14, m.stat.pct);
+    orreryMetaCache.byId[m.id] = {
+      kicker: m.kicker,
+      title: m.title,
+      sub: m.id === 'node-combined-both' ? `${sum.fluidity.practiced} / ${sum.fluidity.total} seams` : `${m.stat.practiced} / ${piece.totalMeasures} bars · ${m.stat.avgBpm} BPM`,
+      pct: `${pctRounded}%`,
+      telemetry: m.telemetry,
+    };
   }
 
-  document.getElementById('pct-combined-both').textContent = `${Math.round(sum.fluidity.pct)}%`;
-  document.getElementById('bar-combined-both').style.width = `${sum.fluidity.pct.toFixed(1)}%`;
-  document.getElementById('meta-combined-both').textContent = `${sum.fluidity.practiced} / ${sum.fluidity.total} fluidity links`;
+  if (el.orreryTelemetry) {
+    el.orreryTelemetry.textContent = orreryMetaCache.defaultTelemetry;
+  }
 }
 
 function drawMindMapLines() {
-  if (ui.view !== 'mindmap') return;
-  const stageRect = el.mindmapStage.getBoundingClientRect();
-  const coreRect = el.mmCoreNode.getBoundingClientRect();
-  if (stageRect.width < 100 || coreRect.width < 20) return;
-
-  const cy = coreRect.top + coreRect.height / 2 - stageRect.top;
-
-  el.mindmapSvg.setAttribute('viewBox', `0 0 ${stageRect.width} ${stageRect.height}`);
-  el.mindmapSvg.innerHTML = '';
-
-  const nodes = el.mindmapStage.querySelectorAll('.mm-node');
-  nodes.forEach((node, idx) => {
-    const r = node.getBoundingClientRect();
-    const isLeft = r.left + r.width / 2 < coreRect.left + coreRect.width / 2;
-    const x1 = isLeft ? coreRect.left - stageRect.left + 8 : coreRect.right - stageRect.left - 8;
-    const y1 = cy;
-    const x2 = isLeft ? r.right - stageRect.left : r.left - stageRect.left;
-    const y2 = r.top + r.height / 2 - stageRect.top;
-    const midX = (x1 + x2) / 2;
-    const d = `M ${x1} ${y1} C ${midX} ${y1}, ${midX} ${y2}, ${x2} ${y2}`;
-
-    const basePath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    basePath.setAttribute('d', d);
-    basePath.setAttribute('class', 'mm-curve');
-    basePath.dataset.targetId = node.id;
-    el.mindmapSvg.appendChild(basePath);
-
-    const flowPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    flowPath.setAttribute('d', d);
-    flowPath.setAttribute('class', 'mm-curve-flow');
-    flowPath.style.animationDelay = `${idx * 0.65}s`;
-    flowPath.dataset.targetId = node.id;
-    el.mindmapSvg.appendChild(flowPath);
-  });
+  // Orbital geometry is self-contained inside #orrerySvg
 }
 
 // --- VIEW 3: CALM CHAPTER-BASED SELECTOR ---
@@ -761,18 +822,36 @@ function bindEvents() {
     selectPiece(btn.dataset.piece);
   });
 
-  // Practice Map back & node clicks
+  // Practice Map back & Living Orrery planet interactions
   el.mindmapBackBtn.addEventListener('click', () => navigateTo('home'));
 
-  const mmLayout = el.mindmapStage.querySelector('.mindmap-layout');
   document.querySelectorAll('.mm-node').forEach((node) => {
     node.addEventListener('mouseenter', () => {
-      if (mmLayout) mmLayout.classList.add('has-hover');
-      el.mindmapSvg.querySelectorAll(`[data-target-id="${node.id}"]`).forEach((c) => c.classList.add('lit'));
+      el.orreryStage?.classList.add('has-hover');
+      node.classList.add('is-hovered');
+      const track = node.dataset.track ? document.getElementById(node.dataset.track) : null;
+      if (track) track.classList.add('lit');
+      const info = orreryMetaCache.byId?.[node.id];
+      if (info) {
+        if (el.mmCoreKicker) el.mmCoreKicker.textContent = info.kicker;
+        el.mmCoreTitle.textContent = info.title;
+        el.mmCoreSub.textContent = info.sub;
+        el.mmCorePct.textContent = info.pct;
+        if (el.orreryTelemetry) el.orreryTelemetry.textContent = info.telemetry;
+      }
     });
     node.addEventListener('mouseleave', () => {
-      if (mmLayout) mmLayout.classList.remove('has-hover');
-      el.mindmapSvg.querySelectorAll(`[data-target-id="${node.id}"]`).forEach((c) => c.classList.remove('lit'));
+      el.orreryStage?.classList.remove('has-hover');
+      node.classList.remove('is-hovered');
+      const track = node.dataset.track ? document.getElementById(node.dataset.track) : null;
+      if (track) track.classList.remove('lit');
+      if (orreryMetaCache.defaultTitle) {
+        if (el.mmCoreKicker) el.mmCoreKicker.textContent = orreryMetaCache.defaultKicker;
+        el.mmCoreTitle.textContent = orreryMetaCache.defaultTitle;
+        el.mmCoreSub.textContent = orreryMetaCache.defaultSub;
+        el.mmCorePct.textContent = orreryMetaCache.defaultPct;
+        if (el.orreryTelemetry) el.orreryTelemetry.textContent = orreryMetaCache.defaultTelemetry;
+      }
     });
     node.addEventListener('click', () => {
       ui.scopeMode = node.dataset.scope;

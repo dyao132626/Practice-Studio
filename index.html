@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Chopin Études — Practice Studio</title>
+  <title>Armonía · Chopin Études Practice Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=14" />
+  <link rel="stylesheet" href="styles.css?v=16" />
   <script src="https://verovio-script.humdrum.org/scripts/verovio-toolkit-wasm.js" defer></script>
 </head>
 <body>
@@ -27,7 +27,7 @@
     <header class="floating-topbar">
       <div class="brand-chip">
         <span class="brand-dot"></span>
-        <span>ATELIER</span>
+        <span>ARMONÍA</span>
       </div>
 
       <nav class="piece-switcher" aria-label="Main navigation">
@@ -40,171 +40,201 @@
       </div>
     </header>
 
-    <div class="home-container">
-      <div class="home-split">
-        <!-- Left: Architectural Typography & Direct Copy -->
-        <div class="home-left">
-          <div class="home-kicker reveal" style="--d:0ms">CHOPIN ÉTUDES</div>
-          <h1 class="home-headline">
-            <span class="line-mask"><span class="line-reveal" style="--d:80ms">One bar</span></span>
-            <span class="line-mask"><span class="line-reveal" style="--d:180ms">at a time.</span></span>
-          </h1>
-          <p class="home-lead reveal" style="--d:280ms">
-            Play through a full page and you skip past the same hard bars every time.
-            Split the piece into short excerpts so every weak spot gets real work.
-          </p>
-
-          <div class="home-actions reveal" style="--d:380ms">
-            <button class="home-primary-btn" id="homeEnterBtn">
-              <span class="btn-sheen"></span>
-              <span>Open Studio</span>
-              <span class="cta-arrow">→</span>
-            </button>
-          </div>
+    <div class="home-container home-keynote">
+      <!-- Centered Monumental Apple-Style Hero -->
+      <div class="home-hero-center">
+        <div class="home-pill-kicker reveal" style="--d:0ms">
+          <span class="live-pulse-dot"></span>
+          <span>CHOPIN ÉTUDES · PRACTICE STUDIO</span>
         </div>
 
-        <!-- Right: Kinetic 3D Showcase with Animated Musical Staff & Live Piece Cards -->
-        <div class="home-visual reveal" style="--d:220ms" id="homeVisual">
-          <!-- Floating Animated Musical Staff Card -->
-          <div class="visual-staff-card" id="visualStaffCard" aria-hidden="true">
-            <div class="card-spotlight" id="cardSpotlight"></div>
-            <div class="staff-card-top">
-              <div class="staff-card-left">
-                <span class="live-pulse-dot"></span>
-                <span class="staff-card-tag" id="demoPhaseLabel">BAR 1 · ISOLATED</span>
-              </div>
-              <div class="staff-card-right">
-                <div class="demo-beats" id="demoBeats">
-                  <span class="demo-beat active"></span>
-                  <span class="demo-beat"></span>
-                  <span class="demo-beat"></span>
-                  <span class="demo-beat"></span>
-                </div>
-                <span class="staff-card-bpm" id="demoBpmLabel">♩ = 112</span>
-              </div>
+        <h1 class="home-headline-xl">
+          <span class="line-mask"><span class="line-reveal" style="--d:70ms">One bar</span></span>
+          <span class="line-mask"><span class="line-reveal headline-accent" style="--d:170ms">at a time.</span></span>
+        </h1>
+
+        <p class="home-lead-center reveal" style="--d:260ms">
+          Playing straight through lets you skip past the same hard bars every session.
+          Isolate each excerpt, build clean speed, then stitch the seams back together.
+        </p>
+
+        <div class="home-actions-center reveal" style="--d:340ms">
+          <button class="home-primary-btn" id="homeEnterBtn">
+            <span class="btn-sheen"></span>
+            <span>Open Studio</span>
+            <span class="cta-arrow">→</span>
+          </button>
+          <button class="home-secondary-btn" data-open-piece="chopin-op25-no11">
+            Start Op. 25, No. 11
+          </button>
+        </div>
+      </div>
+
+      <!-- Interactive Kinetic Split-Bar Showcase (Demonstrates Isolate -> Connect Live) -->
+      <div class="home-theater reveal" style="--d:400ms" id="homeVisual">
+        <!-- Subtle Rotating Orbital Rings Framing the Stage -->
+        <svg class="theater-orbits" viewBox="0 0 760 320" aria-hidden="true">
+          <ellipse cx="380" cy="160" rx="355" ry="128" fill="none" stroke="rgba(14,16,21,0.06)" stroke-dasharray="3 7" />
+          <ellipse cx="380" cy="160" rx="295" ry="102" fill="none" stroke="rgba(16,185,129,0.12)" />
+        </svg>
+
+        <div class="visual-staff-card theater-card" id="visualStaffCard">
+          <div class="card-spotlight" id="cardSpotlight"></div>
+
+          <!-- Interactive 3-Phase Apple Segmented Mode Bar -->
+          <div class="theater-top">
+            <div class="theater-seg" id="theaterSeg" role="tablist" aria-label="Practice method preview">
+              <button class="t-seg-btn active" data-phase="0" type="button">01 · Bar 1</button>
+              <button class="t-seg-btn" data-phase="1" type="button">02 · Bar 2</button>
+              <button class="t-seg-btn" data-phase="2" type="button">03 · Stitch Seam</button>
             </div>
-
-            <svg class="mini-staff-svg" viewBox="0 0 360 94" fill="none">
-              <!-- 5 crisp staff lines -->
-              <g stroke="#0e1015" stroke-opacity="0.18" stroke-width="1">
-                <line x1="12" y1="24" x2="348" y2="24" />
-                <line x1="12" y1="35" x2="348" y2="35" />
-                <line x1="12" y1="46" x2="348" y2="46" />
-                <line x1="12" y1="57" x2="348" y2="57" />
-                <line x1="12" y1="68" x2="348" y2="68" />
-              </g>
-              <!-- Barlines -->
-              <line x1="12" y1="24" x2="12" y2="68" stroke="#0e1015" stroke-width="1.5" />
-              <line x1="184" y1="24" x2="184" y2="68" stroke="#0e1015" stroke-opacity="0.4" stroke-width="1.2" />
-              <line x1="344" y1="24" x2="344" y2="68" stroke="#0e1015" stroke-width="1.2" />
-              <line x1="348" y1="24" x2="348" y2="68" stroke="#0e1015" stroke-width="3" />
-
-              <!-- Animated Bar Highlight Window -->
-              <rect class="demo-bar-hl" id="demoBarHl" x="14" y="14" width="168" height="64" rx="8" />
-              <!-- Animated Sweeping Playhead -->
-              <line class="demo-playhead" id="demoPlayhead" x1="44" y1="12" x2="44" y2="82" />
-
-              <!-- Bar 1 Notes (Rising) -->
-              <g class="demo-group" id="demoBar1">
-                <g stroke="#0e1015" stroke-width="1.5">
-                  <line x1="49" y1="61" x2="49" y2="28" />
-                  <line x1="77" y1="51" x2="77" y2="23" />
-                  <line x1="105" y1="40" x2="105" y2="18" />
-                  <line x1="133" y1="29" x2="133" y2="13" />
-                  <line x1="161" y1="23" x2="161" y2="10" />
-                  <line x1="49" y1="28" x2="161" y2="10" stroke-width="3.2" />
-                  <line x1="49" y1="34" x2="161" y2="16" stroke-width="2.2" />
-                </g>
-                <g class="demo-notes">
-                  <circle class="note-halo" data-note="0" cx="44" cy="62" r="10" />
-                  <ellipse class="note-head" data-note="0" cx="44" cy="62" rx="5.5" ry="4" transform="rotate(-18 44 62)" />
-                  <circle class="note-halo" data-note="1" cx="72" cy="52" r="10" />
-                  <ellipse class="note-head" data-note="1" cx="72" cy="52" rx="5.5" ry="4" transform="rotate(-18 72 52)" />
-                  <circle class="note-halo" data-note="2" cx="100" cy="41" r="10" />
-                  <ellipse class="note-head" data-note="2" cx="100" cy="41" rx="5.5" ry="4" transform="rotate(-18 100 41)" />
-                  <circle class="note-halo" data-note="3" cx="128" cy="30" r="10" />
-                  <ellipse class="note-head" data-note="3" cx="128" cy="30" rx="5.5" ry="4" transform="rotate(-18 128 30)" />
-                  <circle class="note-halo" data-note="4" cx="156" cy="24" r="10" />
-                  <ellipse class="note-head" data-note="4" cx="156" cy="24" rx="5.5" ry="4" transform="rotate(-18 156 24)" />
-                </g>
-              </g>
-
-              <!-- Bar 2 Notes (Descending) -->
-              <g class="demo-group" id="demoBar2">
-                <g stroke="#0e1015" stroke-width="1.5">
-                  <line x1="207" y1="25" x2="207" y2="58" />
-                  <line x1="235" y1="36" x2="235" y2="64" />
-                  <line x1="263" y1="47" x2="263" y2="70" />
-                  <line x1="291" y1="58" x2="291" y2="76" />
-                  <line x1="319" y1="64" x2="319" y2="80" />
-                  <line x1="207" y1="58" x2="319" y2="80" stroke-width="3.2" />
-                  <line x1="207" y1="52" x2="319" y2="74" stroke-width="2.2" />
-                </g>
-                <g class="demo-notes">
-                  <circle class="note-halo" data-note="5" cx="212" cy="24" r="10" />
-                  <ellipse class="note-head" data-note="5" cx="212" cy="24" rx="5.5" ry="4" transform="rotate(-18 212 24)" />
-                  <circle class="note-halo" data-note="6" cx="240" cy="35" r="10" />
-                  <ellipse class="note-head" data-note="6" cx="240" cy="35" rx="5.5" ry="4" transform="rotate(-18 240 35)" />
-                  <circle class="note-halo" data-note="7" cx="268" cy="46" r="10" />
-                  <ellipse class="note-head" data-note="7" cx="268" cy="46" rx="5.5" ry="4" transform="rotate(-18 268 46)" />
-                  <circle class="note-halo" data-note="8" cx="296" cy="57" r="10" />
-                  <ellipse class="note-head" data-note="8" cx="296" cy="57" rx="5.5" ry="4" transform="rotate(-18 296 57)" />
-                  <circle class="note-halo" data-note="9" cx="324" cy="63" r="10" />
-                  <ellipse class="note-head" data-note="9" cx="324" cy="63" rx="5.5" ry="4" transform="rotate(-18 324 63)" />
-                </g>
-              </g>
-            </svg>
-
-            <div class="staff-card-foot">
-              <div class="demo-prog-track"><div class="demo-prog-fill" id="demoProgFill"></div></div>
-              <span class="demo-prog-txt" id="demoProgTxt">81% of target</span>
+            <div class="staff-card-right">
+              <div class="demo-beats" id="demoBeats">
+                <span class="demo-beat active"></span>
+                <span class="demo-beat"></span>
+                <span class="demo-beat"></span>
+                <span class="demo-beat"></span>
+              </div>
+              <span class="staff-card-bpm" id="demoBpmLabel">♩ = 88</span>
             </div>
           </div>
 
-          <!-- Two Live Interactive Piece Cards -->
-          <div class="visual-piece-stack">
-            <button class="home-piece-card" data-open-piece="chopin-op25-no11">
-              <div class="hpc-left">
-                <span class="hpc-key">A MINOR</span>
-                <h3>Op. 25, No. 11</h3>
-                <span class="hpc-sub">Winter Wind · 92 excerpts</span>
+          <!-- Physically Splitting & Magnetic-Snapping Musical Bars -->
+          <div class="split-bars-stage" id="splitBarsStage" data-phase="0">
+            <!-- Bar 1 Card -->
+            <div class="split-bar-unit" id="splitBar1">
+              <div class="split-bar-meta">
+                <span>EXCERPT A</span>
+                <span class="split-bar-tag">m. 5</span>
               </div>
-              <div class="hpc-right">
-                <span class="hpc-pct" id="homePctOp25">0%</span>
-                <span class="hpc-arrow">→</span>
-              </div>
-            </button>
+              <svg class="mini-staff-svg" viewBox="0 0 185 88" fill="none">
+                <g stroke="#0e1015" stroke-opacity="0.18" stroke-width="1">
+                  <line x1="8" y1="20" x2="178" y2="20" /><line x1="8" y1="31" x2="178" y2="31" />
+                  <line x1="8" y1="42" x2="178" y2="42" /><line x1="8" y1="53" x2="178" y2="53" />
+                  <line x1="8" y1="64" x2="178" y2="64" />
+                </g>
+                <line x1="8" y1="20" x2="8" y2="64" stroke="#0e1015" stroke-width="1.5" />
+                <line x1="178" y1="20" x2="178" y2="64" stroke="#0e1015" stroke-opacity="0.35" stroke-width="1.2" />
+                <line class="demo-playhead" id="demoPlayhead1" x1="34" y1="10" x2="34" y2="76" />
+                <g stroke="#0e1015" stroke-width="1.4">
+                  <line x1="39" y1="57" x2="39" y2="24" /><line x1="69" y1="47" x2="69" y2="19" />
+                  <line x1="99" y1="36" x2="99" y2="14" /><line x1="129" y1="26" x2="129" y2="10" />
+                  <line x1="159" y1="20" x2="159" y2="8" />
+                  <line x1="39" y1="24" x2="159" y2="8" stroke-width="3" />
+                  <line x1="39" y1="30" x2="159" y2="14" stroke-width="2" />
+                </g>
+                <g class="demo-notes">
+                  <circle class="note-halo" data-note="0" cx="34" cy="58" r="10" /><ellipse class="note-head" data-note="0" cx="34" cy="58" rx="5.5" ry="4" transform="rotate(-18 34 58)" />
+                  <circle class="note-halo" data-note="1" cx="64" cy="48" r="10" /><ellipse class="note-head" data-note="1" cx="64" cy="48" rx="5.5" ry="4" transform="rotate(-18 64 48)" />
+                  <circle class="note-halo" data-note="2" cx="94" cy="37" r="10" /><ellipse class="note-head" data-note="2" cx="94" cy="37" rx="5.5" ry="4" transform="rotate(-18 94 37)" />
+                  <circle class="note-halo" data-note="3" cx="124" cy="27" r="10" /><ellipse class="note-head" data-note="3" cx="124" cy="27" rx="5.5" ry="4" transform="rotate(-18 124 27)" />
+                  <circle class="note-halo" data-note="4" cx="154" cy="21" r="10" /><ellipse class="note-head" data-note="4" cx="154" cy="21" rx="5.5" ry="4" transform="rotate(-18 154 21)" />
+                </g>
+              </svg>
+            </div>
 
-            <button class="home-piece-card" data-open-piece="chopin-op10-no1">
-              <div class="hpc-left">
-                <span class="hpc-key">C MAJOR</span>
-                <h3>Op. 10, No. 1</h3>
-                <span class="hpc-sub">Waterfall · 38 excerpts</span>
+            <!-- Glowing Fluidity Seam Connector Between Bars -->
+            <div class="split-seam-bridge" id="splitSeamBridge" aria-hidden="true">
+              <span class="seam-link-badge">⇄</span>
+            </div>
+
+            <!-- Bar 2 Card -->
+            <div class="split-bar-unit" id="splitBar2">
+              <div class="split-bar-meta">
+                <span>EXCERPT B</span>
+                <span class="split-bar-tag">m. 6</span>
               </div>
-              <div class="hpc-right">
-                <span class="hpc-pct" id="homePctOp10">0%</span>
-                <span class="hpc-arrow">→</span>
-              </div>
-            </button>
+              <svg class="mini-staff-svg" viewBox="0 0 185 88" fill="none">
+                <g stroke="#0e1015" stroke-opacity="0.18" stroke-width="1">
+                  <line x1="8" y1="20" x2="178" y2="20" /><line x1="8" y1="31" x2="178" y2="31" />
+                  <line x1="8" y1="42" x2="178" y2="42" /><line x1="8" y1="53" x2="178" y2="53" />
+                  <line x1="8" y1="64" x2="178" y2="64" />
+                </g>
+                <line x1="8" y1="20" x2="8" y2="64" stroke="#0e1015" stroke-opacity="0.35" stroke-width="1.2" />
+                <line x1="173" y1="20" x2="173" y2="64" stroke="#0e1015" stroke-width="1.2" />
+                <line x1="177" y1="20" x2="177" y2="64" stroke="#0e1015" stroke-width="3" />
+                <line class="demo-playhead" id="demoPlayhead2" x1="34" y1="10" x2="34" y2="76" />
+                <g stroke="#0e1015" stroke-width="1.4">
+                  <line x1="29" y1="21" x2="29" y2="54" /><line x1="59" y1="32" x2="59" y2="60" />
+                  <line x1="89" y1="43" x2="89" y2="66" /><line x1="119" y1="53" x2="119" y2="72" />
+                  <line x1="149" y1="59" x2="149" y2="76" />
+                  <line x1="29" y1="54" x2="149" y2="76" stroke-width="3" />
+                  <line x1="29" y1="48" x2="149" y2="70" stroke-width="2" />
+                </g>
+                <g class="demo-notes">
+                  <circle class="note-halo" data-note="5" cx="34" cy="20" r="10" /><ellipse class="note-head" data-note="5" cx="34" cy="20" rx="5.5" ry="4" transform="rotate(-18 34 20)" />
+                  <circle class="note-halo" data-note="6" cx="64" cy="31" r="10" /><ellipse class="note-head" data-note="6" cx="64" cy="31" rx="5.5" ry="4" transform="rotate(-18 64 31)" />
+                  <circle class="note-halo" data-note="7" cx="94" cy="42" r="10" /><ellipse class="note-head" data-note="7" cx="94" cy="42" rx="5.5" ry="4" transform="rotate(-18 94 42)" />
+                  <circle class="note-halo" data-note="8" cx="124" cy="52" r="10" /><ellipse class="note-head" data-note="8" cx="124" cy="52" rx="5.5" ry="4" transform="rotate(-18 124 52)" />
+                  <circle class="note-halo" data-note="9" cx="154" cy="58" r="10" /><ellipse class="note-head" data-note="9" cx="154" cy="58" rx="5.5" ry="4" transform="rotate(-18 154 58)" />
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <div class="staff-card-foot">
+            <span class="theater-caption" id="demoPhaseLabel">Isolate one bar until it sits cleanly under the fingers.</span>
+            <div class="theater-prog-group">
+              <div class="demo-prog-track"><div class="demo-prog-fill" id="demoProgFill"></div></div>
+              <span class="demo-prog-txt" id="demoProgTxt">64%</span>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- Quiet Minimalist Spec Strip -->
-      <div class="home-spec-strip reveal" style="--d:460ms">
+      <!-- Sculptural Glass Repertoire Cards with Live Orbital Progress Rings -->
+      <div class="home-repertoire-grid reveal" style="--d:480ms">
+        <button class="repertoire-card" data-open-piece="chopin-op25-no11">
+          <div class="rep-left">
+            <span class="rep-kicker">A MINOR · ALLEGRO CON BRIO · ♩ = 138</span>
+            <h3>Op. 25, No. 11</h3>
+            <p class="rep-sub">Winter Wind · 92 single-bar excerpts · 91 fluidity seams</p>
+            <span class="rep-cta">Open Practice Map →</span>
+          </div>
+          <div class="rep-ring-wrap">
+            <svg class="rep-ring-svg" viewBox="0 0 72 72">
+              <circle class="rep-ring-track" cx="36" cy="36" r="30" />
+              <circle class="rep-ring-fill" id="homeRingOp25" cx="36" cy="36" r="30" stroke-dasharray="188.5" stroke-dashoffset="188.5" />
+            </svg>
+            <span class="rep-ring-pct" id="homePctOp25">0%</span>
+          </div>
+        </button>
+
+        <button class="repertoire-card" data-open-piece="chopin-op10-no1">
+          <div class="rep-left">
+            <span class="rep-kicker">C MAJOR · ALLEGRO · ♩ = 176</span>
+            <h3>Op. 10, No. 1</h3>
+            <p class="rep-sub">Waterfall · 38 two-bar excerpts · 37 fluidity seams</p>
+            <span class="rep-cta">Open Practice Map →</span>
+          </div>
+          <div class="rep-ring-wrap">
+            <svg class="rep-ring-svg" viewBox="0 0 72 72">
+              <circle class="rep-ring-track" cx="36" cy="36" r="30" />
+              <circle class="rep-ring-fill" id="homeRingOp10" cx="36" cy="36" r="30" stroke-dasharray="188.5" stroke-dashoffset="188.5" />
+            </svg>
+            <span class="rep-ring-pct" id="homePctOp10">0%</span>
+          </div>
+        </button>
+      </div>
+
+      <!-- Quiet 3-Pillar Method Strip -->
+      <div class="home-spec-strip reveal" style="--d:540ms">
         <div class="spec-item">
-          <span class="spec-title">1 to 2 bars</span>
-          <span class="spec-desc">Separate hands, then together.</span>
+          <span class="spec-num">01</span>
+          <span class="spec-title">Isolate the bar</span>
+          <span class="spec-desc">Work right hand, left hand, and both hands on one short excerpt.</span>
         </div>
         <div class="spec-divider"></div>
         <div class="spec-item">
-          <span class="spec-title">Paired transitions</span>
-          <span class="spec-desc">Join consecutive excerpts for flow.</span>
+          <span class="spec-num">02</span>
+          <span class="spec-title">Connect the seams</span>
+          <span class="spec-desc">Pair adjacent excerpts so leaps and hand shifts hold at speed.</span>
         </div>
         <div class="spec-divider"></div>
         <div class="spec-item">
-          <span class="spec-title">Metronome tracking</span>
-          <span class="spec-desc">Log speed per excerpt across the whole piece.</span>
+          <span class="spec-num">03</span>
+          <span class="spec-title">Track real tempo</span>
+          <span class="spec-desc">Log your cleanest metronome speed per excerpt and sync across devices.</span>
         </div>
       </div>
     </div>
@@ -217,7 +247,7 @@
     <header class="floating-topbar">
       <button class="brand-chip brand-btn" id="mindmapBackBtn" title="Back to Home">
         <span class="brand-dot"></span>
-        <span>ATELIER</span>
+        <span>ARMONÍA</span>
       </button>
 
       <!-- Minimalist Centered Piece Switcher -->
@@ -241,107 +271,160 @@
       </div>
     </header>
 
-    <div class="mindmap-stage" id="mindmapStage">
-      <!-- Dynamic Glowing & Flowing SVG Connectors -->
-      <svg class="mindmap-svg" id="mindmapSvg" aria-hidden="true"></svg>
+    <div class="mindmap-stage orrery-shell" id="mindmapStage">
+      <div class="orrery-stage" id="orreryStage">
+        <!-- Horological SVG Orbital Tracks, Vernier Bezel & Live Track Arcs -->
+        <svg class="orrery-svg" id="orrerySvg" viewBox="0 0 640 540" aria-hidden="true">
+          <!-- Rotating 120-tick vernier bezel populated via JS -->
+          <g class="orrery-bezel-spin" id="orreryTicks"></g>
+          <!-- Subtle hairlines -->
+          <line x1="320" y1="18" x2="320" y2="522" stroke="rgba(14,16,21,0.04)" stroke-width="1" />
+          <line x1="68" y1="270" x2="572" y2="270" stroke="rgba(14,16,21,0.04)" stroke-width="1" />
 
-      <div class="mindmap-layout">
-        <!-- Left Column: Individual Hands (2 balanced cards) -->
-        <div class="mm-col mm-col-left">
-          <div class="mm-branch-label">INDIVIDUAL HANDS</div>
+          <!-- 3 Concentric Orbital Tracks -->
+          <circle id="orrTrack3" class="orr-track" cx="320" cy="270" r="236" fill="none" stroke="rgba(14,16,21,0.09)" stroke-width="1.1" stroke-dasharray="3 6" />
+          <circle id="orrTrack2" class="orr-track" cx="320" cy="270" r="178" fill="none" stroke="rgba(14,16,21,0.12)" stroke-width="1.1" />
+          <circle id="orrTrack1" class="orr-track" cx="320" cy="270" r="118" fill="none" stroke="rgba(14,16,21,0.10)" stroke-width="1.1" />
 
-          <button class="mm-node" data-scope="single" data-hand="rh" id="node-single-rh">
-            <div class="mm-node-head">
-              <span class="mm-node-icon sky">𝄞</span>
-              <div class="mm-node-titles">
-                <div class="mm-title-line">
-                  <h3>Right Hand Only</h3>
-                  <span class="mm-weight">15%</span>
-                </div>
-                <span id="sub-single-rh">92 Excerpts · Treble</span>
-              </div>
-              <span class="mm-node-pct" id="pct-single-rh">0%</span>
-            </div>
-            <div class="mm-bar"><div class="mm-bar-fill sky" id="bar-single-rh" style="width:0%"></div></div>
-            <div class="mm-node-foot" id="meta-single-rh">0 / 96 measures · avg 0 BPM</div>
-          </button>
+          <!-- Live Progress Arcs Directly Along the Orbital Tracks -->
+          <g transform="rotate(-90 320 270)">
+            <circle id="orrProgFl"   class="orr-track-prog" cx="320" cy="270" r="236" fill="none" stroke="rgba(16,185,129,0.45)" stroke-width="2" stroke-linecap="round" />
+            <circle id="orrProgBoth" class="orr-track-prog" cx="320" cy="270" r="178" fill="none" stroke="rgba(14,16,21,0.38)" stroke-width="2" stroke-linecap="round" />
+          </g>
+        </svg>
 
-          <button class="mm-node" data-scope="single" data-hand="lh" id="node-single-lh">
-            <div class="mm-node-head">
-              <span class="mm-node-icon violet">𝄢</span>
-              <div class="mm-node-titles">
-                <div class="mm-title-line">
-                  <h3>Left Hand Only</h3>
-                  <span class="mm-weight">15%</span>
-                </div>
-                <span id="sub-single-lh">92 Excerpts · Bass</span>
-              </div>
-              <span class="mm-node-pct" id="pct-single-lh">0%</span>
-            </div>
-            <div class="mm-bar"><div class="mm-bar-fill violet" id="bar-single-lh" style="width:0%"></div></div>
-            <div class="mm-node-foot" id="meta-single-lh">0 / 96 measures · avg 0 BPM</div>
-          </button>
+        <!-- Central Luminous Piece Medallion -->
+        <div class="mm-core orrery-core" id="mmCoreNode">
+          <svg class="mm-core-ring" viewBox="0 0 160 160">
+            <defs>
+              <linearGradient id="coreRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#0e1015" />
+                <stop offset="100%" stop-color="#10b981" />
+              </linearGradient>
+            </defs>
+            <circle class="mm-core-ring-track" cx="80" cy="80" r="71" />
+            <circle class="mm-core-ring-fill" id="mmCoreRingFill" cx="80" cy="80" r="71" stroke-dasharray="446.11" stroke-dashoffset="446.11" />
+          </svg>
+          <div class="mm-core-inner">
+            <span class="mm-core-kicker" id="mmCoreKicker">FRÉDÉRIC CHOPIN</span>
+            <h2 id="mmCoreTitle">Op. 25, No. 11</h2>
+            <span class="mm-core-sub" id="mmCoreSub">A Minor · Allegro con brio</span>
+            <span class="mm-core-pct" id="mmCorePct">0%</span>
+          </div>
         </div>
 
-        <!-- Center Luminous White Core Orb -->
-        <div class="mm-core-wrap">
-          <div class="mm-core-orbit outer" aria-hidden="true"><span class="mm-core-sat"></span></div>
-          <div class="mm-core" id="mmCoreNode">
-            <svg class="mm-core-ring" viewBox="0 0 140 140">
-              <defs>
-                <linearGradient id="coreRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#0e1015" />
-                  <stop offset="100%" stop-color="#10b981" />
-                </linearGradient>
-              </defs>
-              <circle class="mm-core-ring-track" cx="70" cy="70" r="61" />
-              <circle class="mm-core-ring-fill" id="mmCoreRingFill" cx="70" cy="70" r="61" stroke-dasharray="383.27" stroke-dashoffset="383.27" />
-            </svg>
-            <div class="mm-core-inner">
-              <span class="mm-core-kicker">FRÉDÉRIC CHOPIN</span>
-              <h2 id="mmCoreTitle">Op. 25, No. 11</h2>
-              <span class="mm-core-sub" id="mmCoreSub">A Minor · Allegro con brio</span>
-              <span class="mm-core-pct" id="mmCorePct">0%</span>
+        <!-- Orbiting Planet 1: Right Hand (Inner Orbit, 15%) -->
+        <div class="orrery-arm" style="--dur:46s; --delay:-8s;">
+          <div class="orrery-radius" style="--rad:118px;">
+            <div class="orrery-counter" style="--dur:46s; --delay:-8s;">
+              <button class="orrery-planet mm-node" data-scope="single" data-hand="rh" data-track="orrTrack1" id="node-single-rh">
+                <span class="planet-ring-wrap">
+                  <svg class="planet-ring-svg" viewBox="0 0 36 36">
+                    <circle class="planet-ring-bg" cx="18" cy="18" r="14" />
+                    <circle class="planet-ring-fill amber" id="ring-single-rh" cx="18" cy="18" r="14" stroke-dasharray="87.96" stroke-dashoffset="87.96" />
+                  </svg>
+                  <span class="planet-glyph amber">𝄞</span>
+                </span>
+                <span class="planet-info">
+                  <span class="planet-top">
+                    <span class="planet-name">Right Hand</span>
+                    <span class="planet-wt">15%</span>
+                  </span>
+                  <span class="planet-meta">
+                    <span class="planet-pct amber" id="pct-single-rh">0%</span>
+                    <span class="planet-sub" id="sub-single-rh">92 bars</span>
+                  </span>
+                </span>
+              </button>
             </div>
           </div>
         </div>
 
-        <!-- Right Column: Hands Together (2 balanced cards) -->
-        <div class="mm-col mm-col-right">
-          <div class="mm-branch-label" id="mmLeftBranchLabel">HANDS TOGETHER</div>
-
-          <button class="mm-node" data-scope="single" data-hand="both" id="node-single-both">
-            <div class="mm-node-head">
-              <span class="mm-node-icon gold">◈</span>
-              <div class="mm-node-titles">
-                <div class="mm-title-line">
-                  <h3>Both Hands · Excerpts</h3>
-                  <span class="mm-weight">40%</span>
-                </div>
-                <span id="sub-single-both">92 Excerpts · Grand Staff</span>
-              </div>
-              <span class="mm-node-pct" id="pct-single-both">0%</span>
+        <!-- Orbiting Planet 2: Left Hand (Inner Orbit, opposite phase, 15%) -->
+        <div class="orrery-arm" style="--dur:46s; --delay:-31s;">
+          <div class="orrery-radius" style="--rad:118px;">
+            <div class="orrery-counter" style="--dur:46s; --delay:-31s;">
+              <button class="orrery-planet mm-node" data-scope="single" data-hand="lh" data-track="orrTrack1" id="node-single-lh">
+                <span class="planet-ring-wrap">
+                  <svg class="planet-ring-svg" viewBox="0 0 36 36">
+                    <circle class="planet-ring-bg" cx="18" cy="18" r="14" />
+                    <circle class="planet-ring-fill slate" id="ring-single-lh" cx="18" cy="18" r="14" stroke-dasharray="87.96" stroke-dashoffset="87.96" />
+                  </svg>
+                  <span class="planet-glyph slate">𝄢</span>
+                </span>
+                <span class="planet-info">
+                  <span class="planet-top">
+                    <span class="planet-name">Left Hand</span>
+                    <span class="planet-wt">15%</span>
+                  </span>
+                  <span class="planet-meta">
+                    <span class="planet-pct slate" id="pct-single-lh">0%</span>
+                    <span class="planet-sub" id="sub-single-lh">92 bars</span>
+                  </span>
+                </span>
+              </button>
             </div>
-            <div class="mm-bar"><div class="mm-bar-fill gold" id="bar-single-both" style="width:0%"></div></div>
-            <div class="mm-node-foot" id="meta-single-both">0 / 96 measures · avg 0 BPM</div>
-          </button>
-
-          <button class="mm-node" data-scope="combined" data-hand="both" id="node-combined-both">
-            <div class="mm-node-head">
-              <span class="mm-node-icon emerald">⇄</span>
-              <div class="mm-node-titles">
-                <div class="mm-title-line">
-                  <h3>Both Hands · Fluidity</h3>
-                  <span class="mm-weight emerald">30%</span>
-                </div>
-                <span id="sub-combined-both">91 Combined Pairs · Transitions</span>
-              </div>
-              <span class="mm-node-pct" id="pct-combined-both">0%</span>
-            </div>
-            <div class="mm-bar"><div class="mm-bar-fill emerald" id="bar-combined-both" style="width:0%"></div></div>
-            <div class="mm-node-foot" id="meta-combined-both">0 / 91 fluidity links</div>
-          </button>
+          </div>
         </div>
+
+        <!-- Orbiting Planet 3: Both Hands Excerpts (Middle Orbit, 40%) -->
+        <div class="orrery-arm" style="--dur:64s; --delay:-12s;">
+          <div class="orrery-radius" style="--rad:178px;">
+            <div class="orrery-counter" style="--dur:64s; --delay:-12s;">
+              <button class="orrery-planet primary mm-node" data-scope="single" data-hand="both" data-track="orrTrack2" id="node-single-both">
+                <span class="planet-ring-wrap">
+                  <svg class="planet-ring-svg" viewBox="0 0 36 36">
+                    <circle class="planet-ring-bg" cx="18" cy="18" r="14" />
+                    <circle class="planet-ring-fill ink" id="ring-single-both" cx="18" cy="18" r="14" stroke-dasharray="87.96" stroke-dashoffset="87.96" />
+                  </svg>
+                  <span class="planet-glyph ink">◈</span>
+                </span>
+                <span class="planet-info">
+                  <span class="planet-top">
+                    <span class="planet-name">Both Hands</span>
+                    <span class="planet-wt">40%</span>
+                  </span>
+                  <span class="planet-meta">
+                    <span class="planet-pct ink" id="pct-single-both">0%</span>
+                    <span class="planet-sub" id="sub-single-both">92 excerpts</span>
+                  </span>
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Orbiting Planet 4: Both Hands Fluidity (Outer Orbit, 30%) -->
+        <div class="orrery-arm" style="--dur:86s; --delay:-54s;">
+          <div class="orrery-radius" style="--rad:236px;">
+            <div class="orrery-counter" style="--dur:86s; --delay:-54s;">
+              <button class="orrery-planet featured mm-node" data-scope="combined" data-hand="both" data-track="orrTrack3" id="node-combined-both">
+                <span class="planet-ring-wrap">
+                  <svg class="planet-ring-svg" viewBox="0 0 36 36">
+                    <circle class="planet-ring-bg" cx="18" cy="18" r="14" />
+                    <circle class="planet-ring-fill emerald" id="ring-combined-both" cx="18" cy="18" r="14" stroke-dasharray="87.96" stroke-dashoffset="87.96" />
+                  </svg>
+                  <span class="planet-glyph emerald">⇄</span>
+                </span>
+                <span class="planet-info">
+                  <span class="planet-top">
+                    <span class="planet-name">Fluidity</span>
+                    <span class="planet-wt emerald">30%</span>
+                  </span>
+                  <span class="planet-meta">
+                    <span class="planet-pct emerald" id="pct-combined-both">0%</span>
+                    <span class="planet-sub" id="sub-combined-both">91 seams</span>
+                  </span>
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Clean Live Telemetry Footer Line -->
+      <div class="orrery-telemetry" id="orreryTelemetry">
+        Hover to pause orbit · Select any module to practice
       </div>
     </div>
   </section>
@@ -494,6 +577,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="js/app.js?v=13"></script>
+  <script type="module" src="js/app.js?v=16"></script>
 </body>
 </html>
