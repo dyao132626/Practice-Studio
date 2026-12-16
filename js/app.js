@@ -582,7 +582,9 @@ function renderSelector() {
         </div>
       </div>
       <div class="chapter-body">
-        <div class="tile-grid"></div>
+        <div class="chapter-body-inner">
+          <div class="tile-grid"></div>
+        </div>
       </div>
     `;
     const grid = card.querySelector('.tile-grid');
@@ -591,7 +593,7 @@ function renderSelector() {
     return;
   }
 
-  // Group into musical chapters (only 1 chapter open at a time!)
+  // Group into musical chapters (only 1 chapter open at a time, smooth CSS height transition)
   const defaultChapter = ui.openChapter || upNext.item.section.split(' → ')[0];
 
   for (const sec of piece.sections) {
@@ -603,10 +605,11 @@ function renderSelector() {
 
     const card = document.createElement('div');
     card.className = `chapter-card${isOpen ? ' open' : ''}`;
+    card.dataset.section = sec.value;
     const descTxt = sec.label.includes('—') ? sec.label.split('—')[1].trim() : sec.label;
 
     card.innerHTML = `
-      <button class="chapter-head" type="button">
+      <button class="chapter-head" type="button" aria-expanded="${isOpen}">
         <div class="chapter-info">
           <span class="chapter-name">${sec.value}</span>
           <span class="chapter-range">${descTxt} · ${secItems.length} ${secItems.length === 1 ? 'excerpt' : 'excerpts'}</span>
@@ -620,19 +623,27 @@ function renderSelector() {
         </div>
       </button>
       <div class="chapter-body">
-        <div class="tile-grid"></div>
+        <div class="chapter-body-inner">
+          <div class="tile-grid"></div>
+        </div>
       </div>
     `;
 
-    card.querySelector('.chapter-head').addEventListener('click', () => {
-      ui.openChapter = ui.openChapter === sec.value ? '__none__' : sec.value;
-      renderSelector();
-    });
+    const grid = card.querySelector('.tile-grid');
+    secItems.forEach((entry) => grid.appendChild(makeTile(entry)));
 
-    if (isOpen) {
-      const grid = card.querySelector('.tile-grid');
-      secItems.forEach((entry) => grid.appendChild(makeTile(entry)));
-    }
+    card.querySelector('.chapter-head').addEventListener('click', () => {
+      const willOpen = !card.classList.contains('open');
+      el.chapterList.querySelectorAll('.chapter-card.open').forEach((other) => {
+        if (other !== card) {
+          other.classList.remove('open');
+          other.querySelector('.chapter-head')?.setAttribute('aria-expanded', 'false');
+        }
+      });
+      card.classList.toggle('open', willOpen);
+      card.querySelector('.chapter-head')?.setAttribute('aria-expanded', String(willOpen));
+      ui.openChapter = willOpen ? sec.value : '__none__';
+    });
 
     el.chapterList.appendChild(card);
   }
