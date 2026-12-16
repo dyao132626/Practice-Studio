@@ -31,7 +31,6 @@ const store = new PracticeStore(getPiece());
 
 const views = {
   home: document.getElementById('view-home'),
-  hero: document.getElementById('view-hero'),
   mindmap: document.getElementById('view-mindmap'),
   selector: document.getElementById('view-selector'),
   practice: document.getElementById('view-practice'),
@@ -42,23 +41,11 @@ const el = {
   navStudioBtn: document.getElementById('navStudioBtn'),
   homeTopEnterBtn: document.getElementById('homeTopEnterBtn'),
   homeEnterBtn: document.getElementById('homeEnterBtn'),
-  heroHomeBtn: document.getElementById('heroHomeBtn'),
 
-  // Hero
+  // Practice Map (Unified Studio Hub)
   pieceSwitcher: document.getElementById('pieceSwitcher'),
-  enterMindmapBtn: document.getElementById('enterMindmapBtn'),
-  heroTitle: document.getElementById('heroTitle'),
-  heroSubtitle: document.getElementById('heroSubtitle'),
-  heroRingFill: document.getElementById('heroRingFill'),
-  heroPctText: document.getElementById('heroPctText'),
-  heroProgressBar: document.getElementById('heroProgressBar'),
-  heroStatBars: document.getElementById('heroStatBars'),
-  heroStatSeams: document.getElementById('heroStatSeams'),
   goalBpmInput: document.getElementById('goalBpmInput'),
   resetGoalBtn: document.getElementById('resetGoalBtn'),
-  exportBtn: document.getElementById('exportBtn'),
-  importBtn: document.getElementById('importBtn'),
-  importFile: document.getElementById('importFile'),
   resetBtn: document.getElementById('resetBtn'),
   cloudSyncBtn: document.getElementById('cloudSyncBtn'),
   cloudDot: document.getElementById('cloudDot'),
@@ -72,11 +59,10 @@ const el = {
   cloudConnectBtn: document.getElementById('cloudConnectBtn'),
   cloudDisconnectBtn: document.getElementById('cloudDisconnectBtn'),
 
-  // Practice Map
   mindmapBackBtn: document.getElementById('mindmapBackBtn'),
-  mmGoalDisplay: document.getElementById('mmGoalDisplay'),
   mmLeftBranchLabel: document.getElementById('mmLeftBranchLabel'),
   mmCoreTitle: document.getElementById('mmCoreTitle'),
+  mmCoreSub: document.getElementById('mmCoreSub'),
   mindmapStage: document.getElementById('mindmapStage'),
   mindmapSvg: document.getElementById('mindmapSvg'),
   mmCoreNode: document.getElementById('mmCoreNode'),
@@ -211,7 +197,11 @@ async function selectPiece(pieceId) {
     btn.classList.toggle('active', btn.dataset.piece === pieceId);
   });
 
-  renderHero();
+  renderHomeStats();
+  if (ui.view === 'mindmap') {
+    renderMindMap();
+    requestAnimationFrame(() => drawMindMapLines());
+  }
   // Preload Kern score in background
   ensureKernLoaded(pieceId).catch((err) => console.error(err));
 }
@@ -228,8 +218,6 @@ function navigateTo(viewName) {
 
   if (viewName === 'home') {
     renderHomeStats();
-  } else if (viewName === 'hero') {
-    renderHero();
   } else if (viewName === 'mindmap') {
     renderMindMap();
     requestAnimationFrame(() => drawMindMapLines());
@@ -344,7 +332,7 @@ async function renderScore() {
   }
 }
 
-// --- VIEW 0: HOME PIECE LIVE PROGRESS ---
+// --- VIEW 0: HOME PIECE LIVE PROGRESS + KINETIC STAFF ANIMATION + 3D TILT ---
 function renderHomeStats() {
   const el25 = document.getElementById('homePctOp25');
   const el10 = document.getElementById('homePctOp10');
@@ -355,39 +343,103 @@ function renderHomeStats() {
   el10.textContent = `${Math.round(s10.totalPct)}%`;
 }
 
-// --- VIEW 1: HERO ---
-function renderHero() {
+function initHomeAnimations() {
+  const staffCard = document.getElementById('visualStaffCard');
+  const spotlight = document.getElementById('cardSpotlight');
+  const playhead = document.getElementById('demoPlayhead');
+  const barHl = document.getElementById('demoBarHl');
+  const bar1 = document.getElementById('demoBar1');
+  const bar2 = document.getElementById('demoBar2');
+  const phaseLabel = document.getElementById('demoPhaseLabel');
+  const bpmLabel = document.getElementById('demoBpmLabel');
+  const progFill = document.getElementById('demoProgFill');
+  const progTxt = document.getElementById('demoProgTxt');
+  const beats = document.querySelectorAll('#demoBeats .demo-beat');
+
+  // 1. Subtle 3D perspective tilt + cursor spotlight on staff showcase card
+  if (staffCard) {
+    staffCard.addEventListener('mousemove', (e) => {
+      const r = staffCard.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width;
+      const y = (e.clientY - r.top) / r.height;
+      const rotY = (x - 0.5) * 10;
+      const rotX = (0.5 - y) * 8;
+      staffCard.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-2px)`;
+      if (spotlight) {
+        spotlight.style.setProperty('--mx', `${(x * 100).toFixed(1)}%`);
+        spotlight.style.setProperty('--my', `${(y * 100).toFixed(1)}%`);
+      }
+    });
+    staffCard.addEventListener('mouseleave', () => {
+      staffCard.style.transform = 'rotateX(0deg) rotateY(0deg) translateY(0)';
+    });
+  }
+
+  // 2. Live animated musical staff loop:
+  // Phase 0: Bar 1 isolated (88 BPM) -> Phase 1: Bar 2 isolated (112 BPM) -> Phase 2: Combined Pair (138 BPM, 100%)
+  if (!playhead || !barHl) return;
+  const noteXs = [44, 72, 100, 128, 156, 212, 240, 268, 296, 324];
+  const phases = [
+    { label: 'BAR 1 · ISOLATED', bpm: 88,  pct: 64,  hlX: 14,  hlW: 168, dim1: false, dim2: true,  notes: [0, 1, 2, 3, 4] },
+    { label: 'BAR 2 · ISOLATED', bpm: 112, pct: 81,  hlX: 186, hlW: 156, dim1: true,  dim2: false, notes: [5, 6, 7, 8, 9] },
+    { label: 'PAIRED · FLUIDITY', bpm: 138, pct: 100, hlX: 14,  hlW: 328, dim1: false, dim2: false, notes: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] },
+  ];
+
+  let phaseIdx = 0;
+  let stepInPhase = 0;
+
+  setInterval(() => {
+    if (ui.view !== 'home') return;
+    const p = phases[phaseIdx];
+    const noteIdx = p.notes[stepInPhase];
+    const x = noteXs[noteIdx];
+
+    // Update phase visuals on first beat of phase
+    if (stepInPhase === 0) {
+      phaseLabel.textContent = p.label;
+      bpmLabel.textContent = `♩ = ${p.bpm}`;
+      progFill.style.width = `${p.pct}%`;
+      progTxt.textContent = `${p.pct}% of target`;
+      barHl.setAttribute('x', p.hlX);
+      barHl.setAttribute('width', p.hlW);
+      bar1.classList.toggle('dimmed', p.dim1);
+      bar2.classList.toggle('dimmed', p.dim2);
+    }
+
+    // Move playhead & pulse active notehead + halo
+    playhead.setAttribute('x1', x);
+    playhead.setAttribute('x2', x);
+
+    document.querySelectorAll('.note-head, .note-halo').forEach((n) => {
+      n.classList.toggle('lit', Number(n.dataset.note) === noteIdx);
+    });
+
+    // Pulse beat dots
+    const beatIdx = stepInPhase % 4;
+    beats.forEach((b, i) => b.classList.toggle('active', i === beatIdx));
+
+    stepInPhase++;
+    if (stepInPhase >= p.notes.length) {
+      stepInPhase = 0;
+      phaseIdx = (phaseIdx + 1) % phases.length;
+    }
+  }, 340);
+}
+
+// --- VIEW 1: PRACTICE MAP (UNIFIED STUDIO HUB) ---
+function renderMindMap() {
   const piece = getPiece();
   const sum = store.getSummary();
-  const pct = Math.max(0, Math.min(100, sum.totalPct));
-  const circ = 2 * Math.PI * 68;
-  el.heroRingFill.style.strokeDashoffset = (circ * (1 - pct / 100)).toFixed(2);
-  el.heroPctText.textContent = `${Math.round(pct)}%`;
-  el.heroProgressBar.style.width = `${pct.toFixed(1)}%`;
-
-  el.heroTitle.textContent = piece.title;
-  el.heroSubtitle.innerHTML = `${piece.subtitle} · <em>${piece.tempoMarking}</em> · ♩ = ${sum.goal}`;
-
-  const practicedAny = Math.max(sum.both.practiced, sum.rh.practiced, sum.lh.practiced);
-  el.heroStatBars.textContent = `${practicedAny} / ${piece.totalMeasures} bars practiced`;
-  el.heroStatSeams.textContent = `${sum.fluidity.practiced} / ${sum.fluidity.total} fluidity links`;
+  el.mmCoreTitle.textContent = piece.shortLabel;
+  el.mmCoreSub.textContent = `${piece.subtitle.replace(/^in\s+/i, '')} · ${piece.tempoMarking}`;
+  el.mmLeftBranchLabel.textContent = piece.branchTitleLeft;
 
   if (document.activeElement !== el.goalBpmInput) {
     el.goalBpmInput.value = sum.goal;
   }
   el.resetGoalBtn.hidden = !store.state.isCustomGoal;
-}
 
-// --- VIEW 2: PRACTICE MAP ---
-function renderMindMap() {
-  const piece = getPiece();
-  const sum = store.getSummary();
-  el.mindmapBackBtn.textContent = `← ${piece.shortLabel}`;
-  el.mmCoreTitle.textContent = piece.shortLabel;
-  el.mmLeftBranchLabel.textContent = piece.branchTitleLeft;
-  el.mmGoalDisplay.textContent = sum.goal;
-
-  const circ = 2 * Math.PI * 52;
+  const circ = 2 * Math.PI * 61; // 383.27
   const totalPct = Math.max(0, Math.min(100, sum.totalPct));
   el.mmCoreRingFill.style.strokeDashoffset = (circ * (1 - totalPct / 100)).toFixed(2);
   el.mmCorePct.textContent = `${Math.round(totalPct)}%`;
@@ -396,7 +448,7 @@ function renderMindMap() {
   document.getElementById('sub-single-both').textContent = `${exCount} Excerpts · Grand Staff`;
   document.getElementById('sub-single-rh').textContent = `${exCount} Excerpts · Treble`;
   document.getElementById('sub-single-lh').textContent = `${exCount} Excerpts · Bass`;
-  document.getElementById('sub-combined-both').textContent = `${piece.combinedExcerpts.length} Combined Pairs · Seamless Transitions`;
+  document.getElementById('sub-combined-both').textContent = `${piece.combinedExcerpts.length} Combined Pairs · Transitions`;
 
   const singleMap = [
     { key: 'both', stat: sum.both },
@@ -426,7 +478,7 @@ function drawMindMapLines() {
   el.mindmapSvg.innerHTML = '';
 
   const nodes = el.mindmapStage.querySelectorAll('.mm-node');
-  nodes.forEach((node) => {
+  nodes.forEach((node, idx) => {
     const r = node.getBoundingClientRect();
     const isLeft = r.left + r.width / 2 < coreRect.left + coreRect.width / 2;
     const x1 = isLeft ? coreRect.left - stageRect.left + 8 : coreRect.right - stageRect.left - 8;
@@ -434,12 +486,20 @@ function drawMindMapLines() {
     const x2 = isLeft ? r.right - stageRect.left : r.left - stageRect.left;
     const y2 = r.top + r.height / 2 - stageRect.top;
     const midX = (x1 + x2) / 2;
+    const d = `M ${x1} ${y1} C ${midX} ${y1}, ${midX} ${y2}, ${x2} ${y2}`;
 
-    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    path.setAttribute('d', `M ${x1} ${y1} C ${midX} ${y1}, ${midX} ${y2}, ${x2} ${y2}`);
-    path.setAttribute('class', 'mm-curve');
-    path.dataset.targetId = node.id;
-    el.mindmapSvg.appendChild(path);
+    const basePath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    basePath.setAttribute('d', d);
+    basePath.setAttribute('class', 'mm-curve');
+    basePath.dataset.targetId = node.id;
+    el.mindmapSvg.appendChild(basePath);
+
+    const flowPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    flowPath.setAttribute('d', d);
+    flowPath.setAttribute('class', 'mm-curve-flow');
+    flowPath.style.animationDelay = `${idx * 0.65}s`;
+    flowPath.dataset.targetId = node.id;
+    el.mindmapSvg.appendChild(flowPath);
   });
 }
 
@@ -674,40 +734,34 @@ function logCurrentMetronome({ bumpAfter = false } = {}) {
 
 // --- Bind Events ---
 function bindEvents() {
-  // Home <-> Studio navigation
-  el.navStudioBtn.addEventListener('click', () => navigateTo('hero'));
-  el.homeTopEnterBtn.addEventListener('click', () => navigateTo('hero'));
-  el.homeEnterBtn.addEventListener('click', () => navigateTo('hero'));
-  el.heroHomeBtn.addEventListener('click', () => navigateTo('home'));
+  // Home <-> Practice Map navigation
+  el.navStudioBtn.addEventListener('click', () => navigateTo('mindmap'));
+  el.homeTopEnterBtn.addEventListener('click', () => navigateTo('mindmap'));
+  el.homeEnterBtn.addEventListener('click', () => navigateTo('mindmap'));
 
   document.querySelectorAll('[data-open-piece]').forEach((btn) => {
     btn.addEventListener('click', () => {
       selectPiece(btn.dataset.openPiece);
-      navigateTo('hero');
+      navigateTo('mindmap');
     });
   });
 
-  // Piece switcher on Hero
+  // Piece switcher on Practice Map
   el.pieceSwitcher.addEventListener('click', (e) => {
     const btn = e.target.closest('.piece-pill');
     if (!btn) return;
     selectPiece(btn.dataset.piece);
   });
 
-  // Hero -> Practice Map
-  el.enterMindmapBtn.addEventListener('click', () => navigateTo('mindmap'));
-
   // Practice Map back & node clicks
-  el.mindmapBackBtn.addEventListener('click', () => navigateTo('hero'));
+  el.mindmapBackBtn.addEventListener('click', () => navigateTo('home'));
 
   document.querySelectorAll('.mm-node').forEach((node) => {
     node.addEventListener('mouseenter', () => {
-      const curve = el.mindmapSvg.querySelector(`[data-target-id="${node.id}"]`);
-      if (curve) curve.classList.add('lit');
+      el.mindmapSvg.querySelectorAll(`[data-target-id="${node.id}"]`).forEach((c) => c.classList.add('lit'));
     });
     node.addEventListener('mouseleave', () => {
-      const curve = el.mindmapSvg.querySelector(`[data-target-id="${node.id}"]`);
-      if (curve) curve.classList.remove('lit');
+      el.mindmapSvg.querySelectorAll(`[data-target-id="${node.id}"]`).forEach((c) => c.classList.remove('lit'));
     });
     node.addEventListener('click', () => {
       ui.scopeMode = node.dataset.scope;
@@ -797,32 +851,7 @@ function bindEvents() {
   el.logTempoBtn.addEventListener('click', () => logCurrentMetronome({ bumpAfter: false }));
   el.bumpLogBtn.addEventListener('click', () => logCurrentMetronome({ bumpAfter: true }));
 
-  // Backup / Reset
-  el.exportBtn.addEventListener('click', () => {
-    const piece = getPiece();
-    const blob = new Blob([store.exportJson()], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `${piece.id}_progress.json`;
-    a.click();
-    URL.revokeObjectURL(url);
-    showToast(`Exported ${piece.shortLabel} backup`);
-  });
-
-  el.importBtn.addEventListener('click', () => el.importFile.click());
-  el.importFile.addEventListener('change', async (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    try {
-      store.importJson(await file.text());
-      showToast('Imported progress backup');
-    } catch {
-      showToast('Invalid JSON backup file');
-    }
-    e.target.value = '';
-  });
-
+  // Reset
   el.resetBtn.addEventListener('click', () => {
     const piece = getPiece();
     if (confirm(`Reset all practice progress for ${piece.shortLabel}?`)) {
@@ -897,8 +926,7 @@ function bindEvents() {
     if (e.key === 'Escape') {
       if (ui.view === 'practice') navigateTo('selector');
       else if (ui.view === 'selector') navigateTo('mindmap');
-      else if (ui.view === 'mindmap') navigateTo('hero');
-      else if (ui.view === 'hero') navigateTo('home');
+      else if (ui.view === 'mindmap') navigateTo('home');
       return;
     }
 
@@ -929,8 +957,7 @@ function bindEvents() {
   // Re-render active view when progress changes
   store.subscribe(() => {
     renderHomeStats();
-    if (ui.view === 'hero') renderHero();
-    else if (ui.view === 'mindmap') renderMindMap();
+    if (ui.view === 'mindmap') renderMindMap();
     else if (ui.view === 'selector') renderSelector();
     else if (ui.view === 'practice') renderPracticeMeta();
   });
@@ -942,7 +969,8 @@ async function boot() {
   const piece = getPiece();
   setMetronomeBpm(store.state.lastMetronomeBpm || Math.round(piece.scoreTempo * 0.5));
   renderHomeStats();
-  renderHero();
+  initHomeAnimations();
+  renderMindMap();
 
   if (store.cloud.isConfigured()) {
     store.syncFromCloud().catch((err) => console.warn('Initial cloud sync failed:', err));

@@ -7,17 +7,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="styles.css?v=8" />
   <script src="https://verovio-script.humdrum.org/scripts/verovio-toolkit-wasm.js" defer></script>
 </head>
 <body>
-  <!-- Airy Minimalist Pastel Aura & Geometric Wireframe Backdrop -->
+  <!-- Airy Minimalist Pastel Aura & Animated Orbit Wireframes -->
   <div class="ambient-bg" aria-hidden="true">
     <div class="orb orb-1"></div>
     <div class="orb orb-2"></div>
     <div class="orb orb-3"></div>
-    <div class="wire-circle wire-left"></div>
-    <div class="wire-circle wire-right"></div>
+    <div class="wire-circle wire-left"><span class="orbit-dot"></span></div>
+    <div class="wire-circle wire-right"><span class="orbit-dot"></span></div>
   </div>
 
   <!-- =========================================================
@@ -44,80 +44,121 @@
       <div class="home-split">
         <!-- Left: Architectural Typography & Direct Copy -->
         <div class="home-left">
-          <div class="home-kicker">CHOPIN ÉTUDES</div>
-          <h1 class="home-headline">One bar<br />at a time.</h1>
-          <p class="home-lead">
+          <div class="home-kicker reveal" style="--d:0ms">CHOPIN ÉTUDES</div>
+          <h1 class="home-headline">
+            <span class="line-mask"><span class="line-reveal" style="--d:80ms">One bar</span></span>
+            <span class="line-mask"><span class="line-reveal" style="--d:180ms">at a time.</span></span>
+          </h1>
+          <p class="home-lead reveal" style="--d:280ms">
             Play through a full page and you skip past the same hard bars every time.
             Split the piece into short excerpts so every weak spot gets real work.
           </p>
 
-          <div class="home-actions">
+          <div class="home-actions reveal" style="--d:380ms">
             <button class="home-primary-btn" id="homeEnterBtn">
+              <span class="btn-sheen"></span>
               <span>Open Studio</span>
               <span class="cta-arrow">→</span>
             </button>
           </div>
         </div>
 
-        <!-- Right: Layered Architectural Showcase with Live Piece Cards -->
-        <div class="home-visual">
-          <!-- Floating Minimalist Staff Card -->
-          <div class="visual-staff-card" aria-hidden="true">
+        <!-- Right: Kinetic 3D Showcase with Animated Musical Staff & Live Piece Cards -->
+        <div class="home-visual reveal" style="--d:220ms" id="homeVisual">
+          <!-- Floating Animated Musical Staff Card -->
+          <div class="visual-staff-card" id="visualStaffCard" aria-hidden="true">
+            <div class="card-spotlight" id="cardSpotlight"></div>
             <div class="staff-card-top">
-              <span class="staff-card-tag">EXCERPT FOCUS</span>
-              <span class="staff-card-bpm">♩ = 138</span>
+              <div class="staff-card-left">
+                <span class="live-pulse-dot"></span>
+                <span class="staff-card-tag" id="demoPhaseLabel">BAR 1 · ISOLATED</span>
+              </div>
+              <div class="staff-card-right">
+                <div class="demo-beats" id="demoBeats">
+                  <span class="demo-beat active"></span>
+                  <span class="demo-beat"></span>
+                  <span class="demo-beat"></span>
+                  <span class="demo-beat"></span>
+                </div>
+                <span class="staff-card-bpm" id="demoBpmLabel">♩ = 112</span>
+              </div>
             </div>
-            <svg class="mini-staff-svg" viewBox="0 0 360 88" fill="none">
+
+            <svg class="mini-staff-svg" viewBox="0 0 360 94" fill="none">
               <!-- 5 crisp staff lines -->
-              <g stroke="#0e1015" stroke-opacity="0.22" stroke-width="1">
-                <line x1="12" y1="22" x2="348" y2="22" />
-                <line x1="12" y1="33" x2="348" y2="33" />
-                <line x1="12" y1="44" x2="348" y2="44" />
-                <line x1="12" y1="55" x2="348" y2="55" />
-                <line x1="12" y1="66" x2="348" y2="66" />
+              <g stroke="#0e1015" stroke-opacity="0.18" stroke-width="1">
+                <line x1="12" y1="24" x2="348" y2="24" />
+                <line x1="12" y1="35" x2="348" y2="35" />
+                <line x1="12" y1="46" x2="348" y2="46" />
+                <line x1="12" y1="57" x2="348" y2="57" />
+                <line x1="12" y1="68" x2="348" y2="68" />
               </g>
               <!-- Barlines -->
-              <line x1="12" y1="22" x2="12" y2="66" stroke="#0e1015" stroke-width="1.5" />
-              <line x1="184" y1="22" x2="184" y2="66" stroke="#0e1015" stroke-opacity="0.45" stroke-width="1.2" />
-              <line x1="344" y1="22" x2="344" y2="66" stroke="#0e1015" stroke-width="1.2" />
-              <line x1="348" y1="22" x2="348" y2="66" stroke="#0e1015" stroke-width="3" />
-              <!-- Subtle active bar highlight -->
-              <rect x="13" y="16" width="170" height="56" rx="6" fill="#10b981" fill-opacity="0.08" />
-              <!-- Rising arpeggio motif (Bar 1) -->
-              <g fill="#0e1015">
-                <ellipse cx="44" cy="60" rx="5.5" ry="4" transform="rotate(-18 44 60)" />
-                <ellipse cx="72" cy="50" rx="5.5" ry="4" transform="rotate(-18 72 50)" />
-                <ellipse cx="100" cy="39" rx="5.5" ry="4" transform="rotate(-18 100 39)" />
-                <ellipse cx="128" cy="28" rx="5.5" ry="4" transform="rotate(-18 128 28)" />
-                <ellipse cx="156" cy="22" rx="5.5" ry="4" transform="rotate(-18 156 22)" />
+              <line x1="12" y1="24" x2="12" y2="68" stroke="#0e1015" stroke-width="1.5" />
+              <line x1="184" y1="24" x2="184" y2="68" stroke="#0e1015" stroke-opacity="0.4" stroke-width="1.2" />
+              <line x1="344" y1="24" x2="344" y2="68" stroke="#0e1015" stroke-width="1.2" />
+              <line x1="348" y1="24" x2="348" y2="68" stroke="#0e1015" stroke-width="3" />
+
+              <!-- Animated Bar Highlight Window -->
+              <rect class="demo-bar-hl" id="demoBarHl" x="14" y="14" width="168" height="64" rx="8" />
+              <!-- Animated Sweeping Playhead -->
+              <line class="demo-playhead" id="demoPlayhead" x1="44" y1="12" x2="44" y2="82" />
+
+              <!-- Bar 1 Notes (Rising) -->
+              <g class="demo-group" id="demoBar1">
+                <g stroke="#0e1015" stroke-width="1.5">
+                  <line x1="49" y1="61" x2="49" y2="28" />
+                  <line x1="77" y1="51" x2="77" y2="23" />
+                  <line x1="105" y1="40" x2="105" y2="18" />
+                  <line x1="133" y1="29" x2="133" y2="13" />
+                  <line x1="161" y1="23" x2="161" y2="10" />
+                  <line x1="49" y1="28" x2="161" y2="10" stroke-width="3.2" />
+                  <line x1="49" y1="34" x2="161" y2="16" stroke-width="2.2" />
+                </g>
+                <g class="demo-notes">
+                  <circle class="note-halo" data-note="0" cx="44" cy="62" r="10" />
+                  <ellipse class="note-head" data-note="0" cx="44" cy="62" rx="5.5" ry="4" transform="rotate(-18 44 62)" />
+                  <circle class="note-halo" data-note="1" cx="72" cy="52" r="10" />
+                  <ellipse class="note-head" data-note="1" cx="72" cy="52" rx="5.5" ry="4" transform="rotate(-18 72 52)" />
+                  <circle class="note-halo" data-note="2" cx="100" cy="41" r="10" />
+                  <ellipse class="note-head" data-note="2" cx="100" cy="41" rx="5.5" ry="4" transform="rotate(-18 100 41)" />
+                  <circle class="note-halo" data-note="3" cx="128" cy="30" r="10" />
+                  <ellipse class="note-head" data-note="3" cx="128" cy="30" rx="5.5" ry="4" transform="rotate(-18 128 30)" />
+                  <circle class="note-halo" data-note="4" cx="156" cy="24" r="10" />
+                  <ellipse class="note-head" data-note="4" cx="156" cy="24" rx="5.5" ry="4" transform="rotate(-18 156 24)" />
+                </g>
               </g>
-              <g stroke="#0e1015" stroke-width="1.5">
-                <line x1="49" y1="59" x2="49" y2="26" />
-                <line x1="77" y1="49" x2="77" y2="21" />
-                <line x1="105" y1="38" x2="105" y2="16" />
-                <line x1="133" y1="27" x2="133" y2="11" />
-                <line x1="161" y1="21" x2="161" y2="8" />
-                <!-- Double beam -->
-                <line x1="49" y1="26" x2="161" y2="8" stroke-width="3.2" />
-                <line x1="49" y1="32" x2="161" y2="14" stroke-width="2.2" />
-              </g>
-              <!-- Falling motif (Bar 2, muted) -->
-              <g fill="#0e1015" fill-opacity="0.32">
-                <ellipse cx="212" cy="22" rx="5.5" ry="4" transform="rotate(-18 212 22)" />
-                <ellipse cx="240" cy="33" rx="5.5" ry="4" transform="rotate(-18 240 33)" />
-                <ellipse cx="268" cy="44" rx="5.5" ry="4" transform="rotate(-18 268 44)" />
-                <ellipse cx="296" cy="55" rx="5.5" ry="4" transform="rotate(-18 296 55)" />
-                <ellipse cx="324" cy="61" rx="5.5" ry="4" transform="rotate(-18 324 61)" />
-              </g>
-              <g stroke="#0e1015" stroke-opacity="0.32" stroke-width="1.5">
-                <line x1="207" y1="23" x2="207" y2="56" />
-                <line x1="235" y1="34" x2="235" y2="62" />
-                <line x1="263" y1="45" x2="263" y2="68" />
-                <line x1="291" y1="56" x2="291" y2="74" />
-                <line x1="319" y1="62" x2="319" y2="78" />
-                <line x1="207" y1="56" x2="319" y2="78" stroke-width="3" />
+
+              <!-- Bar 2 Notes (Descending) -->
+              <g class="demo-group" id="demoBar2">
+                <g stroke="#0e1015" stroke-width="1.5">
+                  <line x1="207" y1="25" x2="207" y2="58" />
+                  <line x1="235" y1="36" x2="235" y2="64" />
+                  <line x1="263" y1="47" x2="263" y2="70" />
+                  <line x1="291" y1="58" x2="291" y2="76" />
+                  <line x1="319" y1="64" x2="319" y2="80" />
+                  <line x1="207" y1="58" x2="319" y2="80" stroke-width="3.2" />
+                  <line x1="207" y1="52" x2="319" y2="74" stroke-width="2.2" />
+                </g>
+                <g class="demo-notes">
+                  <circle class="note-halo" data-note="5" cx="212" cy="24" r="10" />
+                  <ellipse class="note-head" data-note="5" cx="212" cy="24" rx="5.5" ry="4" transform="rotate(-18 212 24)" />
+                  <circle class="note-halo" data-note="6" cx="240" cy="35" r="10" />
+                  <ellipse class="note-head" data-note="6" cx="240" cy="35" rx="5.5" ry="4" transform="rotate(-18 240 35)" />
+                  <circle class="note-halo" data-note="7" cx="268" cy="46" r="10" />
+                  <ellipse class="note-head" data-note="7" cx="268" cy="46" rx="5.5" ry="4" transform="rotate(-18 268 46)" />
+                  <circle class="note-halo" data-note="8" cx="296" cy="57" r="10" />
+                  <ellipse class="note-head" data-note="8" cx="296" cy="57" rx="5.5" ry="4" transform="rotate(-18 296 57)" />
+                  <circle class="note-halo" data-note="9" cx="324" cy="63" r="10" />
+                  <ellipse class="note-head" data-note="9" cx="324" cy="63" rx="5.5" ry="4" transform="rotate(-18 324 63)" />
+                </g>
               </g>
             </svg>
+
+            <div class="staff-card-foot">
+              <div class="demo-prog-track"><div class="demo-prog-fill" id="demoProgFill"></div></div>
+              <span class="demo-prog-txt" id="demoProgTxt">81% of target</span>
+            </div>
           </div>
 
           <!-- Two Live Interactive Piece Cards -->
@@ -150,7 +191,7 @@
       </div>
 
       <!-- Quiet Minimalist Spec Strip -->
-      <div class="home-spec-strip">
+      <div class="home-spec-strip reveal" style="--d:460ms">
         <div class="spec-item">
           <span class="spec-title">1 to 2 bars</span>
           <span class="spec-desc">Separate hands, then together.</span>
@@ -170,11 +211,11 @@
   </section>
 
   <!-- =========================================================
-       VIEW 1: FUTURISTIC HERO TITLE SCREEN
+       VIEW 1: KINETIC PRACTICE MAP (UNIFIED STUDIO HUB)
        ========================================================= -->
-  <section class="view" id="view-hero" aria-label="Piece Overview">
+  <section class="view" id="view-mindmap" aria-label="Practice Map">
     <header class="floating-topbar">
-      <button class="brand-chip brand-btn" id="heroHomeBtn" title="Back to Home">
+      <button class="brand-chip brand-btn" id="mindmapBackBtn" title="Back to Home">
         <span class="brand-dot"></span>
         <span>ATELIER</span>
       </button>
@@ -196,74 +237,12 @@
           <span class="goal-pill-unit">BPM</span>
           <button id="resetGoalBtn" class="pill-reset-btn" hidden title="Reset to score tempo">↺</button>
         </div>
-        <button class="glass-icon-btn" id="exportBtn" title="Export progress backup">↓</button>
-        <button class="glass-icon-btn" id="importBtn" title="Import progress backup">↑</button>
-        <input type="file" id="importFile" accept=".json" hidden />
-        <button class="glass-icon-btn danger" id="resetBtn" title="Reset all progress">✕</button>
-      </div>
-    </header>
-
-    <div class="hero-center">
-      <button class="hero-card" id="enterMindmapBtn" type="button">
-        <div class="hero-card-glow"></div>
-
-        <div class="hero-ring-container">
-          <svg class="hero-ring" viewBox="0 0 160 160">
-            <defs>
-              <linearGradient id="heroRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#f3d285" />
-                <stop offset="55%" stop-color="#56d4c8" />
-                <stop offset="100%" stop-color="#34d399" />
-              </linearGradient>
-            </defs>
-            <circle class="hero-ring-track" cx="80" cy="80" r="68" />
-            <circle class="hero-ring-fill" id="heroRingFill" cx="80" cy="80" r="68" stroke-dasharray="427.26" stroke-dashoffset="427.26" />
-          </svg>
-          <div class="hero-ring-inner">
-            <span class="hero-pct" id="heroPctText">0%</span>
-            <span class="hero-pct-label">MASTERY</span>
-          </div>
-        </div>
-
-        <div class="hero-meta">FRÉDÉRIC CHOPIN · ÉTUDES</div>
-        <h1 class="hero-title" id="heroTitle">Op. 25, No. 11</h1>
-        <p class="hero-subtitle" id="heroSubtitle">in A Minor · "Winter Wind" · <em>Allegro con brio</em> · <span id="heroTempoReadout">♩ = 138</span></p>
-
-        <div class="hero-progress-wrap">
-          <div class="hero-progress-track">
-            <div class="hero-progress-bar" id="heroProgressBar" style="width: 0%"></div>
-          </div>
-          <div class="hero-stats-row">
-            <span id="heroStatBars">0 / 79 bars practiced</span>
-            <span>·</span>
-            <span id="heroStatSeams">0 / 37 fluidity links</span>
-          </div>
-        </div>
-
-        <div class="hero-cta">
-          <span>Explore Practice Map</span>
-          <span class="cta-arrow">→</span>
-        </div>
-      </button>
-    </div>
-  </section>
-
-  <!-- =========================================================
-       VIEW 2: INTERACTIVE PRACTICE MAP OF EXCERPT TYPES
-       ========================================================= -->
-  <section class="view" id="view-mindmap" aria-label="Practice Map">
-    <header class="floating-topbar">
-      <button class="back-pill" id="mindmapBackBtn">← Op. 10, No. 1</button>
-      <div class="view-title-pill">Practice Map</div>
-      <div class="goal-pill compact">
-        <span class="goal-pill-label">Target ♩ =</span>
-        <span class="goal-pill-val" id="mmGoalDisplay">176</span>
-        <span class="goal-pill-unit">BPM</span>
+        <button class="glass-icon-btn danger" id="resetBtn" title="Reset piece progress">✕</button>
       </div>
     </header>
 
     <div class="mindmap-stage" id="mindmapStage">
-      <!-- Dynamic Glowing SVG Connectors -->
+      <!-- Dynamic Glowing & Flowing SVG Connectors -->
       <svg class="mindmap-svg" id="mindmapSvg" aria-hidden="true"></svg>
 
       <div class="mindmap-layout">
@@ -275,7 +254,10 @@
             <div class="mm-node-head">
               <span class="mm-node-icon gold">◈</span>
               <div class="mm-node-titles">
-                <h3>Both Hands</h3>
+                <div class="mm-title-line">
+                  <h3>Both Hands</h3>
+                  <span class="mm-weight">40%</span>
+                </div>
                 <span id="sub-single-both">92 Excerpts · Grand Staff</span>
               </div>
               <span class="mm-node-pct" id="pct-single-both">0%</span>
@@ -288,7 +270,10 @@
             <div class="mm-node-head">
               <span class="mm-node-icon sky">𝄞</span>
               <div class="mm-node-titles">
-                <h3>Right Hand Only</h3>
+                <div class="mm-title-line">
+                  <h3>Right Hand Only</h3>
+                  <span class="mm-weight">15%</span>
+                </div>
                 <span id="sub-single-rh">92 Excerpts · Treble</span>
               </div>
               <span class="mm-node-pct" id="pct-single-rh">0%</span>
@@ -301,7 +286,10 @@
             <div class="mm-node-head">
               <span class="mm-node-icon violet">𝄢</span>
               <div class="mm-node-titles">
-                <h3>Left Hand Only</h3>
+                <div class="mm-title-line">
+                  <h3>Left Hand Only</h3>
+                  <span class="mm-weight">15%</span>
+                </div>
                 <span id="sub-single-lh">92 Excerpts · Bass</span>
               </div>
               <span class="mm-node-pct" id="pct-single-lh">0%</span>
@@ -311,16 +299,24 @@
           </button>
         </div>
 
-        <!-- Center Core Node -->
+        <!-- Center Kinetic Core Orb -->
         <div class="mm-core-wrap">
+          <div class="mm-core-orbit" aria-hidden="true"><span class="mm-core-sat"></span></div>
           <div class="mm-core" id="mmCoreNode">
-            <svg class="mm-core-ring" viewBox="0 0 120 120">
-              <circle class="hero-ring-track" cx="60" cy="60" r="52" />
-              <circle class="hero-ring-fill" id="mmCoreRingFill" cx="60" cy="60" r="52" stroke-dasharray="326.73" stroke-dashoffset="326.73" />
+            <svg class="mm-core-ring" viewBox="0 0 140 140">
+              <defs>
+                <linearGradient id="coreRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#0e1015" />
+                  <stop offset="100%" stop-color="#10b981" />
+                </linearGradient>
+              </defs>
+              <circle class="hero-ring-track" cx="70" cy="70" r="61" />
+              <circle class="mm-core-ring-fill" id="mmCoreRingFill" cx="70" cy="70" r="61" stroke-dasharray="383.27" stroke-dashoffset="383.27" />
             </svg>
             <div class="mm-core-inner">
-              <span class="mm-core-kicker">CHOPIN</span>
+              <span class="mm-core-kicker">FRÉDÉRIC CHOPIN</span>
               <h2 id="mmCoreTitle">Op. 25, No. 11</h2>
+              <span class="mm-core-sub" id="mmCoreSub">A Minor · Allegro con brio</span>
               <span class="mm-core-pct" id="mmCorePct">0%</span>
             </div>
           </div>
@@ -330,12 +326,15 @@
         <div class="mm-col mm-col-right">
           <div class="mm-branch-label">COMBINED FLUIDITY · CONSECUTIVE PAIRS</div>
 
-          <button class="mm-node" data-scope="combined" data-hand="both" id="node-combined-both">
+          <button class="mm-node mm-node-featured" data-scope="combined" data-hand="both" id="node-combined-both">
             <div class="mm-node-head">
               <span class="mm-node-icon emerald">⇄</span>
               <div class="mm-node-titles">
-                <h3>Both Hands · Fluidity</h3>
-                <span id="sub-combined-both">91 Combined Pairs · Seamless Transitions</span>
+                <div class="mm-title-line">
+                  <h3>Both Hands · Fluidity</h3>
+                  <span class="mm-weight emerald">30%</span>
+                </div>
+                <span id="sub-combined-both">91 Combined Pairs · Transitions</span>
               </div>
               <span class="mm-node-pct" id="pct-combined-both">0%</span>
             </div>
@@ -512,6 +511,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="js/app.js?v=5"></script>
+  <script type="module" src="js/app.js?v=8"></script>
 </body>
 </html>
