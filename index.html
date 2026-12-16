@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=18" />
+  <link rel="stylesheet" href="styles.css?v=21" />
   <script src="https://verovio-script.humdrum.org/scripts/verovio-toolkit-wasm.js" defer></script>
 </head>
 <body>
@@ -26,7 +26,11 @@
   <section class="view active" id="view-home" aria-label="Home">
     <header class="floating-topbar">
       <div class="brand-chip">
-        <span class="brand-dot"></span>
+        <svg class="brand-mark" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="10.5" cy="12" r="7" stroke="#0e1015" stroke-width="1.6" />
+          <circle cx="14.5" cy="12" r="5" stroke="#0e1015" stroke-opacity="0.45" stroke-width="1.4" />
+          <circle cx="12" cy="12" r="2.2" fill="#10b981" />
+        </svg>
         <span>ARMONÍA</span>
       </div>
 
@@ -44,8 +48,12 @@
       <!-- Centered Monumental Apple-Style Hero -->
       <div class="home-hero-center">
         <div class="home-pill-kicker reveal" style="--d:0ms">
-          <span class="live-pulse-dot"></span>
-          <span>CHOPIN ÉTUDES · PRACTICE STUDIO</span>
+          <svg class="brand-mark" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="10.5" cy="12" r="7" stroke="#0e1015" stroke-width="1.7" />
+            <circle cx="14.5" cy="12" r="5" stroke="#0e1015" stroke-opacity="0.45" stroke-width="1.5" />
+            <circle cx="12" cy="12" r="2.4" fill="#10b981" />
+          </svg>
+          <span>ARMONÍA</span>
         </div>
 
         <h1 class="home-headline-xl">
@@ -246,7 +254,11 @@
   <section class="view" id="view-mindmap" aria-label="Practice Map">
     <header class="floating-topbar">
       <button class="brand-chip brand-btn" id="mindmapBackBtn" title="Back to Home">
-        <span class="brand-dot"></span>
+        <svg class="brand-mark" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="10.5" cy="12" r="7" stroke="#0e1015" stroke-width="1.6" />
+          <circle cx="14.5" cy="12" r="5" stroke="#0e1015" stroke-opacity="0.45" stroke-width="1.4" />
+          <circle cx="12" cy="12" r="2.2" fill="#10b981" />
+        </svg>
         <span>ARMONÍA</span>
       </button>
 
@@ -272,29 +284,29 @@
     </header>
 
     <div class="mindmap-stage orrery-shell" id="mindmapStage">
-      <div class="orrery-stage" id="orreryStage">
-        <!-- Horological SVG Orbital Tracks, Vernier Bezel & Live Track Arcs -->
-        <svg class="orrery-svg" id="orrerySvg" viewBox="0 0 640 540" aria-hidden="true">
+      <div class="orrery-stage epicycle-stage" id="orreryStage">
+        <!-- Horological SVG Orbital Field & Dynamic Epicycle Moon Rings -->
+        <svg class="orrery-svg" id="orrerySvg" viewBox="0 0 760 540" aria-hidden="true">
           <!-- Rotating 120-tick vernier bezel populated via JS -->
           <g class="orrery-bezel-spin" id="orreryTicks"></g>
           <!-- Subtle hairlines -->
-          <line x1="320" y1="18" x2="320" y2="522" stroke="rgba(14,16,21,0.04)" stroke-width="1" />
-          <line x1="68" y1="270" x2="572" y2="270" stroke="rgba(14,16,21,0.04)" stroke-width="1" />
+          <line x1="380" y1="22" x2="380" y2="518" stroke="rgba(14,16,21,0.038)" stroke-width="1" />
+          <line x1="120" y1="270" x2="640" y2="270" stroke="rgba(14,16,21,0.038)" stroke-width="1" />
 
-          <!-- 3 Concentric Orbital Tracks -->
-          <circle id="orrTrack3" class="orr-track" cx="320" cy="270" r="236" fill="none" stroke="rgba(14,16,21,0.09)" stroke-width="1.1" stroke-dasharray="3 6" />
-          <circle id="orrTrack2" class="orr-track" cx="320" cy="270" r="178" fill="none" stroke="rgba(14,16,21,0.12)" stroke-width="1.1" />
-          <circle id="orrTrack1" class="orr-track" cx="320" cy="270" r="118" fill="none" stroke="rgba(14,16,21,0.10)" stroke-width="1.1" />
+          <!-- Primary Planetary Orbit Track (Both Systems 180° Opposite) -->
+          <circle cx="380" cy="270" r="244" fill="none" stroke="rgba(14,16,21,0.06)" stroke-dasharray="2 6" />
+          <circle id="epiMainTrack" class="orr-track" cx="380" cy="270" r="154" fill="none" stroke="rgba(14,16,21,0.11)" stroke-width="1.2" />
 
-          <!-- Live Progress Arcs Directly Along the Orbital Tracks -->
-          <g transform="rotate(-90 320 270)">
-            <circle id="orrProgFl"   class="orr-track-prog" cx="320" cy="270" r="236" fill="none" stroke="rgba(16,185,129,0.45)" stroke-width="2" stroke-linecap="round" />
-            <circle id="orrProgBoth" class="orr-track-prog" cx="320" cy="270" r="178" fill="none" stroke="rgba(14,16,21,0.38)" stroke-width="2" stroke-linecap="round" />
-          </g>
+          <!-- Gravitational axis line linking Individual Hands <-> Sun <-> Hands Together -->
+          <line id="epiAxisLine" x1="226" y1="270" x2="534" y2="270" stroke="rgba(14,16,21,0.07)" stroke-width="1" stroke-dasharray="3 5" />
+
+          <!-- Dynamic Epicycle Moon Rings (Updated in rAF to follow each parent planet) -->
+          <circle id="epiRingIndiv" class="orr-track" cx="226" cy="270" r="78" fill="none" stroke="rgba(14,16,21,0.13)" stroke-width="1.1" stroke-dasharray="3 5" />
+          <circle id="epiRingTog"   class="orr-track" cx="534" cy="270" r="84" fill="none" stroke="rgba(16,185,129,0.26)" stroke-width="1.2" stroke-dasharray="3 5" />
         </svg>
 
-        <!-- Central Luminous Piece Medallion -->
-        <div class="mm-core orrery-core" id="mmCoreNode">
+        <!-- Central Luminous Piece Medallion (Sun) -->
+        <div class="mm-core orrery-core epi-sun" id="mmCoreNode">
           <svg class="mm-core-ring" viewBox="0 0 160 160">
             <defs>
               <linearGradient id="coreRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -313,118 +325,116 @@
           </div>
         </div>
 
-        <!-- Orbiting Planet 1: Right Hand (Inner Orbit, 15%) -->
-        <div class="orrery-arm" style="--dur:46s; --delay:-8s;">
-          <div class="orrery-radius" style="--rad:118px;">
-            <div class="orrery-counter" style="--dur:46s; --delay:-8s;">
-              <button class="orrery-planet mm-node" data-scope="single" data-hand="rh" data-track="orrTrack1" id="node-single-rh">
-                <span class="planet-ring-wrap">
-                  <svg class="planet-ring-svg" viewBox="0 0 36 36">
-                    <circle class="planet-ring-bg" cx="18" cy="18" r="14" />
-                    <circle class="planet-ring-fill amber" id="ring-single-rh" cx="18" cy="18" r="14" stroke-dasharray="87.96" stroke-dashoffset="87.96" />
-                  </svg>
-                  <span class="planet-glyph amber">𝄞</span>
-                </span>
-                <span class="planet-info">
-                  <span class="planet-top">
-                    <span class="planet-name">Right Hand</span>
-                    <span class="planet-wt">15%</span>
-                  </span>
-                  <span class="planet-meta">
-                    <span class="planet-pct amber" id="pct-single-rh">0%</span>
-                    <span class="planet-sub" id="sub-single-rh">92 bars</span>
-                  </span>
-                </span>
-              </button>
-            </div>
-          </div>
+        <!-- PLANET A: Individual Hands (30% combined) -->
+        <div class="epi-parent" id="epiPlanetIndiv" aria-label="Individual Hands group">
+          <svg class="epi-parent-svg" viewBox="0 0 96 96">
+            <circle class="planet-ring-bg" cx="48" cy="48" r="43" />
+            <circle class="planet-ring-fill amber" id="ring-group-indiv" cx="48" cy="48" r="43" stroke-dasharray="270.18" stroke-dashoffset="270.18" />
+          </svg>
+          <span class="epi-parent-wt">30%</span>
+          <span class="epi-parent-name">Individual<br>Hands</span>
+          <span class="epi-parent-pct" id="pct-group-indiv">0%</span>
         </div>
 
-        <!-- Orbiting Planet 2: Left Hand (Inner Orbit, opposite phase, 15%) -->
-        <div class="orrery-arm" style="--dur:46s; --delay:-31s;">
-          <div class="orrery-radius" style="--rad:118px;">
-            <div class="orrery-counter" style="--dur:46s; --delay:-31s;">
-              <button class="orrery-planet mm-node" data-scope="single" data-hand="lh" data-track="orrTrack1" id="node-single-lh">
-                <span class="planet-ring-wrap">
-                  <svg class="planet-ring-svg" viewBox="0 0 36 36">
-                    <circle class="planet-ring-bg" cx="18" cy="18" r="14" />
-                    <circle class="planet-ring-fill slate" id="ring-single-lh" cx="18" cy="18" r="14" stroke-dasharray="87.96" stroke-dashoffset="87.96" />
-                  </svg>
-                  <span class="planet-glyph slate">𝄢</span>
-                </span>
-                <span class="planet-info">
-                  <span class="planet-top">
-                    <span class="planet-name">Left Hand</span>
-                    <span class="planet-wt">15%</span>
-                  </span>
-                  <span class="planet-meta">
-                    <span class="planet-pct slate" id="pct-single-lh">0%</span>
-                    <span class="planet-sub" id="sub-single-lh">92 bars</span>
-                  </span>
-                </span>
-              </button>
-            </div>
-          </div>
+        <!-- PLANET B: Hands Together (70% combined) -->
+        <div class="epi-parent together" id="epiPlanetTog" aria-label="Hands Together group">
+          <svg class="epi-parent-svg" viewBox="0 0 104 104">
+            <circle class="planet-ring-bg" cx="52" cy="52" r="47" />
+            <circle class="planet-ring-fill emerald" id="ring-group-tog" cx="52" cy="52" r="47" stroke-dasharray="295.31" stroke-dashoffset="295.31" />
+          </svg>
+          <span class="epi-parent-wt emerald">70%</span>
+          <span class="epi-parent-name">Hands<br>Together</span>
+          <span class="epi-parent-pct emerald" id="pct-group-tog">0%</span>
         </div>
 
-        <!-- Orbiting Planet 3: Both Hands Excerpts (Middle Orbit, 40%) -->
-        <div class="orrery-arm" style="--dur:64s; --delay:-12s;">
-          <div class="orrery-radius" style="--rad:178px;">
-            <div class="orrery-counter" style="--dur:64s; --delay:-12s;">
-              <button class="orrery-planet primary mm-node" data-scope="single" data-hand="both" data-track="orrTrack2" id="node-single-both">
-                <span class="planet-ring-wrap">
-                  <svg class="planet-ring-svg" viewBox="0 0 36 36">
-                    <circle class="planet-ring-bg" cx="18" cy="18" r="14" />
-                    <circle class="planet-ring-fill ink" id="ring-single-both" cx="18" cy="18" r="14" stroke-dasharray="87.96" stroke-dashoffset="87.96" />
-                  </svg>
-                  <span class="planet-glyph ink">◈</span>
-                </span>
-                <span class="planet-info">
-                  <span class="planet-top">
-                    <span class="planet-name">Both Hands</span>
-                    <span class="planet-wt">40%</span>
-                  </span>
-                  <span class="planet-meta">
-                    <span class="planet-pct ink" id="pct-single-both">0%</span>
-                    <span class="planet-sub" id="sub-single-both">92 excerpts</span>
-                  </span>
-                </span>
-              </button>
-            </div>
-          </div>
-        </div>
+        <!-- MOON A1: Right Hand (15%) orbiting Individual Hands -->
+        <button class="orrery-planet epi-moon mm-node" data-scope="single" data-hand="rh" data-track="epiRingIndiv" id="node-single-rh">
+          <span class="planet-ring-wrap">
+            <svg class="planet-ring-svg" viewBox="0 0 36 36">
+              <circle class="planet-ring-bg" cx="18" cy="18" r="14" />
+              <circle class="planet-ring-fill amber" id="ring-single-rh" cx="18" cy="18" r="14" stroke-dasharray="87.96" stroke-dashoffset="87.96" />
+            </svg>
+            <span class="planet-glyph amber">𝄞</span>
+          </span>
+          <span class="planet-info">
+            <span class="planet-top">
+              <span class="planet-name">Right Hand</span>
+              <span class="planet-wt">15%</span>
+            </span>
+            <span class="planet-meta">
+              <span class="planet-pct amber" id="pct-single-rh">0%</span>
+              <span class="planet-sub" id="sub-single-rh">92 bars</span>
+            </span>
+          </span>
+        </button>
 
-        <!-- Orbiting Planet 4: Both Hands Fluidity (Outer Orbit, 30%) -->
-        <div class="orrery-arm" style="--dur:86s; --delay:-54s;">
-          <div class="orrery-radius" style="--rad:236px;">
-            <div class="orrery-counter" style="--dur:86s; --delay:-54s;">
-              <button class="orrery-planet featured mm-node" data-scope="combined" data-hand="both" data-track="orrTrack3" id="node-combined-both">
-                <span class="planet-ring-wrap">
-                  <svg class="planet-ring-svg" viewBox="0 0 36 36">
-                    <circle class="planet-ring-bg" cx="18" cy="18" r="14" />
-                    <circle class="planet-ring-fill emerald" id="ring-combined-both" cx="18" cy="18" r="14" stroke-dasharray="87.96" stroke-dashoffset="87.96" />
-                  </svg>
-                  <span class="planet-glyph emerald">⇄</span>
-                </span>
-                <span class="planet-info">
-                  <span class="planet-top">
-                    <span class="planet-name">Fluidity</span>
-                    <span class="planet-wt emerald">30%</span>
-                  </span>
-                  <span class="planet-meta">
-                    <span class="planet-pct emerald" id="pct-combined-both">0%</span>
-                    <span class="planet-sub" id="sub-combined-both">91 seams</span>
-                  </span>
-                </span>
-              </button>
-            </div>
-          </div>
-        </div>
+        <!-- MOON A2: Left Hand (15%) orbiting Individual Hands -->
+        <button class="orrery-planet epi-moon mm-node" data-scope="single" data-hand="lh" data-track="epiRingIndiv" id="node-single-lh">
+          <span class="planet-ring-wrap">
+            <svg class="planet-ring-svg" viewBox="0 0 36 36">
+              <circle class="planet-ring-bg" cx="18" cy="18" r="14" />
+              <circle class="planet-ring-fill slate" id="ring-single-lh" cx="18" cy="18" r="14" stroke-dasharray="87.96" stroke-dashoffset="87.96" />
+            </svg>
+            <span class="planet-glyph slate">𝄢</span>
+          </span>
+          <span class="planet-info">
+            <span class="planet-top">
+              <span class="planet-name">Left Hand</span>
+              <span class="planet-wt">15%</span>
+            </span>
+            <span class="planet-meta">
+              <span class="planet-pct slate" id="pct-single-lh">0%</span>
+              <span class="planet-sub" id="sub-single-lh">92 bars</span>
+            </span>
+          </span>
+        </button>
+
+        <!-- MOON B1: Both Hands Excerpts (40%) orbiting Hands Together -->
+        <button class="orrery-planet epi-moon primary mm-node" data-scope="single" data-hand="both" data-track="epiRingTog" id="node-single-both">
+          <span class="planet-ring-wrap">
+            <svg class="planet-ring-svg" viewBox="0 0 36 36">
+              <circle class="planet-ring-bg" cx="18" cy="18" r="14" />
+              <circle class="planet-ring-fill ink" id="ring-single-both" cx="18" cy="18" r="14" stroke-dasharray="87.96" stroke-dashoffset="87.96" />
+            </svg>
+            <span class="planet-glyph ink">◈</span>
+          </span>
+          <span class="planet-info">
+            <span class="planet-top">
+              <span class="planet-name">Both Hands</span>
+              <span class="planet-wt">40%</span>
+            </span>
+            <span class="planet-meta">
+              <span class="planet-pct ink" id="pct-single-both">0%</span>
+              <span class="planet-sub" id="sub-single-both">92 excerpts</span>
+            </span>
+          </span>
+        </button>
+
+        <!-- MOON B2: Fluidity Pairs (30%) orbiting Hands Together -->
+        <button class="orrery-planet epi-moon featured mm-node" data-scope="combined" data-hand="both" data-track="epiRingTog" id="node-combined-both">
+          <span class="planet-ring-wrap">
+            <svg class="planet-ring-svg" viewBox="0 0 36 36">
+              <circle class="planet-ring-bg" cx="18" cy="18" r="14" />
+              <circle class="planet-ring-fill emerald" id="ring-combined-both" cx="18" cy="18" r="14" stroke-dasharray="87.96" stroke-dashoffset="87.96" />
+            </svg>
+            <span class="planet-glyph emerald">⇄</span>
+          </span>
+          <span class="planet-info">
+            <span class="planet-top">
+              <span class="planet-name">Fluidity</span>
+              <span class="planet-wt emerald">30%</span>
+            </span>
+            <span class="planet-meta">
+              <span class="planet-pct emerald" id="pct-combined-both">0%</span>
+              <span class="planet-sub" id="sub-combined-both">91 seams</span>
+            </span>
+          </span>
+        </button>
       </div>
 
       <!-- Clean Live Telemetry Footer Line -->
       <div class="orrery-telemetry" id="orreryTelemetry">
-        Hover to pause orbit · Select any module to practice
+        Hover to pause orbits · Select any moon to practice
       </div>
     </div>
   </section>
@@ -577,6 +587,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="js/app.js?v=16"></script>
+  <script type="module" src="js/app.js?v=19"></script>
 </body>
 </html>

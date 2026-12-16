@@ -466,25 +466,110 @@ function initHomeAnimations() {
   }, 360);
 }
 
-// --- VIEW 1: LIVING ORRERY PRACTICE MAP ---
+// --- VIEW 1: BINARY NESTED EPICYCLES PRACTICE MAP ---
 let orreryMetaCache = {};
+let epicyclePaused = false;
+let epicycleLoopStarted = false;
 
 function initOrreryBezel() {
   if (!el.orreryTicks || el.orreryTicks.childElementCount > 0) return;
   for (let i = 0; i < 120; i++) {
     const a = (i * 3) * (Math.PI / 180);
     const major = i % 10 === 0;
-    const r1 = major ? 243 : 248;
-    const r2 = 254;
+    const r1 = major ? 248 : 253;
+    const r2 = 260;
     const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-    line.setAttribute('x1', (320 + r1 * Math.cos(a)).toFixed(1));
+    line.setAttribute('x1', (380 + r1 * Math.cos(a)).toFixed(1));
     line.setAttribute('y1', (270 + r1 * Math.sin(a)).toFixed(1));
-    line.setAttribute('x2', (320 + r2 * Math.cos(a)).toFixed(1));
+    line.setAttribute('x2', (380 + r2 * Math.cos(a)).toFixed(1));
     line.setAttribute('y2', (270 + r2 * Math.sin(a)).toFixed(1));
     line.setAttribute('stroke', major ? 'rgba(14,16,21,0.22)' : 'rgba(14,16,21,0.09)');
     line.setAttribute('stroke-width', major ? '1.2' : '0.8');
     el.orreryTicks.appendChild(line);
   }
+}
+
+function startEpicycleLoop() {
+  if (epicycleLoopStarted) return;
+  epicycleLoopStarted = true;
+
+  const stage = el.orreryStage;
+  const pIndiv = document.getElementById('epiPlanetIndiv');
+  const pTog = document.getElementById('epiPlanetTog');
+  const mRh = document.getElementById('node-single-rh');
+  const mLh = document.getElementById('node-single-lh');
+  const mBoth = document.getElementById('node-single-both');
+  const mFl = document.getElementById('node-combined-both');
+  const ringIndiv = document.getElementById('epiRingIndiv');
+  const ringTog = document.getElementById('epiRingTog');
+  const axisLine = document.getElementById('epiAxisLine');
+
+  if (stage) {
+    stage.addEventListener('mouseenter', () => { epicyclePaused = true; });
+    stage.addEventListener('mouseleave', () => { epicyclePaused = false; });
+  }
+
+  let clock = 0;
+  let last = performance.now();
+
+  const placeEl = (node, x, y) => {
+    if (!node) return;
+    node.style.left = `${(x / 760) * 100}%`;
+    node.style.top = `${(y / 540) * 100}%`;
+  };
+
+  const step = (now) => {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+
+    if (ui.view === 'mindmap' && window.innerWidth > 760) {
+      if (!epicyclePaused) clock += dt;
+
+      // Primary binary planetary orbit (Individual Hands left, Hands Together right, 180° apart)
+      const aMain = Math.PI + clock * 0.085;
+      const aOpp = aMain + Math.PI;
+      const rMain = 154;
+      const cx = 380;
+      const cy = 270;
+
+      const ix = cx + rMain * Math.cos(aMain);
+      const iy = cy + rMain * Math.sin(aMain);
+      const tx = cx + rMain * Math.cos(aOpp);
+      const ty = cy + rMain * Math.sin(aOpp);
+
+      placeEl(pIndiv, ix, iy);
+      placeEl(pTog, tx, ty);
+
+      if (ringIndiv) {
+        ringIndiv.setAttribute('cx', ix.toFixed(1));
+        ringIndiv.setAttribute('cy', iy.toFixed(1));
+      }
+      if (ringTog) {
+        ringTog.setAttribute('cx', tx.toFixed(1));
+        ringTog.setAttribute('cy', ty.toFixed(1));
+      }
+      if (axisLine) {
+        axisLine.setAttribute('x1', ix.toFixed(1));
+        axisLine.setAttribute('y1', iy.toFixed(1));
+        axisLine.setAttribute('x2', tx.toFixed(1));
+        axisLine.setAttribute('y2', ty.toFixed(1));
+      }
+
+      // Moons orbiting Individual Hands (RH & LH, 180° opposite)
+      const aMoon1 = -Math.PI / 2.2 + clock * 0.28;
+      placeEl(mRh, ix + 78 * Math.cos(aMoon1), iy + 78 * Math.sin(aMoon1));
+      placeEl(mLh, ix + 78 * Math.cos(aMoon1 + Math.PI), iy + 78 * Math.sin(aMoon1 + Math.PI));
+
+      // Moons orbiting Hands Together (Both Hands & Fluidity, 180° opposite, gentle counter-spin)
+      const aMoon2 = -Math.PI / 2.6 - clock * 0.22;
+      placeEl(mBoth, tx + 84 * Math.cos(aMoon2), ty + 84 * Math.sin(aMoon2));
+      placeEl(mFl, tx + 84 * Math.cos(aMoon2 + Math.PI), ty + 84 * Math.sin(aMoon2 + Math.PI));
+    }
+
+    requestAnimationFrame(step);
+  };
+
+  requestAnimationFrame(step);
 }
 
 function setSvgRing(ringEl, radius, pct) {
@@ -497,6 +582,7 @@ function setSvgRing(ringEl, radius, pct) {
 
 function renderMindMap() {
   initOrreryBezel();
+  startEpicycleLoop();
   const piece = getPiece();
   const sum = store.getSummary();
   const pieceSub = `${piece.subtitle.replace(/^in\s+/i, '')} · ${piece.tempoMarking}`;
@@ -514,9 +600,15 @@ function renderMindMap() {
   setSvgRing(el.mmCoreRingFill, 71, totalPct);
   el.mmCorePct.textContent = `${Math.round(totalPct)}%`;
 
-  // Live progress arcs directly along the concentric orbital tracks
-  setSvgRing(el.orrProgBoth, 178, sum.both.pct);
-  setSvgRing(el.orrProgFl, 236, sum.fluidity.pct);
+  // Parent Group Progress (Individual Hands 30%, Hands Together 70%)
+  const indivPct = (sum.rh.pct + sum.lh.pct) / 2;
+  const togPct = (sum.both.pct * 40 + sum.fluidity.pct * 30) / 70;
+  const indivPctEl = document.getElementById('pct-group-indiv');
+  const togPctEl = document.getElementById('pct-group-tog');
+  if (indivPctEl) indivPctEl.textContent = `${Math.round(indivPct)}%`;
+  if (togPctEl) togPctEl.textContent = `${Math.round(togPct)}%`;
+  setSvgRing(document.getElementById('ring-group-indiv'), 43, indivPct);
+  setSvgRing(document.getElementById('ring-group-tog'), 47, togPct);
 
   const exCount = piece.singleExcerpts.length;
   const flCount = piece.combinedExcerpts.length;
@@ -527,10 +619,10 @@ function renderMindMap() {
   document.getElementById('sub-combined-both').textContent = `${flCount} seams`;
 
   const modules = [
-    { id: 'node-single-both', key: 'single-both', kicker: '40% WEIGHT', title: 'Both Hands', stat: sum.both, telemetry: `Both Hands · ${sum.both.practiced} / ${piece.totalMeasures} measures practiced · avg ${sum.both.avgBpm} BPM` },
-    { id: 'node-single-rh',   key: 'single-rh',   kicker: '15% WEIGHT', title: 'Right Hand', stat: sum.rh,   telemetry: `Right Hand · ${sum.rh.practiced} / ${piece.totalMeasures} measures practiced · avg ${sum.rh.avgBpm} BPM` },
-    { id: 'node-single-lh',   key: 'single-lh',   kicker: '15% WEIGHT', title: 'Left Hand',  stat: sum.lh,   telemetry: `Left Hand · ${sum.lh.practiced} / ${piece.totalMeasures} measures practiced · avg ${sum.lh.avgBpm} BPM` },
-    { id: 'node-combined-both', key: 'combined-both', kicker: '30% WEIGHT', title: 'Fluidity', stat: sum.fluidity, telemetry: `Fluidity Links · ${sum.fluidity.practiced} / ${sum.fluidity.total} consecutive pairs practiced` },
+    { id: 'node-single-both', key: 'single-both', kicker: 'HANDS TOGETHER · 40%', title: 'Both Hands', stat: sum.both, telemetry: `Both Hands · ${sum.both.practiced} / ${piece.totalMeasures} measures practiced · avg ${sum.both.avgBpm} BPM` },
+    { id: 'node-single-rh',   key: 'single-rh',   kicker: 'INDIVIDUAL · 15%',     title: 'Right Hand', stat: sum.rh,   telemetry: `Right Hand · ${sum.rh.practiced} / ${piece.totalMeasures} measures practiced · avg ${sum.rh.avgBpm} BPM` },
+    { id: 'node-single-lh',   key: 'single-lh',   kicker: 'INDIVIDUAL · 15%',     title: 'Left Hand',  stat: sum.lh,   telemetry: `Left Hand · ${sum.lh.practiced} / ${piece.totalMeasures} measures practiced · avg ${sum.lh.avgBpm} BPM` },
+    { id: 'node-combined-both', key: 'combined-both', kicker: 'HANDS TOGETHER · 30%', title: 'Fluidity', stat: sum.fluidity, telemetry: `Fluidity Links · ${sum.fluidity.practiced} / ${sum.fluidity.total} consecutive pairs practiced` },
   ];
 
   orreryMetaCache = {
@@ -538,7 +630,7 @@ function renderMindMap() {
     defaultTitle: piece.shortLabel,
     defaultSub: pieceSub,
     defaultPct: `${Math.round(totalPct)}%`,
-    defaultTelemetry: 'Hover to pause orbit · Select any module to practice',
+    defaultTelemetry: 'Hover to pause orbits · Select any moon to practice',
     byId: {},
   };
 
