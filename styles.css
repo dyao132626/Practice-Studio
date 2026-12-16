@@ -32,6 +32,7 @@
 
 html, body {
   height: 100%;
+  height: 100dvh;
   background: var(--bg-canvas);
   color: var(--ink);
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -2384,14 +2385,231 @@ html, body {
   transform: translate(-50%, 0);
 }
 
-/* Responsive Mind Map */
+/* =========================================================
+   MOBILE & TABLET RESPONSIVE POLISH
+   ========================================================= */
 @media (max-width: 960px) {
+  .mindmap-stage {
+    align-items: flex-start;
+    padding: 8px 20px 36px;
+    -webkit-overflow-scrolling: touch;
+  }
   .mindmap-layout {
     grid-template-columns: 1fr;
     gap: 24px;
-    padding: 12px 0;
+    padding: 12px 0 28px;
   }
   .mindmap-svg { display: none; }
-  .mm-core-wrap { order: -1; }
-  .practice-dock { width: calc(100% - 24px); }
+  .mm-core-wrap {
+    order: -1;
+    padding: 16px 0;
+  }
+  .mm-core {
+    width: 192px;
+    height: 192px;
+  }
+  .mm-core-orbit.outer { width: 228px; height: 228px; }
+  .mm-core-orbit.inner { width: 208px; height: 208px; }
+  .mm-core-inner h2 { font-size: 20px; }
+  .mm-core-pct { font-size: 18px; }
+}
+
+@media (max-width: 768px) {
+  .floating-topbar {
+    flex-wrap: wrap;
+    padding: 14px 16px 10px;
+    gap: 10px;
+  }
+
+  .piece-switcher {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    padding-top: 2px;
+  }
+
+  .topbar-actions {
+    gap: 6px;
+  }
+
+  .goal-pill {
+    padding: 5px 10px;
+    font-size: 11.5px;
+  }
+
+  .cloud-pill {
+    padding: 5px 10px;
+    font-size: 11.5px;
+  }
+
+  /* Home on Mobile */
+  .home-container {
+    justify-content: flex-start;
+    padding: 12px 20px 44px;
+    gap: 28px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .home-headline {
+    font-size: clamp(38px, 11vw, 54px);
+  }
+
+  .home-lead {
+    font-size: 15px;
+    margin-top: 14px;
+  }
+
+  .home-actions {
+    margin-top: 22px;
+  }
+
+  .visual-staff-card {
+    padding: 14px 16px;
+    border-radius: 20px;
+  }
+
+  .visual-piece-stack {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  /* Chapter Selector on Mobile */
+  .selector-title-group h2 {
+    font-size: 17px;
+  }
+
+  .selector-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .selector-body {
+    padding: 6px 16px 36px;
+    gap: 14px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .upnext-card {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 16px 18px;
+    gap: 14px;
+  }
+
+  .upnext-cta {
+    width: 100%;
+    text-align: center;
+  }
+
+  .chapter-head {
+    padding: 14px 16px;
+  }
+
+  .chapter-bar-wrap {
+    width: 64px;
+  }
+
+  .chapter-body {
+    padding: 4px 14px 16px;
+  }
+
+  .tile-grid {
+    grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  }
+
+  /* Zen Practice Focus on Mobile */
+  .practice-topbar {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+    padding: 10px 14px 8px;
+    gap: 8px;
+  }
+
+  .practice-nav-left {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .practice-nav-right {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .practice-center-nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .practice-title-row h2 {
+    font-size: 20px;
+  }
+
+  .back-pill, .ghost-pill {
+    padding: 6px 12px;
+    font-size: 11.5px;
+  }
+
+  .m-pill {
+    padding: 4px 10px;
+    gap: 6px;
+  }
+
+  .m-pill-input {
+    width: 46px;
+    font-size: 12px;
+  }
+
+  .practice-stage {
+    padding: 4px 12px 10px;
+  }
+
+  .score-sheet {
+    padding: 10px 10px;
+    border-radius: 16px;
+  }
+
+  .score-svg-host svg {
+    width: 96%;
+    height: 96%;
+  }
+
+  /* Mobile-friendly stacked Metronome Dock */
+  .practice-dock {
+    width: calc(100% - 24px);
+    margin: 0 auto calc(12px + env(safe-area-inset-bottom, 0px));
+    border-radius: 20px;
+    padding: 12px 14px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .metro-left {
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .play-orb {
+    width: 40px;
+    height: 40px;
+    font-size: 15px;
+  }
+
+  .metro-center {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .metro-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .log-btn {
+    padding: 10px 12px;
+    text-align: center;
+  }
 }
