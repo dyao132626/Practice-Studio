@@ -147,7 +147,7 @@ html, body {
   to   { transform: rotate(0deg); }
 }
 
-/* View Transitions */
+/* Apple-Style Staggered Spatial View Transitions (Zero Ghosting) */
 .view {
   position: fixed;
   inset: 0;
@@ -156,14 +156,25 @@ html, body {
   flex-direction: column;
   opacity: 0;
   pointer-events: none;
-  transform: translateY(8px);
-  transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: scale(0.985);
+  filter: blur(6px);
+  will-change: opacity, transform, filter;
+  transition:
+    opacity 0.16s cubic-bezier(0.4, 0, 1, 1) 0s,
+    transform 0.18s cubic-bezier(0.4, 0, 1, 1) 0s,
+    filter 0.16s ease 0s;
 }
 
 .view.active {
+  z-index: 2;
   opacity: 1;
   pointer-events: auto;
-  transform: translateY(0);
+  transform: scale(1);
+  filter: blur(0px);
+  transition:
+    opacity 0.34s cubic-bezier(0.16, 1, 0.3, 1) 0.11s,
+    transform 0.38s cubic-bezier(0.16, 1, 0.3, 1) 0.11s,
+    filter 0.32s cubic-bezier(0.16, 1, 0.3, 1) 0.11s;
 }
 
 /* Minimalist Topbar */
@@ -1697,8 +1708,6 @@ html, body {
 
 .chapter-card.open .tile-grid {
   transform: translateY(0);
-}
-  margin-top: 14px;
 }
 
 .ex-tile {
