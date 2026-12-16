@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=23" />
+  <link rel="stylesheet" href="styles.css?v=24" />
   <script src="https://verovio-script.humdrum.org/scripts/verovio-toolkit-wasm.js" defer></script>
 </head>
 <body>
@@ -31,7 +31,8 @@
 
       <nav class="piece-switcher" aria-label="Main navigation">
         <button class="piece-pill active" id="navHomeBtn">Overview</button>
-        <button class="piece-pill" id="navStudioBtn">Studio</button>
+        <button class="piece-pill" data-open-piece="chopin-op10-no1">Op. 10, No. 1</button>
+        <button class="piece-pill" data-open-piece="chopin-op25-no11">Op. 25, No. 11</button>
       </nav>
 
       <div class="topbar-actions">
@@ -243,8 +244,9 @@
         <span>ARMONÍA</span>
       </button>
 
-      <!-- Minimalist Centered Piece Switcher -->
+      <!-- Minimalist Centered Navigation & Piece Switcher (Pixel-Locked with Home) -->
       <nav class="piece-switcher" id="pieceSwitcher" aria-label="Select Piece">
+        <button class="piece-pill" id="studioOverviewBtn">Overview</button>
         <button class="piece-pill" data-piece="chopin-op10-no1">Op. 10, No. 1</button>
         <button class="piece-pill active" data-piece="chopin-op25-no11">Op. 25, No. 11</button>
       </nav>
@@ -570,6 +572,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="js/app.js?v=22"></script>
+  <script type="module" src="js/app.js?v=24"></script>
 </body>
 </html>

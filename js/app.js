@@ -804,7 +804,9 @@ function logCurrentMetronome({ bumpAfter = false } = {}) {
 // --- Bind Events ---
 function bindEvents() {
   // Home <-> Practice Map navigation
-  el.navStudioBtn.addEventListener('click', () => navigateTo('mindmap'));
+  if (el.navStudioBtn) el.navStudioBtn.addEventListener('click', () => navigateTo('mindmap'));
+  const studioOverviewBtn = document.getElementById('studioOverviewBtn');
+  if (studioOverviewBtn) studioOverviewBtn.addEventListener('click', () => navigateTo('home'));
   el.homeTopEnterBtn.addEventListener('click', () => navigateTo('mindmap'));
   el.homeEnterBtn.addEventListener('click', () => navigateTo('mindmap'));
 
@@ -817,7 +819,7 @@ function bindEvents() {
 
   // Piece switcher on Practice Map
   el.pieceSwitcher.addEventListener('click', (e) => {
-    const btn = e.target.closest('.piece-pill');
+    const btn = e.target.closest('.piece-pill[data-piece]');
     if (!btn) return;
     selectPiece(btn.dataset.piece);
   });

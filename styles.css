@@ -172,14 +172,22 @@ html, body {
     transform 0.24s cubic-bezier(0.16, 1, 0.3, 1) 0.06s;
 }
 
-/* Minimalist Topbar */
+/* Minimalist Topbar (True 3-Column Grid so Center Nav Never Shifts) */
 .floating-topbar {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
   gap: 16px;
   padding: 24px 36px;
   flex-shrink: 0;
+}
+
+.floating-topbar > :first-child {
+  justify-self: start;
+}
+
+.floating-topbar > :last-child {
+  justify-self: end;
 }
 
 .brand-chip {
@@ -2555,7 +2563,9 @@ html, body {
 
 @media (max-width: 768px) {
   .floating-topbar {
+    display: flex;
     flex-wrap: wrap;
+    justify-content: space-between;
     padding: 14px 16px 10px;
     gap: 10px;
   }
