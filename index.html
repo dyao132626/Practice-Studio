@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=26" />
+  <link rel="stylesheet" href="styles.css?v=27" />
   <script src="https://verovio-script.humdrum.org/scripts/verovio-toolkit-wasm.js" defer></script>
 </head>
 <body>
@@ -40,198 +40,133 @@
       </div>
     </header>
 
-    <div class="home-container home-keynote">
-      <!-- Centered Monumental Apple-Style Hero -->
-      <div class="home-hero-center">
-        <h1 class="home-headline-xl">
-          <span class="line-mask"><span class="line-reveal" style="--d:70ms">One bar</span></span>
-          <span class="line-mask"><span class="line-reveal headline-accent" style="--d:170ms">at a time.</span></span>
-        </h1>
+    <div class="home-container home-monolith-scroll">
+      <!-- ACT 1: APPLE KEYNOTE MONOLITH (Full-Viewport Opening) -->
+      <div class="home-act-monolith">
+        <div class="home-hero-center">
+          <h1 class="home-headline-xl">
+            <span class="line-mask"><span class="line-reveal" style="--d:60ms">One bar</span></span>
+            <span class="line-mask"><span class="line-reveal headline-accent" style="--d:160ms">at a time.</span></span>
+          </h1>
 
-        <p class="home-lead-center reveal" style="--d:260ms">
-          Playing straight through lets you skip past the same hard bars every session.
-          Isolate each excerpt, build clean speed, then stitch the seams back together.
-        </p>
+          <p class="home-lead-center reveal" style="--d:250ms">
+            Isolate the hard bars, build honest metronome speed, and stitch consecutive excerpts into effortless flow.
+          </p>
+        </div>
 
-        <div class="home-actions-center reveal" style="--d:340ms">
+        <!-- Single Sculptural Floating Score Lens with Sliding Isolation Window -->
+        <div class="monolith-lens-wrap reveal" style="--d:330ms" id="homeVisual">
+          <div class="visual-staff-card monolith-lens-card" id="visualStaffCard" aria-hidden="true">
+            <div class="card-spotlight" id="cardSpotlight"></div>
+            <svg class="monolith-staff-svg" viewBox="0 0 460 94" fill="none">
+              <!-- 5 crisp staff lines -->
+              <g stroke="#0e1015" stroke-opacity="0.16" stroke-width="1">
+                <line x1="16" y1="24" x2="444" y2="24" />
+                <line x1="16" y1="35" x2="444" y2="35" />
+                <line x1="16" y1="46" x2="444" y2="46" />
+                <line x1="16" y1="57" x2="444" y2="57" />
+                <line x1="16" y1="68" x2="444" y2="68" />
+              </g>
+              <!-- Barlines -->
+              <line x1="16" y1="24" x2="16" y2="68" stroke="#0e1015" stroke-width="1.4" />
+              <line x1="158" y1="24" x2="158" y2="68" stroke="#0e1015" stroke-opacity="0.3" />
+              <line x1="296" y1="24" x2="296" y2="68" stroke="#0e1015" stroke-opacity="0.3" />
+              <line x1="440" y1="24" x2="440" y2="68" stroke="#0e1015" stroke-width="1.2" />
+              <line x1="444" y1="24" x2="444" y2="68" stroke="#0e1015" stroke-width="2.6" />
+
+              <!-- Sliding Emerald Glass Lens Isolating 1 Bar at a Time -->
+              <rect class="mono-focus-box" x="22" y="12" width="130" height="68" rx="12" fill="rgba(16,185,129,0.085)" stroke="#10b981" stroke-width="1.4" />
+
+              <!-- Minimalist Engraved Melodic Contour Across 3 Bars -->
+              <path d="M 38 62 Q 86 24 136 40 T 236 30 T 340 56 T 424 28" stroke="#0e1015" stroke-width="1.8" stroke-linecap="round" fill="none" />
+              <g fill="#0e1015">
+                <circle cx="38" cy="62" r="3.6" /><circle cx="72" cy="38" r="3.6" /><circle cx="106" cy="30" r="3.6" /><circle cx="136" cy="40" r="3.6" />
+                <circle cx="182" cy="50" r="3.6" /><circle cx="212" cy="36" r="3.6" /><circle cx="242" cy="30" r="3.6" /><circle cx="272" cy="46" r="3.6" />
+                <circle cx="322" cy="56" r="3.6" /><circle cx="356" cy="46" r="3.6" /><circle cx="390" cy="36" r="3.6" /><circle cx="424" cy="28" r="3.6" />
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Minimal Bottom Action & Repertoire Dock -->
+        <div class="monolith-dock reveal" style="--d:420ms">
           <button class="home-primary-btn" id="homeEnterBtn">
             <span class="btn-sheen"></span>
-            <span>Open Studio</span>
+            <span>Enter Studio</span>
             <span class="cta-arrow">→</span>
           </button>
-          <button class="home-secondary-btn" data-open-piece="chopin-op25-no11">
-            Start Op. 25, No. 11
+          <button class="monolith-piece-pill" data-open-piece="chopin-op25-no11">
+            <span class="mp-name">Op. 25, No. 11</span>
+            <span class="mp-pct" id="homePctOp25">0%</span>
+          </button>
+          <button class="monolith-piece-pill" data-open-piece="chopin-op10-no1">
+            <span class="mp-name">Op. 10, No. 1</span>
+            <span class="mp-pct" id="homePctOp10">0%</span>
           </button>
         </div>
+
+        <div class="monolith-scroll-hint reveal" style="--d:520ms">
+          <span>Scroll for method &amp; repertoire</span>
+          <span class="scroll-chevron">↓</span>
+        </div>
       </div>
 
-      <!-- Interactive Kinetic Split-Bar Showcase (Demonstrates Isolate -> Connect Live) -->
-      <div class="home-theater reveal" style="--d:400ms" id="homeVisual">
-        <!-- Subtle Rotating Orbital Rings Framing the Stage -->
-        <svg class="theater-orbits" viewBox="0 0 760 320" aria-hidden="true">
-          <ellipse cx="380" cy="160" rx="355" ry="128" fill="none" stroke="rgba(14,16,21,0.06)" stroke-dasharray="3 7" />
-          <ellipse cx="380" cy="160" rx="295" ry="102" fill="none" stroke="rgba(16,185,129,0.12)" />
-        </svg>
+      <!-- ACT 2: SWISS ARCHITECTURAL POSTER (Seamless Scroll Below the Fold) -->
+      <section class="swiss-poster" aria-label="Practice philosophy and repertoire index">
+        <div class="swiss-col-left">
+          <div>
+            <div class="swiss-kicker">00 / PHILOSOPHY</div>
+            <h2 class="swiss-headline">
+              Stop running<br>the whole page.
+            </h2>
+            <p class="swiss-copy">
+              Momentum hides weak spots. Break Chopin études into short excerpts, drill each hand cleanly, and pair adjacent bars only when the notes are secure.
+            </p>
+          </div>
+          <div class="swiss-cta-wrap">
+            <button class="swiss-cta-btn" data-open-piece="chopin-op25-no11">
+              Enter Practice Studio →
+            </button>
+          </div>
+        </div>
 
-        <div class="visual-staff-card theater-card" id="visualStaffCard">
-          <div class="card-spotlight" id="cardSpotlight"></div>
+        <div class="swiss-col-right">
+          <div class="swiss-index">
+            <div class="swiss-kicker">REPERTOIRE INDEX</div>
 
-          <!-- Interactive 3-Phase Apple Segmented Mode Bar -->
-          <div class="theater-top">
-            <div class="theater-seg" id="theaterSeg" role="tablist" aria-label="Practice method preview">
-              <button class="t-seg-btn active" data-phase="0" type="button">01 · Bar 1</button>
-              <button class="t-seg-btn" data-phase="1" type="button">02 · Bar 2</button>
-              <button class="t-seg-btn" data-phase="2" type="button">03 · Stitch Seam</button>
-            </div>
-            <div class="staff-card-right">
-              <div class="demo-beats" id="demoBeats">
-                <span class="demo-beat active"></span>
-                <span class="demo-beat"></span>
-                <span class="demo-beat"></span>
-                <span class="demo-beat"></span>
+            <button class="swiss-row" data-open-piece="chopin-op25-no11">
+              <div class="swiss-row-left">
+                <span class="swiss-row-meta">01 · A MINOR · ♩ = 138 · 92 EXCERPTS</span>
+                <span class="swiss-row-title">Op. 25, No. 11</span>
               </div>
-              <span class="staff-card-bpm" id="demoBpmLabel">♩ = 88</span>
-            </div>
-          </div>
+              <span class="swiss-row-pct"><span id="swissPctOp25">0%</span> →</span>
+            </button>
 
-          <!-- Physically Splitting & Magnetic-Snapping Musical Bars -->
-          <div class="split-bars-stage" id="splitBarsStage" data-phase="0">
-            <!-- Bar 1 Card -->
-            <div class="split-bar-unit" id="splitBar1">
-              <div class="split-bar-meta">
-                <span>EXCERPT A</span>
-                <span class="split-bar-tag">m. 5</span>
+            <button class="swiss-row" data-open-piece="chopin-op10-no1">
+              <div class="swiss-row-left">
+                <span class="swiss-row-meta">02 · C MAJOR · ♩ = 176 · 38 EXCERPTS</span>
+                <span class="swiss-row-title">Op. 10, No. 1</span>
               </div>
-              <svg class="mini-staff-svg" viewBox="0 0 185 88" fill="none">
-                <g stroke="#0e1015" stroke-opacity="0.18" stroke-width="1">
-                  <line x1="8" y1="20" x2="178" y2="20" /><line x1="8" y1="31" x2="178" y2="31" />
-                  <line x1="8" y1="42" x2="178" y2="42" /><line x1="8" y1="53" x2="178" y2="53" />
-                  <line x1="8" y1="64" x2="178" y2="64" />
-                </g>
-                <line x1="8" y1="20" x2="8" y2="64" stroke="#0e1015" stroke-width="1.5" />
-                <line x1="178" y1="20" x2="178" y2="64" stroke="#0e1015" stroke-opacity="0.35" stroke-width="1.2" />
-                <line class="demo-playhead" id="demoPlayhead1" x1="34" y1="10" x2="34" y2="76" />
-                <g stroke="#0e1015" stroke-width="1.4">
-                  <line x1="39" y1="57" x2="39" y2="24" /><line x1="69" y1="47" x2="69" y2="19" />
-                  <line x1="99" y1="36" x2="99" y2="14" /><line x1="129" y1="26" x2="129" y2="10" />
-                  <line x1="159" y1="20" x2="159" y2="8" />
-                  <line x1="39" y1="24" x2="159" y2="8" stroke-width="3" />
-                  <line x1="39" y1="30" x2="159" y2="14" stroke-width="2" />
-                </g>
-                <g class="demo-notes">
-                  <circle class="note-halo" data-note="0" cx="34" cy="58" r="10" /><ellipse class="note-head" data-note="0" cx="34" cy="58" rx="5.5" ry="4" transform="rotate(-18 34 58)" />
-                  <circle class="note-halo" data-note="1" cx="64" cy="48" r="10" /><ellipse class="note-head" data-note="1" cx="64" cy="48" rx="5.5" ry="4" transform="rotate(-18 64 48)" />
-                  <circle class="note-halo" data-note="2" cx="94" cy="37" r="10" /><ellipse class="note-head" data-note="2" cx="94" cy="37" rx="5.5" ry="4" transform="rotate(-18 94 37)" />
-                  <circle class="note-halo" data-note="3" cx="124" cy="27" r="10" /><ellipse class="note-head" data-note="3" cx="124" cy="27" rx="5.5" ry="4" transform="rotate(-18 124 27)" />
-                  <circle class="note-halo" data-note="4" cx="154" cy="21" r="10" /><ellipse class="note-head" data-note="4" cx="154" cy="21" rx="5.5" ry="4" transform="rotate(-18 154 21)" />
-                </g>
-              </svg>
-            </div>
-
-            <!-- Glowing Fluidity Seam Connector Between Bars -->
-            <div class="split-seam-bridge" id="splitSeamBridge" aria-hidden="true">
-              <span class="seam-link-badge">⇄</span>
-            </div>
-
-            <!-- Bar 2 Card -->
-            <div class="split-bar-unit" id="splitBar2">
-              <div class="split-bar-meta">
-                <span>EXCERPT B</span>
-                <span class="split-bar-tag">m. 6</span>
-              </div>
-              <svg class="mini-staff-svg" viewBox="0 0 185 88" fill="none">
-                <g stroke="#0e1015" stroke-opacity="0.18" stroke-width="1">
-                  <line x1="8" y1="20" x2="178" y2="20" /><line x1="8" y1="31" x2="178" y2="31" />
-                  <line x1="8" y1="42" x2="178" y2="42" /><line x1="8" y1="53" x2="178" y2="53" />
-                  <line x1="8" y1="64" x2="178" y2="64" />
-                </g>
-                <line x1="8" y1="20" x2="8" y2="64" stroke="#0e1015" stroke-opacity="0.35" stroke-width="1.2" />
-                <line x1="173" y1="20" x2="173" y2="64" stroke="#0e1015" stroke-width="1.2" />
-                <line x1="177" y1="20" x2="177" y2="64" stroke="#0e1015" stroke-width="3" />
-                <line class="demo-playhead" id="demoPlayhead2" x1="34" y1="10" x2="34" y2="76" />
-                <g stroke="#0e1015" stroke-width="1.4">
-                  <line x1="29" y1="21" x2="29" y2="54" /><line x1="59" y1="32" x2="59" y2="60" />
-                  <line x1="89" y1="43" x2="89" y2="66" /><line x1="119" y1="53" x2="119" y2="72" />
-                  <line x1="149" y1="59" x2="149" y2="76" />
-                  <line x1="29" y1="54" x2="149" y2="76" stroke-width="3" />
-                  <line x1="29" y1="48" x2="149" y2="70" stroke-width="2" />
-                </g>
-                <g class="demo-notes">
-                  <circle class="note-halo" data-note="5" cx="34" cy="20" r="10" /><ellipse class="note-head" data-note="5" cx="34" cy="20" rx="5.5" ry="4" transform="rotate(-18 34 20)" />
-                  <circle class="note-halo" data-note="6" cx="64" cy="31" r="10" /><ellipse class="note-head" data-note="6" cx="64" cy="31" rx="5.5" ry="4" transform="rotate(-18 64 31)" />
-                  <circle class="note-halo" data-note="7" cx="94" cy="42" r="10" /><ellipse class="note-head" data-note="7" cx="94" cy="42" rx="5.5" ry="4" transform="rotate(-18 94 42)" />
-                  <circle class="note-halo" data-note="8" cx="124" cy="52" r="10" /><ellipse class="note-head" data-note="8" cx="124" cy="52" rx="5.5" ry="4" transform="rotate(-18 124 52)" />
-                  <circle class="note-halo" data-note="9" cx="154" cy="58" r="10" /><ellipse class="note-head" data-note="9" cx="154" cy="58" rx="5.5" ry="4" transform="rotate(-18 154 58)" />
-                </g>
-              </svg>
-            </div>
+              <span class="swiss-row-pct"><span id="swissPctOp10">0%</span> →</span>
+            </button>
           </div>
 
-          <div class="staff-card-foot">
-            <span class="theater-caption" id="demoPhaseLabel">Isolate one bar until it sits cleanly under the fingers.</span>
-            <div class="theater-prog-group">
-              <div class="demo-prog-track"><div class="demo-prog-fill" id="demoProgFill"></div></div>
-              <span class="demo-prog-txt" id="demoProgTxt">64%</span>
+          <div class="swiss-weights">
+            <div class="swiss-wt-item">
+              <span class="swiss-wt-num">40%</span>
+              <span class="swiss-wt-lbl">Both Hands</span>
+            </div>
+            <div class="swiss-wt-item">
+              <span class="swiss-wt-num emerald">30%</span>
+              <span class="swiss-wt-lbl">Fluidity</span>
+            </div>
+            <div class="swiss-wt-item">
+              <span class="swiss-wt-num">30%</span>
+              <span class="swiss-wt-lbl">Single Hands</span>
             </div>
           </div>
         </div>
-      </div>
-
-      <!-- Sculptural Glass Repertoire Cards with Live Orbital Progress Rings -->
-      <div class="home-repertoire-grid reveal" style="--d:480ms">
-        <button class="repertoire-card" data-open-piece="chopin-op25-no11">
-          <div class="rep-left">
-            <span class="rep-kicker">A MINOR · ALLEGRO CON BRIO · ♩ = 138</span>
-            <h3>Op. 25, No. 11</h3>
-            <p class="rep-sub">Winter Wind · 92 single-bar excerpts · 91 fluidity seams</p>
-            <span class="rep-cta">Open Practice Map →</span>
-          </div>
-          <div class="rep-ring-wrap">
-            <svg class="rep-ring-svg" viewBox="0 0 72 72">
-              <circle class="rep-ring-track" cx="36" cy="36" r="30" />
-              <circle class="rep-ring-fill" id="homeRingOp25" cx="36" cy="36" r="30" stroke-dasharray="188.5" stroke-dashoffset="188.5" />
-            </svg>
-            <span class="rep-ring-pct" id="homePctOp25">0%</span>
-          </div>
-        </button>
-
-        <button class="repertoire-card" data-open-piece="chopin-op10-no1">
-          <div class="rep-left">
-            <span class="rep-kicker">C MAJOR · ALLEGRO · ♩ = 176</span>
-            <h3>Op. 10, No. 1</h3>
-            <p class="rep-sub">Waterfall · 38 two-bar excerpts · 37 fluidity seams</p>
-            <span class="rep-cta">Open Practice Map →</span>
-          </div>
-          <div class="rep-ring-wrap">
-            <svg class="rep-ring-svg" viewBox="0 0 72 72">
-              <circle class="rep-ring-track" cx="36" cy="36" r="30" />
-              <circle class="rep-ring-fill" id="homeRingOp10" cx="36" cy="36" r="30" stroke-dasharray="188.5" stroke-dashoffset="188.5" />
-            </svg>
-            <span class="rep-ring-pct" id="homePctOp10">0%</span>
-          </div>
-        </button>
-      </div>
-
-      <!-- Quiet 3-Pillar Method Strip -->
-      <div class="home-spec-strip reveal" style="--d:540ms">
-        <div class="spec-item">
-          <span class="spec-num">01</span>
-          <span class="spec-title">Isolate the bar</span>
-          <span class="spec-desc">Work right hand, left hand, and both hands on one short excerpt.</span>
-        </div>
-        <div class="spec-divider"></div>
-        <div class="spec-item">
-          <span class="spec-num">02</span>
-          <span class="spec-title">Connect the seams</span>
-          <span class="spec-desc">Pair adjacent excerpts so leaps and hand shifts hold at speed.</span>
-        </div>
-        <div class="spec-divider"></div>
-        <div class="spec-item">
-          <span class="spec-num">03</span>
-          <span class="spec-title">Track real tempo</span>
-          <span class="spec-desc">Log your cleanest metronome speed per excerpt and sync across devices.</span>
-        </div>
-      </div>
+      </section>
     </div>
   </section>
 
@@ -580,6 +515,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="js/app.js?v=24"></script>
+  <script type="module" src="js/app.js?v=27"></script>
 </body>
 </html>

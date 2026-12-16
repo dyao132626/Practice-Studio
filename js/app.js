@@ -336,19 +336,20 @@ async function renderScore() {
   }
 }
 
-// --- VIEW 0: HOME PIECE LIVE PROGRESS + KINETIC SPLIT-BAR THEATER + 3D TILT ---
+// --- VIEW 0: HOME PIECE LIVE PROGRESS + 3D TILT ---
 function renderHomeStats() {
-  const el25 = document.getElementById('homePctOp25');
-  const el10 = document.getElementById('homePctOp10');
-  const ring25 = document.getElementById('homeRingOp25');
-  const ring10 = document.getElementById('homeRingOp10');
-  if (!el25 || !el10) return;
   const s25 = new PracticeStore(PIECES['chopin-op25-no11']).getSummary();
   const s10 = new PracticeStore(PIECES['chopin-op10-no1']).getSummary();
-  el25.textContent = `${Math.round(s25.totalPct)}%`;
-  el10.textContent = `${Math.round(s10.totalPct)}%`;
-  setSvgRing(ring25, 30, s25.totalPct);
-  setSvgRing(ring10, 30, s10.totalPct);
+  const p25 = `${Math.round(s25.totalPct)}%`;
+  const p10 = `${Math.round(s10.totalPct)}%`;
+  ['homePctOp25', 'swissPctOp25'].forEach((id) => {
+    const node = document.getElementById(id);
+    if (node) node.textContent = p25;
+  });
+  ['homePctOp10', 'swissPctOp10'].forEach((id) => {
+    const node = document.getElementById(id);
+    if (node) node.textContent = p10;
+  });
 }
 
 function initHomeAnimations() {
