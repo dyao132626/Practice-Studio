@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=25" />
+  <link rel="stylesheet" href="styles.css?v=26" />
   <script src="https://verovio-script.humdrum.org/scripts/verovio-toolkit-wasm.js" defer></script>
 </head>
 <body>
@@ -543,23 +543,31 @@
   <div class="modal-backdrop" id="cloudModal" hidden>
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="cloudModalTitle">
       <div class="modal-head">
-        <h3 id="cloudModalTitle">Cloud Sync (Supabase)</h3>
+        <h3 id="cloudModalTitle">Cloud Sync</h3>
         <button class="modal-close" id="cloudModalClose" aria-label="Close">✕</button>
       </div>
-      <p class="modal-desc">Sync your practice progress across Mac, iPad, and phone using your own free Supabase project.</p>
+      <p class="modal-desc">Choose a personal sync key to back up your tempo progress and share it across your devices. You only need to change this key.</p>
 
       <div class="modal-field">
-        <label for="cloudUrlInput">Supabase Project URL</label>
-        <input type="url" id="cloudUrlInput" placeholder="https://xxxxxxxxxxxx.supabase.co" />
+        <label for="cloudSyncKeyInput">Personal Sync Key</label>
+        <input type="text" id="cloudSyncKeyInput" placeholder="e.g. your-name-chopin" />
+        <span class="modal-hint">Use the exact same phrase on every device to stay in sync.</span>
       </div>
-      <div class="modal-field">
-        <label for="cloudKeyInput">Supabase Anon Public Key</label>
-        <input type="password" id="cloudKeyInput" placeholder="eyJhbGciOiJIUzI1NiIs..." />
-      </div>
-      <div class="modal-field">
-        <label for="cloudSyncKeyInput">Personal Sync Key (use the same phrase on every device)</label>
-        <input type="text" id="cloudSyncKeyInput" placeholder="e.g. david-chopin-2026" />
-      </div>
+
+      <details class="modal-advanced">
+        <summary>Advanced · Custom Supabase server</summary>
+        <div class="modal-advanced-body">
+          <p class="modal-hint">Leave these defaults as-is unless you want to connect your own Supabase project.</p>
+          <div class="modal-field">
+            <label for="cloudUrlInput">Supabase Project URL</label>
+            <input type="url" id="cloudUrlInput" placeholder="https://xxxxxxxxxxxx.supabase.co" />
+          </div>
+          <div class="modal-field">
+            <label for="cloudKeyInput">Supabase Anon Public Key</label>
+            <input type="password" id="cloudKeyInput" placeholder="sb_publishable_..." />
+          </div>
+        </div>
+      </details>
 
       <div class="modal-status" id="cloudModalStatus"></div>
 
