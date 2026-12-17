@@ -1,6 +1,6 @@
 !!!COM: Tchaikovsky, Pyotr Ilyich
 !!!OTL: The Nutcracker, Op. 71 — Act II, No. 14 Pas de deux (Andante maestoso)
-!!!YEC: Public Domain Piano Reduction (after Taneyev)
+!!!YEC: Public Domain Piano Reduction (Taneyev / Muzyka 2729)
 **kern	**kern	**dynam
 *part1	*part1	*part1
 *staff2	*staff1	*
@@ -9,816 +9,10 @@
 *k[f#]	*k[f#]	*
 *G:	*G:	*
 *M4/4	*M4/4	*
+*met(c)	*met(c)	*
 *MM69	*MM69	*
 =1-	=1-	=1-
-8GG 8D 8G 8B	24r	f
-.	24G	.
-.	24B	.
-8r	24d	.
-.	24g	.
-.	24b	.
-8D 8G 8B 8d	24dd	.
-.	24b	.
-.	24g	.
-8r	24d	.
-.	24B	.
-.	24G	.
-8GG 8E 8G 8c	24r	.
-.	24G	.
-.	24c	.
-8r	24e	.
-.	24g	.
-.	24cc	.
-8E 8G 8c 8e	24ee	.
-.	24cc	.
-.	24g	.
-8r	24e	.
-.	24c	.
-.	24G	.
-=2	=2	=2
-8GG 8D 8G 8B	24r	.
-.	24G	.
-.	24B	.
-8r	24d	.
-.	24g	.
-.	24b	.
-8D 8G 8B 8d	24dd	.
-.	24b	.
-.	24g	.
-8r	24d	.
-.	24B	.
-.	24G	.
-8DD 8A 8c 8f#	24r	.
-.	24F#	.
-.	24c	.
-8r	24d	.
-.	24f#	.
-.	24a	.
-8A 8c 8f# 8a	24dd	.
-.	24a	.
-.	24f#	.
-8r	24d	.
-.	24c	.
-.	24F#	.
-=3	=3	=3
-8GG 8D 8G 8B	24r	.
-.	24G	.
-.	24B	.
-8r	24d	.
-.	24g	.
-.	24b	.
-8D 8G 8B 8d	24dd	.
-.	24b	.
-.	24g	.
-8r	24d	.
-.	24B	.
-.	24G	.
-8GG 8E 8G 8c	24r	.
-.	24G	.
-.	24c	.
-8r	24e	.
-.	24g	.
-.	24cc	.
-8E 8G 8c 8e	24ee	.
-.	24cc	.
-.	24g	.
-8r	24e	.
-.	24c	.
-.	24G	.
-=4	=4	=4
-8GG 8D 8G 8B	24r	ff
-.	24g	.
-.	24B	.
-8r	24d	.
-.	24g	.
-.	24b	.
-8A 8c 8f# 8a	24dd	.
-.	24f#	.
-.	24d	.
-8r	24B	.
-.	24g	.
-.	24d	.
-8EE 8B 8e 8g	24r	.
-.	24e	.
-.	24B	.
-8r	24e	.
-.	24g	.
-.	24b	.
-8F# 8B 8d 8f#	24ee	.
-.	24d	.
-.	24b	.
-8r	24g	.
-.	24e	.
-.	24B	.
-=5	=5	=5
-8CC 8G 8c 8e	24r	f
-.	24c	.
-.	24e	.
-8r	24g	.
-.	24cc	.
-.	24ee	.
-8D 8G 8B 8d	24gg	.
-.	24b	.
-.	24g	.
-8r	24d	.
-.	24B	.
-.	24G	.
-8AA 8E 8A 8c	24r	mf
-.	24a	.
-.	24c	.
-8r	24e	.
-.	24a	.
-.	24cc	.
-8A 8c 8f# 8a	24ee	.
-.	24g	.
-.	24d	.
-8r	24B	.
-.	24G	.
-.	24D	.
-=6	=6	=6
-8DD 8A 8c 8f#	24r	.
-.	24A	.
-.	24c	.
-8r	24d	.
-.	24f#	.
-.	24a	.
-8A 8c 8f# 8a	24cc	.
-.	24a	.
-.	24f#	.
-8r	24d	.
-.	24c	.
-.	24A	.
-8GG 8D 8G 8B	24r	.
-.	24G	.
-.	24B	.
-8r	24d	.
-.	24g	.
-.	24b	.
-8D 8G 8B 8d	24dd	.
-.	24b	.
-.	24g	.
-8r	24d	.
-.	24B	.
-.	24G	.
-=7	=7	=7
-8CC 8G 8c 8e	24r	.
-.	24A	.
-.	24c	.
-8r	24e	.
-.	24a	.
-.	24cc	.
-8E 8A 8c 8e	24ee	.
-.	24cc	.
-.	24a	.
-8r	24e	.
-.	24c	.
-.	24A	.
-8DD 8A 8c 8f#	24r	.
-.	24A	.
-.	24c	.
-8r	24d	.
-.	24f#	.
-.	24a	.
-8A 8c 8f# 8a	24cc	.
-.	24a	.
-.	24f#	.
-8r	24d	.
-.	24c	.
-.	24A	.
-=8	=8	=8
-8GG 8D 8G 8B	24r	ff
-.	24g	.
-.	24B	.
-8r	24d	.
-.	24g	.
-.	24b	.
-8A 8c 8f# 8a	24dd	.
-.	24f#	.
-.	24d	.
-8r	24B	.
-.	24g	.
-.	24d	.
-8EE 8B 8e 8g	24r	.
-.	24e	.
-.	24B	.
-8r	24e	.
-.	24g	.
-.	24b	.
-8E 8G 8c# 8e	24ee	.
-.	24d	.
-.	24a	.
-8r	24f#	.
-.	24d	.
-.	24A	.
-=9	=9	=9
-8CC 8G 8c 8e	24r	.
-.	24G	.
-.	24c	.
-8r	24e	.
-.	24g	.
-.	24cc	.
-8D 8G 8B 8d	24ee	.
-.	24cc	.
-.	24g	.
-8r	24e	.
-.	24c	.
-.	24G	.
-8AA 8E 8A 8c	24r	mf
-.	24A	.
-.	24c	.
-8r	24d	.
-.	24f#	.
-.	24a	.
-8A 8c 8f# 8a	24cc	.
-.	24a	.
-.	24f#	.
-8r	24d	.
-.	24c	.
-.	24A	.
-=10	=10	=10
-8GG 8D 8G 8B	24r	.
-.	24G	.
-.	24B	.
-8r	24d	.
-.	24g	.
-.	24b	.
-8D 8G 8B 8d	24dd	.
-.	24b	.
-.	24g	.
-8r	24d	.
-.	24B	.
-.	24G	.
-8EE 8B 8e 8g	24r	.
-.	24G	.
-.	24B	.
-8r	24e	.
-.	24g	.
-.	24b	.
-8B 8e 8g 8b	24ee	.
-.	24b	.
-.	24g	.
-8r	24e	.
-.	24B	.
-.	24G	.
-=11	=11	=11
-8CC 8G 8c 8e	24r	.
-.	24G	.
-.	24c	.
-8r	24e	.
-.	24g	.
-.	24cc	.
-8G 8c 8e 8g	24ee	.
-.	24cc	.
-.	24g	.
-8r	24e	.
-.	24c	.
-.	24G	.
-8DD 8A 8c 8f#	24r	.
-.	24A	.
-.	24c	.
-8r	24d	.
-.	24f#	.
-.	24a	.
-8A 8c 8f# 8a	24cc	.
-.	24a	.
-.	24f#	.
-8r	24d	.
-.	24c	.
-.	24A	.
-=12	=12	=12
-12FF# 12C#	4f# 4a# 4ff#	<
-12F#	.	.
-12A#	.	.
-12c#	4e 4a# 4ee	.
-12f#	.	.
-12a#	.	.
-12BB 12F#	4d 4b 4dd	>
-12B	.	.
-12d	.	.
-12f#	4c# 4a# 4cc#	.
-12b	.	.
-12dd	.	.
-=13	=13	=13
-12EE 12B	4b 4gg 4bb	mf
-12e	.	.
-12g	.	.
-12b	4a 4ff# 4aa	.
-12g	.	.
-12e	.	.
-12AA 12E	4g 4ee 4gg	<
-12A	.	.
-12c#	.	.
-12e	4f# 4dd 4ff#	.
-12g	.	.
-12a	.	.
-=14	=14	=14
-16GG	4.g 4.b 4.dd 4.gg	ff
-16D	.	.
-16G	.	.
-16B	.	.
-16d	.	.
-16g	.	.
-16b	8f# 8dd 8ff#	.
-16g	.	.
-16EE	4.e 4.b 4.ee	.
-16B	.	.
-16e	.	.
-16g	.	.
-16b	.	.
-16ee	.	.
-16b	8d 8b 8dd	.
-16g	.	.
-=15	=15	=15
-16CC	4c 4g 4cc	.
-16G	.	.
-16c	.	.
-16e	.	.
-16g	4B 4g 4b	.
-16cc	.	.
-16g	.	.
-16e	.	.
-16AA	4A 4e 4a	.
-16E	.	.
-16A	.	.
-16c	.	.
-16e	4G 4e 4g	.
-16a	.	.
-16e	.	.
-16c	.	.
-=16	=16	=16
-16DD	4f# 4cc 4ff#	.
-16A	.	.
-16d	.	.
-16f#	.	.
-16a	4g 4b 4gg	.
-16cc	.	.
-16a	.	.
-16f#	.	.
-16DD	4a 4cc 4aa	.
-16A	.	.
-16c	.	.
-16f#	.	.
-16a	4f# 4dd 4ff#	.
-16dd	.	.
-16a	.	.
-16f#	.	.
-=17	=17	=17
-8GG 8D 8G 8B	24r	f
-.	24G	.
-.	24B	.
-8r	24d	.
-.	24g	.
-.	24b	.
-8D 8G 8B 8d	24dd	.
-.	24b	.
-.	24g	.
-8r	24d	.
-.	24B	.
-.	24G	.
-8GG 8E 8G 8c	24r	.
-.	24G	.
-.	24c	.
-8r	24e	.
-.	24g	.
-.	24cc	.
-8E 8G 8c 8e	24ee	.
-.	24cc	.
-.	24g	.
-8r	24e	.
-.	24c	.
-.	24G	.
-=18	=18	=18
-16GG	4.g 4.dd 4.gg	ff
-16D	.	.
-16G	.	.
-16B	.	.
-16d	.	.
-16b	.	.
-16g	8f# 8dd 8ff#	.
-16d	.	.
-16EE	4e 4b 4ee	.
-16B	.	.
-16e	.	.
-16g	.	.
-16b	4d 4b 4dd	.
-16g	.	.
-16e	.	.
-16B	.	.
-=19	=19	=19
-8CC 8G 8c 8e	24r	mf
-.	24G	.
-.	24c	.
-8r	24e	.
-.	24g	.
-.	24cc	.
-8G 8c 8e 8g	24ee	.
-.	24cc	.
-.	24g	.
-8r	24e	.
-.	24c	.
-.	24G	.
-8AA 8E 8A 8c	24r	.
-.	24A	.
-.	24c	.
-8r	24e	.
-.	24a	.
-.	24cc	.
-8E 8A 8c 8e	24ee	.
-.	24cc	.
-.	24a	.
-8r	24e	.
-.	24c	.
-.	24A	.
-=20	=20	=20
-8DD 8A 8c 8f#	24r	.
-.	24A	.
-.	24c	.
-8r	24d	.
-.	24f#	.
-.	24a	.
-8A 8c 8f# 8a	24cc	.
-.	24a	.
-.	24f#	.
-8r	24d	.
-.	24c	.
-.	24A	.
-8GG 8D 8G 8B	24r	.
-.	24G	.
-.	24B	.
-8r	24d	.
-.	24g	.
-.	24b	.
-8D 8G 8B 8d	24dd	.
-.	24b	.
-.	24g	.
-8r	24d	.
-.	24B	.
-.	24G	.
-=21	=21	=21
-8GG 8D 8G 8B	24r	.
-.	24G	.
-.	24B	.
-8r	24d	.
-.	24g	.
-.	24b	.
-8D 8G 8B 8d	24dd	.
-.	24b	.
-.	24g	.
-8r	24d	.
-.	24B	.
-.	24G	.
-8EE 8B 8e 8g	24r	.
-.	24G	.
-.	24B	.
-8r	24e	.
-.	24g	.
-.	24b	.
-8B 8e 8g 8b	24ee	.
-.	24b	.
-.	24g	.
-8r	24e	.
-.	24B	.
-.	24G	.
-=22	=22	=22
-16GG	4g 4dd 4gg	ff
-16D	.	.
-16G	.	.
-16B	.	.
-16d	4f# 4dd 4ff#	.
-16g	.	.
-16d	.	.
-16B	.	.
-16DD	4e 4c# 4ee	.
-16A	.	.
-16d	.	.
-16f#	.	.
-16a	4d 4a 4dd	.
-16dd	.	.
-16a	.	.
-16f#	.	.
-=23	=23	=23
-8GG 8D 8G 8B	24r	mf
-.	24G	.
-.	24B	.
-8r	24d	.
-.	24g	.
-.	24b	.
-8D 8G 8B 8d	24dd	.
-.	24b	.
-.	24g	.
-8r	24d	.
-.	24B	.
-.	24G	.
-8GG 8E 8G 8c	24r	.
-.	24G	.
-.	24c	.
-8r	24e	.
-.	24g	.
-.	24cc	.
-8E 8G 8c 8e	24ee	.
-.	24cc	.
-.	24g	.
-8r	24e	.
-.	24c	.
-.	24G	.
-=24	=24	=24
-8DD 8A 8c 8f#	24r	.
-.	24A	.
-.	24c	.
-8r	24d	.
-.	24f#	.
-.	24a	.
-8A 8c 8f# 8a	24cc	.
-.	24a	.
-.	24f#	.
-8r	24d	.
-.	24c	.
-.	24A	.
-8GG 8D 8G 8B	24r	.
-.	24G	.
-.	24B	.
-8r	24d	.
-.	24g	.
-.	24b	.
-8D 8G 8B 8d	24dd	.
-.	24b	.
-.	24g	.
-8r	24d	.
-.	24B	.
-.	24G	.
-=25	=25	=25
-8GG 8D 8G 8B	16r	<
-.	16G	.
-8r	16B	.
-.	16d	.
-8D 8G 8B	16g	.
-.	16d	.
-8r	16B	.
-.	16G	.
-16G	4r	.
-16B	.	.
-16d	.	.
-16g	.	.
-16b	8b	p
-16dd	.	.
-16gg	8dd	.
-16b	.	.
-=26	=26	=26
-*clefG2	*	*
-16b 16dd 16gg	4b	p
-16b 16dd 16gg	.	.
-16b 16dd 16gg	.	.
-16b 16dd 16gg	.	.
-16b 16dd 16gg	8ee	.
-16b 16dd 16gg	.	.
-16b 16dd 16gg	8dd	.
-16b 16dd 16gg	.	.
-16a 16dd 16ff#	8.cc#	.
-16a 16dd 16ff#	.	.
-16a 16dd 16ff#	.	.
-16a 16dd 16ff#	16dd	.
-16a 16dd 16ff#	8b	.
-16a 16dd 16ff#	.	.
-16a 16dd 16ff#	8a	.
-16a 16dd 16ff#	.	.
-=27	=27	=27
-16g 16b 16ee	2gg	.
-16g 16b 16ee	.	.
-16g 16b 16ee	.	.
-16g 16b 16ee	.	.
-16g 16b 16ee	.	.
-16g 16b 16ee	.	.
-16g 16b 16ee	.	.
-16g 16b 16ee	.	.
-16f# 16a 16dd	4ff#	.
-16f# 16a 16dd	.	.
-16f# 16a 16dd	.	.
-16f# 16a 16dd	.	.
-16f# 16a 16dd	4ee	.
-16f# 16a 16dd	.	.
-16f# 16a 16dd	.	.
-16f# 16a 16dd	.	.
-=28	=28	=28
-16e 16g# 16b	8.dd	.
-16e 16g# 16b	.	.
-16e 16g# 16b	.	.
-16e 16g# 16b	16ee	.
-16e 16g# 16b	4cc#	.
-16e 16g# 16b	.	.
-16e 16g# 16b	.	.
-16e 16g# 16b	.	.
-16e 16g 16c#	8.b	.
-16e 16g 16c#	.	.
-16e 16g 16c#	.	.
-16e 16g 16c#	16cc#	.
-16e 16g 16c#	4a	.
-16e 16g 16c#	.	.
-16e 16g 16c#	.	.
-16e 16g 16c#	.	.
-=29	=29	=29
-12FF# 12C#	12r	<
-12F#	12r	.
-12A#	12r	.
-12c#	12f#	.
-12f#	12a#	.
-12a#	12cc#	.
-12b 12dd 12ff#	4ff#	mf
-12b 12dd 12ff#	.	.
-12b 12dd 12ff#	.	.
-12b 12dd 12ff#	8b	.
-12b 12dd 12ff#	.	.
-12b 12dd 12ff#	8dd	.
-=30	=30	=30
-*clefF4	*	*
-4B	16b 16dd 16ff#	p
-.	16b 16dd 16ff#	.
-.	16b 16dd 16ff#	.
-.	16b 16dd 16ff#	.
-8e	16b 16dd 16ff#	.
-.	16b 16dd 16ff#	.
-8d	16b 16dd 16ff#	.
-.	16b 16dd 16ff#	.
-8.c#	16a 16dd 16ff#	.
-.	16a 16dd 16ff#	.
-.	16a 16dd 16ff#	.
-16d	16a 16dd 16ff#	.
-8B	16a 16dd 16ff#	.
-.	16a 16dd 16ff#	.
-8A	16a 16dd 16ff#	.
-.	16a 16dd 16ff#	.
-=31	=31	=31
-2g	16g 16b 16ee	.
-.	16g 16b 16ee	.
-.	16g 16b 16ee	.
-.	16g 16b 16ee	.
-.	16g 16b 16ee	.
-.	16g 16b 16ee	.
-.	16g 16b 16ee	.
-.	16g 16b 16ee	.
-4f#	16f# 16a 16dd	.
-.	16f# 16a 16dd	.
-.	16f# 16a 16dd	.
-.	16f# 16a 16dd	.
-4e	16f# 16a 16dd	.
-.	16f# 16a 16dd	.
-.	16f# 16a 16dd	.
-.	16f# 16a 16dd	.
-=32	=32	=32
-8.d	16e 16g 16b	.
-.	16e 16g 16b	.
-.	16e 16g 16b	.
-16e	16e 16g 16b	.
-4c#	16e 16g 16b	.
-.	16e 16g 16b	.
-.	16e 16g 16b	.
-.	16e 16g 16b	.
-4B	16e 16g 16a#	.
-.	16e 16g 16a#	.
-.	16e 16g 16a#	.
-.	16e 16g 16a#	.
-4A#	16e 16g 16a#	.
-.	16e 16g 16a#	.
-.	16e 16g 16a#	.
-.	16e 16g 16a#	.
-=33	=33	=33
-12BB 12F#	12r	p
-12B	12r	.
-12d	12r	.
-12f#	12f#	.
-12b	12b	.
-12dd	12dd	.
-12B 12d 12f#	4ff#	<
-12B 12d 12f#	.	.
-12B 12d 12f#	.	.
-12B 12d 12f#	8e	.
-12B 12d 12f#	.	.
-12B 12d 12f#	8g	.
-=34	=34	=34
-8GG 8G	4g 4gg	mf
-8G 8B 8d	.	.
-8G 8B 8d	8f 8ff	.
-8G 8B 8d	8e 8ee	.
-8CC 8G	4d 4dd	<
-8G 8c 8e	.	.
-8G 8c 8e	8e 8ee	.
-8G 8c 8e	8f# 8ff#	.
-=35	=35	=35
-4EE 4E	4g	<
-.	.	.
-.	.	.
-4E 4G 4B	12g	.
-.	12b	.
-.	12ee	.
-4AA 4A	12gg	>
-.	12ee	.
-.	12b	.
-4A 4c 4e	12g	.
-.	12f#	.
-.	12e	.
-=36	=36	=36
-8AA 8A	4a 4aa	.
-8A 8c 8e	.	.
-8A 8c 8e	8g 8gg	.
-8A 8c 8e	8f# 8ff#	.
-8DD 8A	4e 4ee	.
-8A 8c 8f#	.	.
-8A 8c 8f#	8f# 8ff#	.
-8A 8c 8f#	8g 8gg	.
-=37	=37	=37
-4BB 4B	4b	<
-.	.	.
-.	.	.
-4B 4d 4f#	12b	.
-.	12dd	.
-.	12ff#	.
-4EE 4E	12bb	.
-.	12ff#	.
-.	12dd	.
-4E 4G# 4B	12b	p
-.	12a	.
-.	12g#	.
-=38	=38	=38
-4CC 4C	4cc	<
-.	.	.
-.	.	.
-4C 4E 4G	12cc	.
-.	12ee	.
-.	12gg	.
-4DD 4D	12ccc	.
-.	12gg	.
-.	12ee	.
-4D 4F# 4A	12cc	.
-.	12b	.
-.	12a	.
-=39	=39	=39
-8EE 8E 8G 8B	4b 4bb	f
-8E 8G 8B	.	.
-8FF# 8F# 8A 8c	8a 8aa	.
-8F# 8A 8c	8b 8bb	.
-8GG 8G 8B 8d	4cc 4ccc	<
-8G 8B 8d	.	.
-8AA 8A 8c# 8e	8b 8bb	.
-8A 8c# 8e	8cc# 8ccc#	.
-=40	=40	=40
-8BB 8B 8d 8g	4dd 4ddd	ff
-8B 8d 8g	.	.
-8CC 8c 8e 8a	8cc 8ccc	.
-8c 8e 8a	8dd 8ddd	.
-8DD 8d 8f# 8a	4ee 4eee	.
-8d 8f# 8a	.	.
-8DD 8d 8f# 8c	8dd 8ddd	.
-8d 8f# 8c	8ee 8eee	.
-=41	=41	=41
-8DD 8D	4ff# 4fff#	ff
-8D 8A	.	.
-8DD 8D	4gg 4ggg	.
-8D 8A	.	.
-8DD 8D	4ff# 4fff#	.
-8D 8A	.	.
-8DD 8D	4ee 4eee	.
-8D 8A	.	.
-=42	=42	=42
-8DD	4dd 4ff# 4aa 4ddd	ff
-8D	.	.
-8DD	8cc	.
-8D	8b	.
-8DD	8a	.
-8D	8g	.
-8DD	8f#	.
-8D	8e	.
-=43	=43	=43
-8DD	4d 4f# 4a 4dd	.
-8D	.	.
-8DD	8c	.
-8D	8B	.
-8DD	8A	.
-8D	8G	.
-8DD	8F#	.
-8D	8E	.
-=44	=44	=44
-8DD	4d 4f# 4a	.
-8D	.	.
-8DD	4r	.
-8D	.	.
-8D	2r	.
-8C#	.	.
-8C	.	.
-8BB	.	.
-=45	=45	=45
-4AA	1r	ff
-.	.	.
-.	.	.
-4GG	.	.
-.	.	.
-.	.	.
-12FF#	.	.
-12FF	.	.
-12EE	.	.
-12DD#	.	.
-12DD	.	.
-12CC#	.	.
-=46	=46	=46
-8GG 8D 8G	24r	f
+8GG 8BB 8D	24r	f
 .	24G	.
 .	24B	.
 8r	24d	.
@@ -830,7 +24,45 @@
 8r	24d	.
 .	24B	.
 .	24G	.
-8GG 8E 8G	24r	.
+8FF# 8AA 8D	24r	.
+.	24A	.
+.	24c	.
+8r	24d	.
+.	24f#	.
+.	24a	.
+8D 8A 8c	24dd	.
+.	24a	.
+.	24f#	.
+8r	24d	.
+.	24c	.
+.	24A	.
+=2	=2	=2
+8CC 8EE 8GG 8BB	24r	.
+.	24G	.
+.	24B	.
+8r	24e	.
+.	24g	.
+.	24b	.
+8E 8G 8B	24ee	.
+.	24b	.
+.	24g	.
+8r	24e	.
+.	24B	.
+.	24G	.
+8DD 8FF# 8AA 8D	24r	.
+.	24F#	.
+.	24A	.
+8r	24d	.
+.	24f#	.
+.	24a	.
+8D 8F# 8A	24dd	.
+.	24a	.
+.	24f#	.
+8r	24d	.
+.	24A	.
+.	24F#	.
+=3	=3	=3
+8GG 8C 8E	24r	.
 .	24G	.
 .	24c	.
 8r	24e	.
@@ -842,301 +74,1954 @@
 8r	24e	.
 .	24c	.
 .	24G	.
+8DD 8GG 8BB 8D	24r	.
+.	24G	.
+.	24B	.
+8r	24d	.
+.	24g	.
+.	24b	.
+8D 8G 8B	24dd	.
+.	24b	.
+.	24g	.
+8r	24d	.
+.	24B	.
+.	24G	.
+=4	=4	=4
+*^	*^	*
+8CC 8EE 8AA 8C	4r	24e^	4e^	ff
+.	.	24A	.	.
+.	.	24c	.	.
+8r	.	24e	.	.
+.	.	24a	.	.
+.	.	24cc	.	.
+8E 8A 8c	8e	24ee	8r	.
+.	.	24cc	.	.
+.	.	24a	.	.
+8r	8r	24e~	8e~	.
+.	.	24c	.	.
+.	.	24A	.	.
+8DD 8FF# 8AA 8D	4r	24d	8d	>
+.	.	24F#	.	.
+.	.	24A	.	.
+8r	.	24c	[8c	.
+.	.	24f#	.	.
+.	.	24a	.	.
+8D 8F# 8A	8r	24cc	8c]	.
+.	.	24a	.	.
+.	.	24f#	.	.
+8r	16B	24d	8r	]
+.	.	24f#	.	.
+.	16A	.	.	.
+.	.	24d	.	.
+*v	*v	*	*	*
+*	*v	*v	*
+=5	=5	=5
+*^	*	*
+8GG 8BB 8D	8G	24r	f
+.	.	24G	.
+.	.	24B	.
+8r	8r	24d	.
+.	.	24g	.
+.	.	24b	.
+8D 8G 8B	4r	24dd	.
+.	.	24b	.
+.	.	24g	.
+8r	.	24d	.
+.	.	24B	.
+.	.	24G	.
+8C 8D	4r	24r	.
+.	.	24F#	.
+.	.	24A	.
+8r	.	24d	.
+.	.	24f#	.
+.	.	24a	.
+8D 8F#	8c	24dd	mf
+.	.	24a	.
+.	.	24f#	.
+8r	8B	24d	.
+.	.	24f#	.
+.	.	24d	.
+*v	*v	*	*
+=6	=6	=6
+*^	*	*
+8GG 8BB 8D	8.G	24r	.
+.	.	24G	.
+.	.	24B	.
+8r	.	24d	.
+.	.	24g	.
+.	16A	.	.
+.	.	24b	.
+8D 8B	8G	24dd	.
+.	.	24b	.
+.	.	24g	.
+8r	8r	24d	.
+.	.	24B	.
+.	.	24G	.
+8C 8D	4r	24r	.
+.	.	24F#	.
+.	.	24A	.
+8r	.	24d	.
+.	.	24f#	.
+.	.	24a	.
+8D 8F#	8c	24dd	.
+.	.	24a	.
+.	.	24f#	.
+8r	8B	24d	.
+.	.	24f#	.
+.	.	24d	.
+*v	*v	*	*
+=7	=7	=7
+*^	*	*
+8GG 8BB 8D	8.G	24r	.
+.	.	24G	.
+.	.	24B	.
+8r	.	24d	.
+.	.	24g	.
+.	16A	.	.
+.	.	24b	.
+8D 8B	8G	24dd	.
+.	.	24b	.
+.	.	24g	.
+8r	8r	24d	.
+.	.	24B	.
+.	.	24G	.
+8DD 8FF# 8AA 8D	2r	24r	<
+.	.	24F#	.
+.	.	24A	.
+8r	.	24d	.
+.	.	24f#	.
+.	.	24a	.
+8D 8F# 8A	.	24dd	.
+.	.	24a	.
+.	.	24f#	.
+8r	.	24d	[
+.	.	24A	.
+.	.	24F#	.
+*v	*v	*	*
+=8	=8	=8
+*^	*	*
+8GG 8C 8D	4r	24d^	ff
+.	.	24G	.
+.	.	24B	.
+8r	.	24d	.
+.	.	24g	.
+.	.	24b	.
+8D 8G 8B	8d~	24dd	.
+.	.	24b	.
+.	.	24g	.
+8r	8c~	24e	.
+.	.	24d	.
+.	.	24e	.
+8AA 8C# 8E	8B	24r	>
+.	.	24c#	.
+.	.	24e	.
+8r	[8A	24a	.
+.	.	24e	.
+.	.	24a	.
+8E 8G	8A]	24cc#	.
+.	.	24a	.
+.	.	24e	.
+8r	16G	24a	]
+.	.	24e	.
+.	16F#	.	.
+.	.	24c#	.
+*v	*v	*	*
+=9	=9	=9
+*^	*	*
+8GG 8BB 8D	8G	24r	.
+.	.	24G	.
+.	.	24B	.
+8r	8r	24d	.
+.	.	24g	.
+.	.	24b	.
+8D 8G 8B	4r	24dd	.
+.	.	24b	.
+.	.	24g	.
+8r	.	24d	.
+.	.	24B	.
+.	.	24G	.
+8AA 8D	4r	24r	.
+.	.	24A	.
+.	.	24c	.
+8r	.	24d	.
+.	.	24f#	.
+.	.	24a	.
+8D 8F#	8c	24dd	mf
+.	.	24a	.
+.	.	24f#	.
+8r	8B	24d	.
+.	.	24c	.
+.	.	24A	.
+*v	*v	*	*
+=10	=10	=10
+*^	*	*
+8GG 8BB 8D	8.G	24r	.
+.	.	24G	.
+.	.	24B	.
+8r	.	24d	.
+.	.	24g	.
+.	16A	.	.
+.	.	24b	.
+8D 8B	8G	24dd	.
+.	.	24b	.
+.	.	24g	.
+8r	8r	24d	.
+.	.	24B	.
+.	.	24G	.
+8AA 8D	4r	24r	.
+.	.	24A	.
+.	.	24c	.
+8r	.	24d	.
+.	.	24f#	.
+.	.	24a	.
+8D 8F#	8c	24dd	.
+.	.	24a	.
+.	.	24f#	.
+8r	8B	24d	.
+.	.	24c	.
+.	.	24A	.
+*v	*v	*	*
+=11	=11	=11
+*^	*	*
+8GG 8BB 8D	8.G	24r	<
+.	.	24G	.
+.	.	24B	.
+8r	.	24d	.
+.	.	24g	.
+.	16A	.	.
+.	.	24b	.
+8G	8B	24dd	.
+.	.	24b	.
+.	.	24g	.
+8r	8r	24d	.
+.	.	24B	.
+.	.	24G	.
+8EE 8GG 8BB 8E	2r	24r	.
+.	.	24G	.
+.	.	24B	.
+8r	.	24e	.
+.	.	24g	.
+.	.	24b	.
+8E 8G 8B	.	24ee	.
+.	.	24b	.
+.	.	24g	.
+8r	.	24e	[
+.	.	24g	.
+.	.	24e	.
+*v	*v	*	*
+=12	=12	=12
+*^	*^	*
+24DD#	2r	8r	4b	.
+24BB	.	.	.	.
+24F#	.	.	.	.
+8r	.	24B	.	.
+.	.	24f#	.	.
+.	.	24b	.	.
+24D#	.	8r	8cc	.
+24F#	.	.	.	.
+24A	.	.	.	.
+8r	.	24cc	8cc	.
+.	.	24f#	.	.
+.	.	24c	.	.
+24EE	4r	8e 8g#	8b	>
+24GG#	.	.	.	.
+24E	.	.	.	.
+8r	.	24e	8b	.
+.	.	24g#	.	.
+.	.	24b	.	.
+8A 8B	8r	8a	24dd#	.
+.	.	.	24cc	.
+.	.	.	24b	.
+8r	16e	8r	24cc	]
+.	.	.	24b	.
+.	16d#	.	.	.
+.	.	.	24a	.
+*v	*v	*	*	*
+*	*v	*v	*
+=13	=13	=13
+*^	*^	*
+8EE	2r	4g	8r	mf
+24E	.	.	24r	.
+24G	.	.	24g	.
+24B	.	.	24b	.
+8E 8G 8B	.	8g	24ee	.
+.	.	.	24b	.
+.	.	.	24g	.
+8r	.	32g	8r	.
+.	.	32f#	.	.
+.	.	32e#	.	.
+.	.	32f#	.	.
+24AA	4r	4g#	8r	.
+24E	.	.	.	.
+24A	.	.	.	.
+8c	.	.	24r	.
+.	.	.	24a	.
+.	.	.	24cc	.
+8A 8c	8r	8a	24dd#	.
+.	.	.	24cc	.
+.	.	.	24a	.
+8r	32e	8r	8r	.
+.	32d#	.	.	.
+.	32c##	.	.	.
+.	32d#	.	.	.
+*v	*v	*	*	*
+*	*v	*v	*
+=14	=14	=14
+*^	*	*
+24r	4d	4dd 4ffn 4bb 4ddd	ff
+24GG	.	.	.
+24BB	.	.	.
+24Dn	.	.	.
+24G	.	.	.
+24B	.	.	.
+24d	8d	8dd 8ddd	.
+24B	.	.	.
+24G	.	.	.
+8r	32fn	8cc 8ccc	.
+.	32e	.	.
+.	32d#	.	.
+.	32e	.	.
+24r	4d	8b 8ffn 8bb	.
+24Dn	.	.	.
+24G	.	.	.
+24B	.	8a 8aa	.
+24d	.	.	.
+24fn	.	.	.
+24d	8d	8g 8gg	.
+24B	.	.	.
+24G	.	.	.
+8r	32fn	8fn 8ffn	.
+.	32e	.	.
+.	32d	.	.
+.	32e	.	.
+*v	*v	*	*
+=15	=15	=15
+*	*^	*
+16C	4r	[8g [8cc [8ee	.
+16E	.	.	.
+16G	.	]16g ]16cc ]16ee	.
+16c	.	16g 16cc 16ee	.
+8G 8c 8e	8r	24cc	.
+.	.	24ee	.
+.	.	24g	.
+8r	32g	8r	.
+.	32f#	.	.
+.	32e	.	.
+.	32f#	.	.
+16BB	4g#	8r	.
+16F#	.	.	.
+16A	.	24r	.
+.	.	24a	.
+16c	.	.	.
+.	.	24cc	.
+8A 8c 8f#	8r	24dd#	.
+.	.	24cc	.
+.	.	24a	.
+8r	32a	8r	.
+.	32g#	.	.
+.	32f##	.	.
+.	32g#	.	.
+*	*v	*v	*
+=16	=16	=16
+*^	*^	*
+16AA	2r	4r	[8a [8cc [8ee	.
+16E	.	.	.	.
+16A	.	.	]16a ]16cc ]16ee	.
+16c	.	.	16a	.
+8c	.	24cc	8cc	.
+.	.	24a	.	.
+.	.	24e	.	.
+8B	.	32b	8b	.
+.	.	32a	.	.
+.	.	32g#	.	.
+.	.	32a	.	.
+4D	8G	24b	8b	.
+.	.	24d	.	.
+.	.	24g	.	.
+.	8F#	24a	8a	.
+.	.	24d	.	.
+.	.	24f#	.	.
+8Fn	24fn	4r	16r	.
+.	24c	.	.	.
+.	.	.	16dd	.
+.	24d	.	.	.
+8D	24e	.	32dd	.
+.	.	.	32cc#	.
+.	24c	.	.	.
+.	.	.	32dd	.
+.	24d	.	.	.
+.	.	.	32ee	.
+*v	*v	*	*	*
+*	*v	*v	*
+=17	=17	=17
+16GG	12g 12b 12dd 12gg	f
+16D	.	.
+.	24d	.
+16G	24g	.
+.	24b	.
+16B	.	.
+.	24dd	.
+8D 8G 8B	24gg	.
+.	24dd	.
+.	24b	.
+8r	24g	.
+.	24B	.
+.	24G	.
+8EE 8GG 8BB 8E	24r	.
+.	24G	.
+.	24B	.
+8r	24e	.
+.	24g	.
+.	24b	.
+8E 8G 8B	24ee	.
+.	24b	.
+.	24g	.
+8r	24e	.
+.	24B	.
+.	24G	.
+=18	=18	=18
+24EE	4g 4dd 4gg	ff
+24BB	.	.
+24E	.	.
+24G	.	.
+24B	.	.
+24d	.	.
+24e	8f# 8ff#	.
+24d	.	.
+24B	.	.
+24G	8e 8ee	.
+24E	.	.
+24BB	.	.
+24FF#	8d 8g 8b 8dd	>
+24AA	.	.
+24D	.	.
+24F#	[8c [8cc	.
+24A	.	.
+24c	.	.
+24d	]8c ]8cc	.
+24c	.	.
+24A	.	.
+24F#	16B 16b	]
+24D	.	.
+.	16A 16a	.
+24AA	.	.
+=19	=19	=19
+*^	*^	*
+16GG	2.r	12G 12g	2r	mf
+16D	.	.	.	.
+.	.	24d	.	.
+16G	.	24g	.	.
+.	.	24b	.	.
+16B	.	.	.	.
+.	.	24dd	.	.
+8D 8G 8B	.	24gg	.	.
+.	.	24dd	.	.
+.	.	24b	.	.
+8r	.	24g	.	.
+.	.	24B	.	.
+.	.	24G	.	.
+8GG 8D 8G	.	24r	4r	.
+.	.	24B	.	.
+.	.	24d	.	.
+8r	.	24g	.	.
+.	.	24e	.	.
+.	.	24g	.	.
+4D 4F#	8c	24b	8b	.
+.	.	24g	.	.
+.	.	24f#	.	.
+.	8A	24a	8a	.
+.	.	24f#	.	.
+.	.	24e	.	.
+*v	*v	*	*	*
+*	*v	*v	*
+=20	=20	=20
+*^	*^	*
+8GG 8BB 8D	8.G	24g	2.r	.
+.	.	24B	.	.
+.	.	24d	.	.
+8r	.	24g	.	.
+.	.	24b	.	.
+.	16A	.	.	.
+.	.	24dd	.	.
+8G	8B	24gg	.	.
+.	.	24dd	.	.
+.	.	24b	.	.
+8r	8r	24g	.	.
+.	.	24d	.	.
+.	.	24B	.	.
+8GG 8D 8G	4r	24r	.	.
+.	.	24B	.	.
+.	.	24d	.	.
+8r	.	24g	.	.
+.	.	24e	.	.
+.	.	24g	.	.
+4D 4F#	8c	24b	8b	.
+.	.	24g	.	.
+.	.	24f#	.	.
+.	8A	24a	8a	.
+.	.	24f#	.	.
+.	.	24e	.	.
+*v	*v	*	*	*
+*	*v	*v	*
+=21	=21	=21
+*^	*	*
+8GG 8BB 8D	8.G	24g	.
+.	.	24B	.
+.	.	24d	.
+8r	.	24g	.
+.	.	24b	.
+.	16A	.	.
+.	.	24dd	.
+8G	8B	24gg	.
+.	.	24dd	.
+.	.	24b	.
+8r	8r	24g	.
+.	.	24d	.
+.	.	24B	.
+*v	*v	*	*
+8GG 8BB 8D 8G	24r	<
+.	24B	.
+.	24d	.
+8r	24g	.
+.	24b	.
+.	24dd	.
+8G 8B 8d 8g	24gg	.
+.	24dd	.
+.	24b	.
+8r	24g	.
+.	24d	.
+.	24B	.
+=22	=22	=22
+24AAA	4g> 4a> 4cc> 4ee>	ff
+24EE	.	.
+24AA	.	.
+24C	.	.
+24E	.	.
+24A	.	.
+24c	8d~ 8dd~	.
+24A	.	.
+24E	.	.
+24C	8c~ 8cc~	.
+24AA	.	.
+24EE	.	.
+24BBB	8d# 8f# 8b	>
+24DD#	.	.
+24FF#	.	.
+24BB	[8B [8b	.
+24D#	.	.
+24F#	.	.
+24B	8B] 8b]	.
+24F#	.	.
+24D#	.	.
+24BB	16A 16a	.
+24FF#	.	.
+.	16G 16g	.
+24DD#	.	.
+=23	=23	=23
+*	*^	*
+24EE	4G 4B 4e	8r	mf
+24BB	.	.	.
+24E	.	.	.
+8r	.	24e	.
+.	.	24g	.
+.	.	24b	.
+*	*v	*v	*
+8E 8G 8B	24ee	.
+.	24b	.
+.	24g	.
+8r	24e	.
+.	24B	.
+.	24G	.
+8EE 8BB 8E 8G	24r	.
+.	24G	.
+.	24B	.
+8r	24e	.
+.	24g	.
+.	24b	.
+*^	*^	*
+4G	8B	8g	24r	.
+.	.	.	24cc	.
+.	.	.	24ee	.
+.	8A	8f#	24r	.
+.	.	.	24cc	.
+.	.	.	24ee	.
+*v	*v	*	*	*
+*	*v	*v	*
+=24	=24	=24
+*^	*	*
+8EE 8BB 8E	8.G	24r	.
+.	.	24G	.
+.	.	24B	.
+8r	.	24e	.
+.	.	24g	.
+.	16A	.	.
+.	.	24b	.
+8G	8B	24ee	.
+.	.	24b	.
+.	.	24g	.
+8r	8r	24e	.
+.	.	24B	.
+.	.	24G	.
+*v	*v	*	*
+8EE 8BB 8E 8G	24r	<
+.	24G	.
+.	24B	.
+8r	24e	.
+.	24g	.
+.	24b	.
+*^	*^	*
+4G	8B	8g	24r	.
+.	.	.	24cc	.
+.	.	.	24ee	.
+.	8A	8f#	24r	.
+.	.	.	24cc	.
+.	.	.	24ee	.
+*v	*v	*	*	*
+*	*v	*v	*
+=25	=25	=25
+!	!LO:TX:a:t=poco stringendo	!
+8EE 8BB 8E 8G	24r	.
+.	24G	.
+.	24B	.
+8r	24e	.
+.	24g	.
+.	24b	.
+8E 8G 8B	24ee	.
+.	24b	.
+.	24g	.
+8r	24e	.
+.	24B	.
+.	24G	.
+16G	8r	.
+16B	.	.
+8e	16g	.
+.	16b	.
+*clefG2	*	*
+16e 16g 16b	8gg	p
+16e 16g 16b	.	.
+16e 16g 16b	8ff#	.
+16e 16g 16b	.	.
+=26	=26	=26
+*MM76	*MM76	*
+!	!LO:TX:a:t=Poco più mosso	!
+16e 16g 16b	4ee~	.
+16e 16g 16b	.	.
+16e 16g 16b	.	.
+16e 16g 16b	.	.
+16e 16g 16b	8aa~	.
+16e 16g 16b	.	.
+16e 16g 16b	8gg~	.
+16e 16g 16b	.	.
+16e 16g 16b	8.ff#	.
+16e 16g 16b	.	.
+16e 16g 16b	.	.
+16e 16g 16b	32gg	.
+.	32ff#	.
+16e 16g 16b	8ee~	.
+16e 16g 16b	.	.
+16e 16g 16b	8dd~	.
+16e 16g 16b	.	.
+=27	=27	=27
+16e 16g 16b	4gg	.
+16e 16g 16b	.	.
+16e 16g 16b	.	.
+16e 16g 16b	.	.
+16e 16g 16b	2ee	.
+16e 16g 16b	.	.
+16e 16g 16b	.	.
+16e 16g 16b	.	.
+16c 16e 16g	.	.
+16c 16e 16g	.	.
+16c 16e 16g	.	.
+16c 16e 16g	.	.
+16c 16e 16g	8dd	.
+16c 16e 16g	.	.
+16c 16e 16g	8ee	.
+16c 16e 16g	.	.
+=28	=28	=28
+16c# 16e 16g	8.a	<
+16c# 16e 16g	.	.
+16c# 16e 16g	.	.
+16c# 16e 16g	32b	.
+.	32a	.
+16c# 16e 16g	8g#	.
+16c# 16e 16g	.	.
+16c# 16e 16g	8a	.
+16c# 16e 16g	.	.
+16Gn 16e	4b	.
+16Gn 16e	.	.
+16Gn 16e	.	.
+16Gn 16e	.	.
+16Gn 16e	8ccn	.
+16Gn 16e	.	.
+16Gn 16e	8b	.
+16Gn 16e	.	.
+=29	=29	=29
+*	*^	*
+16B 16d# 16f#	16r	8b	.
+16r	16d# 16f# 16a	.	.
+8r	16d# 16f# 16a	8r	.
+.	16d# 16f# 16a	.	.
+*	*v	*v	*
+*clefF4	*	*
+48BBB	8r	.
+48DD#	.	.
+48FF#	.	.
+48BB	.	.
+48D#	.	.
+48F#	.	.
+8r	48B	.
+.	48d#	.
+.	48f#	.
+.	48b	.
+.	48dd#	.
+.	48ff#	.
+16B 16d# 16f#	8bb	>
+16B 16d# 16f#	.	.
+16B 16d# 16f#	8r	.
+16B 16d# 16f#	.	.
+!LO:TX:a:t=cantabile	!	!
+8B	16e 16g	.
+.	16e 16g	.
+8A	16c 16f#	.
+.	16c 16f#	.
+=30	=30	=30
+4G~	16B 16dn 16g	.
+.	16B 16dn 16g	.
+.	16B 16dn 16g	.
+.	16B 16dn 16g	.
+8c~	16B 16g	.
+.	16B 16g	.
+8B~	16e 16g	.
+.	16e 16g	.
+8.A	16e 16g	.
+.	16e 16g	.
+.	16e 16g	.
+32B	16e 16g	.
+32A	.	.
+8G~	16B 16d 16g	.
+.	16B 16d 16g	.
+8F#~	16B 16d 16g	.
+.	16B 16d 16g	.
+=31	=31	=31
+*^	*	*
+2F#	4B	16d# 16f# 16a	.
+.	.	16d# 16f# 16a	.
+.	.	16d# 16f# 16a	.
+.	.	16d# 16f# 16a	.
+.	4A	16d# 16f# 16a	.
+.	.	16d# 16f# 16a	.
+.	.	16d# 16f# 16a	.
+.	.	16d# 16f# 16a	.
+8BBB 8BB	4r	16d# 16f# 16a	.
+.	.	16d# 16f# 16a	.
+8r	.	16d# 16f# 16a	.
+.	.	16d# 16f# 16a	.
+4r	8G	16d# 16f# 16a	.
+.	.	16d# 16f# 16a	.
+.	8A	16d# 16f# 16a	.
+.	.	16d# 16f# 16a	.
+*v	*v	*	*
+=32	=32	=32
+*^	*	*
+8EE 8GG 8BB	8.E	16e 16g 16b	<
+.	.	16e 16g 16b	.
+8r	.	16e 16g 16b	.
+.	32F#	16e 16g 16b	.
+.	32E	.	.
+4r	8D#	16B 16e	.
+.	.	16B 16e	.
+.	8E	16B 16e	.
+.	.	16B 16e	.
+2BB	4F#	16G# 16B	>
+.	.	16G# 16B	.
+.	.	16G# 16B	.
+.	.	16G# 16B	.
+*	*	*clefF4	*
+.	8G	16F# 16A#	.
+.	.	16F# 16A#	.
+.	8F#	16F# 16A#	.
+.	.	16F# 16A#	.
+*v	*v	*	*
+=33	=33	=33
+*	*clefF4	*
+8BB	16D# 16F# 16B	p
+.	16D# 16F# 16B	.
+8r	16D# 16F# 16B	.
+.	16D# 16F# 16B	.
+48BBB	8r	.
+48DD#	.	.
+48FF#	.	.
+48BB	.	.
+48D#	.	.
+48F#	.	.
+*	*clefG2	*
+8r	48B	.
+.	48d#	.
+.	48f#	.
+.	48b	.
+.	48dd#	.
+.	48ff#	.
+12D# 12F#	8bb	.
+12D# 12F#	.	.
+.	8r	.
+12D# 12F#	.	.
+12D# 12F#	8A# 8a#	p
+12D# 12F#	.	.
+.	8B 8b	.
+12D# 12F#	.	.
+=34	=34	=34
+!LO:TX:a:t=Incalzando	!	!
+*^	*	*
+1EE	8Cn 8E	4c 4cc	.
+.	8C 8E	.	.
+.	8AA 8C	8An 8an	.
+.	8AA 8C	8G 8g	.
+.	8AA 8C 8E	4F# 4f#	<
+.	8AA 8C 8E	.	.
+.	8AA 8C	8A 8a	.
+.	8C 8E	8c 8cc	[
+*v	*v	*	*
+=35	=35	=35
+*^	*	*
+[2GG	8E 8G	4e 4ee	>
+.	8E 8G	.	.
+.	8E 8G	8d# 8dd#	]
+.	8E 8G	48B	.
+.	.	48e	.
+.	.	48g	.
+.	.	48b	.
+.	.	48ee	.
+.	.	48gg	.
+8GG]	8E 8G	24bb	.
+.	.	24ee	.
+.	.	24b	.
+8r	8E 8G	24g	.
+.	.	24e	.
+.	.	24B	.
+4r	8C# 8E	8A# 8a#	.
+.	8C# 8E	8B 8b	.
+*v	*v	*	*
+=36	=36	=36
+*^	*	*
+1EE	8Cn 8E	4c 4cc	.
+.	8C 8E	.	.
+.	8AA 8C	8An 8an	.
+.	8AA 8C	8G 8g	.
+.	8AA 8C 8E	4F# 4f#	<
+.	8AA 8C 8E	.	.
+.	8AA 8C	12A 12a	.
+.	.	12c 12cc	.
+.	8C 8E	.	.
+.	.	12e 12ee	[
+*v	*v	*	*
+=37	=37	=37
+12C# 12E 12G	4f# 4ff#	>
+12C# 12E 12G	.	.
+12C# 12E 12G	.	.
+12C# 12E 12G	12e 12ee	]
+12G 12A 12c#	36g	.
+.	36cc#	.
+.	36ee	.
+12G 12A 12c#	36gg	.
+.	36ccc#	.
+.	36eee	.
+12G 12A 12c#	24ggg	.
+.	24eee	.
+12G 12A 12c#	24ccc#	.
+.	24gg	.
+12G 12A 12c#	24ee	.
+.	24cc#	.
+12AA 12E 12G	12g	p
+12AA 12E 12G	12c# 12a	.
+12AA 12E 12G	12e 12cc#	.
+=38	=38	=38
+12BB 12D 12G	4g^ 4gg^	.
+12BB 12D 12G	.	.
+12BB 12D 12G	.	.
+12BB 12D 12G	12f# 12ff#	cresc.
+12G 12B 12d	36g	.
+.	36b	.
+.	36dd	.
+12G 12B 12d	36gg	.
+.	36bb	.
+.	36ddd	.
+12G 12B 12d	24ggg	.
+.	24ddd	.
+12G 12B 12d	24bb	.
+.	24gg	.
+12G 12B 12d	24dd	.
+.	24b	.
+12BB 12D 12G	12g	.
+12BB 12D 12G	12d 12b	.
+12BB 12D 12G	12g 12dd	.
+=39	=39	=39
+!LO:TX:a:t=animando	!	!
+12GG 12BB 12D 12G	6g^ 6gg^	.
+12GG 12BB 12D 12G	.	.
+12GG 12BB 12D 12G	12f# 12ff#	.
+12AA 12C# 12E 12G	12c# 12cc#	.
+12AA 12C# 12E 12G	12e 12ee	.
+12AA 12C# 12E 12G	12g 12gg	.
+12AA 12D 12F#	6a^ 6aa^	.
+12AA 12D 12F#	.	.
+12AA 12D 12F#	12g 12gg	.
+12BB 12D 12G#	12e 12ee	.
+12BB 12D 12G#	12g# 12gg#	.
+12BB 12D 12G#	12b 12bb	.
+=40	=40	=40
+12C 12E 12A	6ccn^ 6cccn^	.
+12C 12E 12A	.	.
+12C 12E 12A	12b 12bb	.
+12C 12E 12A	12e 12ee	.
+12C 12E 12A	12a 12aa	.
+12C 12E 12A	12cc 12ccc	.
+12BB 12D 12F#	6dd^ 6ddd^	.
+12BB 12D 12F#	.	.
+12BB 12D 12F#	12cc# 12ccc#	.
+12BB 12D 12F#	12f# 12ff#	.
+12BB 12D 12F#	12b 12bb	.
+12BB 12D 12F#	12dd 12ddd	.
+=41	=41	=41
+12C 12E 12G	6ee^ 6eee^	.
+12C 12E 12G	.	.
+12C 12E 12G	12dd 12ddd	.
+32DD	2dd 2gg 2bb 2ddd	ff
+32D	.	.
+32DD	.	.
+32D	.	.
+32DD	.	.
+32D	.	.
+32DD	.	.
+32D	.	.
+32DD	.	.
+32D	.	.
+32DD	.	.
+32D	.	.
+32DD	.	.
+32D	.	.
+32DD	.	.
+32D	.	.
+32DD	8ee 8eee	.
+32D	.	.
+32DD	.	.
+32D	.	.
+32DD	8dd 8ddd	.
+32D	.	.
+32DD	.	.
+32D	.	.
+=42	=42	=42
+!LO:TX:a:t=ritenuto	!	!
+*	*^	*
+32DD	4dd^	2.gg 2.bb 2.ddd	.
+32D	.	.	.
+32DD	.	.	.
+32D	.	.	.
+32DD	.	.	.
+32D	.	.	.
+32DD	.	.	.
+32D	.	.	.
+32DD	8cc^	.	.
+32D	.	.	.
+32DD	.	.	.
+32D	.	.	.
+32DD	8b^	.	.
+32D	.	.	.
+32DD	.	.	.
+32D	.	.	.
+32DD	8a^	.	.
+32D	.	.	.
+32DD	.	.	.
+32D	.	.	.
+32DD	[8g^	.	.
+32D	.	.	.
+32DD	.	.	.
+32D	.	.	.
+32DD	8g]	4b 4dd	.
+32D	.	.	.
+32DD	.	.	.
+32D	.	.	.
+32DD	16f#^	.	.
+32D	.	.	.
+32DD	16e^	.	.
+32D	.	.	.
+*	*v	*v	*
+=43	=43	=43
+*	*^	*
+32DD	4b^	2.dd 2.gg	.
+32D	.	.	.
+32DD	.	.	.
+32D	.	.	.
+32DD	.	.	.
+32D	.	.	.
+32DD	.	.	.
+32D	.	.	.
+32DD	8a^	.	.
+32D	.	.	.
+32DD	.	.	.
+32D	.	.	.
+32DD	8g^	.	.
+32D	.	.	.
+32DD	.	.	.
+32D	.	.	.
+32DD	8f#^	.	.
+32D	.	.	.
+32DD	.	.	.
+32D	.	.	.
+32DD	[8e^	.	.
+32D	.	.	.
+32DD	.	.	.
+32D	.	.	.
+32DD	8e]	4g 4b 4dd	.
+32D	.	.	.
+32DD	.	.	.
+32D	.	.	.
+32DD	16d^	.	.
+32D	.	.	.
+32DD	16c#^	.	.
+32D	.	.	.
+*	*v	*v	*
+=44	=44	=44
+*	*^	*
+32DD	8d	4f# 4a	.
+32D	.	.	.
+32DD	.	.	.
+32D	.	.	.
+32DD	8c#	.	.
+32D	.	.	.
+32DD	.	.	.
+32D	.	.	.
+8F#^	8f#^	4r	.
+8E^	8e^	.	.
+*	*v	*v	*
+8D^ 8d^	2r	.
+8C#^ 8c#^	.	.
+8BB^ 8B^	.	.
+8AA^ 8A^	.	.
+=45	=45	=45
+8AA^ 8A^	1r	.
+8GG^ 8G^	.	.
+8FF#^ 8F#^	.	.
+[8EE^ [8E^	.	.
+12EE] 12E]	.	.
+12DD#^ 12D#^	.	.
+12DDn^ 12Dn^	.	.
+12CC#^ 12C#^	.	.
+12CCn^ 12Cn^	.	.
+12BBB^ 12BB^	.	.
+=46	=46	=46
+*	*^	*
+32GG 32BB 32D	28g	8g 8b 8dd 8gg	f
+32G	.	.	.
+.	28g	.	.
+32GG 32BB 32D	.	.	.
+.	28b	.	.
+32G	.	.	.
+.	28dd	.	.
+32GG 32BB 32D	.	8r	.
+.	28gg	.	.
+32G	.	.	.
+.	28bb	.	.
+32GG 32BB 32D	.	.	.
+.	28ddd	.	.
+32G	.	.	.
+32GG 32BB 32D	28ggg	4r	.
+32G	.	.	.
+.	28ddd	.	.
+32GG 32BB 32D	.	.	.
+.	28bb	.	.
+32G	.	.	.
+.	28gg	.	.
+32GG 32BB 32D	.	.	.
+.	28dd	.	.
+32G	.	.	.
+.	28b	.	.
+32GG 32BB 32D	.	.	.
+.	28g	.	.
+32G	.	.	.
+32FF# 32AA 32D	28f#	8f# 8a 8dd 8ff#	.
+32F#	.	.	.
+.	28f#	.	.
+32FF# 32AA 32D	.	.	.
+.	28a	.	.
+32F#	.	.	.
+.	28dd	.	.
+32FF# 32AA 32D	.	8r	.
+.	28ff#	.	.
+32F#	.	.	.
+.	28aa	.	.
+32FF# 32AA 32D	.	.	.
+.	28ddd	.	.
+32F#	.	.	.
+32FF# 32AA 32D	28fff#	4r	.
+32F#	.	.	.
+.	28ddd	.	.
+32FF# 32AA 32D	.	.	.
+.	28aa	.	.
+32F#	.	.	.
+.	28ff#	.	.
+32FF# 32AA 32D	.	.	.
+.	28dd	.	.
+32F#	.	.	.
+.	28a	.	.
+32FF# 32AA 32D	.	.	.
+.	28f#	.	.
+32F#	.	.	.
+*	*v	*v	*
 =47	=47	=47
-8GG	4g 4b 4dd 4gg	ff
-8D	.	.
-8GG	8f# 8dd 8ff#	.
-8D	8e 8b 8ee	.
-8EE	4d 4b 4dd	.
-8B	.	.
-8EE	8c 8g 8cc	.
-8B	8B 8g 8b	.
+32EE 32GG 32BB	4gg 4bb 4ddd 4ggg	ff
+32E	.	.
+32EE 32GG 32BB	.	.
+32E	.	.
+32EE 32GG 32BB	.	.
+32E	.	.
+32EE 32GG 32BB	.	.
+32E	.	.
+32EE 32GG 32BB	8ff# 8fff#	.
+32E	.	.
+32EE 32GG 32BB	.	.
+32E	.	.
+32EE 32GG 32BB	8ee 8eee	.
+32E	.	.
+32EE 32GG 32BB	.	.
+32E	.	.
+32GG 32BB 32D	8dd 8gg 8bb 8ddd	.
+32G	.	.
+32GG 32BB 32D	.	.
+32G	.	.
+32GG 32BB 32D	[8cc [8ccc	.
+32G	.	.
+32GG 32BB 32D	.	.
+32G	.	.
+32GG 32BB 32D	8cc] 8ccc]	.
+32G	.	.
+32GG 32BB 32D	.	.
+32G	.	.
+32GG 32BB 32D	16b 16bb	.
+32G	.	.
+32GG 32BB 32D	16a 16aa	.
+32G	.	.
 =48	=48	=48
-8CC	2c 2e 2g 2cc	.
-8G	.	.
-8CC	.	.
-8G	.	.
-8DD	8d	<
-8A	8e	.
-8DD	8f#	.
-8A	8g	.
+32C 32E 32G	[4g [4cc [4ee [4gg	.
+32c	.	.
+32C 32E 32G	.	.
+32c	.	.
+32C 32E 32G	.	.
+32c	.	.
+32C 32E 32G	.	.
+32c	.	.
+32C 32E 32G	8g] 8cc] 8ee] 8gg]	.
+32c	.	.
+32C 32E 32G	.	.
+32c	.	.
+32C 32E 32G	8r	.
+32c	.	.
+32C 32E 32G	.	.
+32c	.	.
+32AA 32C 32E	4r	.
+32A	.	.
+32AA 32C 32E	.	.
+32A	.	.
+32AA 32C 32E	.	.
+32A	.	.
+32AA 32C 32E	.	.
+32A	.	.
+32AA 32C 32E	28gg	.
+32A	.	.
+.	28aa	.
+32AA 32C 32E	.	.
+.	28bb	.
+32A	.	.
+.	28ccc#	.
+32AA 32C 32E	.	.
+.	28ddd#	.
+32A	.	.
+.	28eee	.
+32AA 32C 32E	.	.
+.	28fff#	.
+32A	.	.
 =49	=49	=49
-8CC	4a 4cc 4ee 4aa	ff
-8G	.	.
-8CC	8g 8cc 8gg	.
-8G	8f# 8a 8ff#	.
-8AA	4e 4a 4ee	.
-8E	.	.
-8AA	8d 8f# 8dd	.
-8E	8c 8f# 8cc	.
+32DD 32GG 32BB	4ffn 4bb 4ddd 4ggg	.
+32D	.	.
+32DD 32GG 32BB	.	.
+32D	.	.
+32DD 32GG 32BB	.	.
+32D	.	.
+32DD 32GG 32BB	.	.
+32D	.	.
+32DD 32GG 32BB	8ffn 8fffn	.
+32D	.	.
+32DD 32GG 32BB	.	.
+32D	.	.
+32DD 32GG 32BB	8ee 8eee	.
+32D	.	.
+32DD 32GG 32BB	.	.
+32D	.	.
+32GG 32BB 32D	8dd 8ffn 8bb 8ddd	.
+32G	.	.
+32GG 32BB 32D	.	.
+32G	.	.
+32GG 32BB 32D	[8cc [8ccc	.
+32G	.	.
+32GG 32BB 32D	.	.
+32G	.	.
+32GG 32BB 32D	8cc] 8ccc]	.
+32G	.	.
+32GG 32BB 32D	.	.
+32G	.	.
+32GG 32BB 32D	16b 16bb	.
+32G	.	.
+32GG 32BB 32D	16a 16aa	.
+32G	.	.
 =50	=50	=50
-8DD	2d 2f# 2a 2dd	.
-8A	.	.
-8DD	.	.
-8A	.	.
-8DD	8a	<
-8A	8b	.
-8DD	8cc#	.
-8A	8dd	.
+32C 32E 32G	[4g [4cc [4ee [4gg	.
+32c	.	.
+32C 32E 32G	.	.
+32c	.	.
+32C 32E 32G	.	.
+32c	.	.
+32C 32E 32G	.	.
+32c	.	.
+32C 32E 32G	8g] 8cc] 8ee] 8gg]	.
+32c	.	.
+32C 32E 32G	.	.
+32c	.	.
+32C 32E 32G	8r	.
+32c	.	.
+32C 32E 32G	.	.
+32c	.	.
+32AA 32C 32E	4r	.
+32A	.	.
+32AA 32C 32E	.	.
+32A	.	.
+32AA 32C 32E	.	.
+32A	.	.
+32AA 32C 32E	.	.
+32A	.	.
+32AA 32C 32E	28gg	.
+32A	.	.
+.	28aa	.
+32AA 32C 32E	.	.
+.	28bb	.
+32A	.	.
+.	28ccc#	.
+32AA 32C 32E	.	.
+.	28ddd#	.
+32A	.	.
+.	28eee	.
+32AA 32C 32E	.	.
+.	28fff#	.
+32A	.	.
 =51	=51	=51
-4GG 4D 4G	8g 8b 8dd 8gg	<
-.	8g 8b 8dd 8gg	.
-4FF# 4D 4F#	8f# 8a 8dd 8ff#	.
-.	8f# 8a 8dd 8ff#	.
-4EE 4E 4G	8e 8g 8b 8ee	.
-.	8e 8g 8b 8ee	.
-4DD# 4F# 4A	8f# 8a 8b 8ff#	.
-.	8f# 8a 8b 8ff#	.
+32DD 32GG 32BB	4ffn 4bb 4ddd 4ggg	<
+32D	.	.
+32DD 32GG 32BB	.	.
+32D	.	.
+32DD 32GG 32BB	.	.
+32D	.	.
+32DD 32GG 32BB	.	.
+32D	.	.
+32DD 32GG 32BB	8ffn 8fffn	.
+32D	.	.
+32DD 32GG 32BB	.	.
+32D	.	.
+32DD 32GG 32BB	8ee 8eee	.
+32D	.	.
+32DD 32GG 32BB	.	.
+32D	.	.
+32DD# 32FF# 32AA	4gg 4bb 4eee 4ggg	.
+32D#	.	.
+32DD# 32FF# 32AA	.	.
+32D#	.	.
+32DD# 32FF# 32AA	.	.
+32D#	.	.
+32DD# 32FF# 32AA	.	.
+32D#	.	.
+32DD# 32FF# 32AA	8ff# 8fff#	.
+32D#	.	.
+32DD# 32FF# 32AA	.	.
+32D#	.	.
+32DD# 32FF# 32AA	8ee 8eee	.
+32D#	.	.
+32DD# 32FF# 32AA	.	.
+32D#	.	.
 =52	=52	=52
-12EE 12E 12G	4g 4b 4gg	<
-12E 12G 12B	.	.
-12EE 12E 12G	.	.
-12FF# 12F# 12A	4a 4cc 4aa	.
-12F# 12A 12c	.	.
-12FF# 12F# 12A	.	.
-12GG 12G 12B	4b 4dd 4bb	.
-12G 12B 12d	.	.
-12GG 12G 12B	.	.
-12AA 12A 12c#	4cc# 4ee 4ccc#	.
-12A 12c# 12e	.	.
-12AA 12A 12c#	.	.
+24EE 24GG 24BB	12gg 12bb 12eee 12ggg	.
+24E	.	.
+24EE 24GG 24BB	12ff# 12fff#	.
+24E	.	.
+24EE 24GG 24BB	12ee 12eee	.
+24E	.	.
+24EE 24GG 24BB	12gg 12ggg	.
+24E	.	.
+24EE 24GG 24BB	12ff# 12fff#	.
+24E	.	.
+24EE 24GG 24BB	12ee 12eee	.
+24E	.	.
+24FF# 24AA 24C	12ff# 12aa 12ddd 12aaa	.
+24F#	.	.
+24FF# 24AA 24C	12gg 12ggg	.
+24F#	.	.
+24FF# 24AA 24C	12ff# 12fff#	.
+24F#	.	.
+24FF# 24AA 24C	12aa 12aaa	.
+24F#	.	.
+24FF# 24AA 24C	12gg 12ggg	.
+24F#	.	.
+24FF# 24AA 24C	12ff# 12fff#	.
+24F#	.	.
 =53	=53	=53
-4BB 4B 4d 4g	16dd 16gg 16bb 16ddd	ff
-.	16dd 16gg 16bb 16ddd	.
-.	16dd 16gg 16bb 16ddd	.
-.	16dd 16gg 16bb 16ddd	.
-4CC 4c 4e 4a	16dd 16gg 16bb 16ddd	.
-.	16dd 16gg 16bb 16ddd	.
-.	16dd 16gg 16bb 16ddd	.
-.	16dd 16gg 16bb 16ddd	.
-2DD 2d 2f# 2a	16dd 16gg 16bb 16ddd	.
-.	16dd 16gg 16bb 16ddd	.
-.	16dd 16gg 16bb 16ddd	.
-.	16dd 16gg 16bb 16ddd	.
-.	16dd 16gg 16bb 16ddd	.
-.	16dd 16gg 16bb 16ddd	.
-.	16dd 16gg 16bb 16ddd	.
-.	16dd 16gg 16bb 16ddd	.
+4CC^ 4EE^ 4GG^ 4C^	16bb 16bbb	.
+.	16aa 16aaa	.
+.	16gg 16ggg	.
+.	16aa 16aaa	.
+4CC#^ 4GG^ 4AA^ 4C#^	16bb 16bbb	.
+.	16aa 16aaa	.
+.	16gg 16ggg	.
+.	16aa 16aaa	.
+2DD^ 2GG^ 2BB^ 2D^	16bb 16bbb	.
+.	16aa 16aaa	.
+.	16gg 16ggg	.
+.	16aa 16aaa	.
+.	16bb 16bbb	.
+.	16aa 16aaa	.
+.	16gg 16ggg	.
+.	16aa 16aaa	.
 =54	=54	=54
-8DD 8D	16dd 16ff# 16aa 16ddd	<
-.	16dd 16ff# 16aa 16ddd	.
-8A	16dd 16ff# 16aa 16ddd	.
-.	16dd 16ff# 16aa 16ddd	.
-8d	16dd 16ff# 16aa 16ddd	.
-.	16dd 16ff# 16aa 16ddd	.
-8f#	16dd 16ff# 16aa 16ddd	.
-.	16dd 16ff# 16aa 16ddd	.
-8a	16dd 16ff# 16aa 16ddd	.
-.	16dd 16ff# 16aa 16ddd	.
-8f#	16dd 16ff# 16aa 16ddd	.
-.	16dd 16ff# 16aa 16ddd	.
-8d	16dd 16ff# 16aa 16ddd	.
-.	16dd 16ff# 16aa 16ddd	.
-8A	16dd 16ff# 16aa 16ddd	.
-.	16dd 16ff# 16aa 16ddd	.
+8DD#^ 8FF#^ 8AA^ 8D#^	16bb 16bbb	.
+.	16aa 16aaa	.
+8EE^ 8E^	16gg 16ggg	.
+.	16aa 16aaa	.
+8GG^ 8G^	32bb 32bbb	.
+.	32aa 32aaa	.
+.	32gg 32ggg	.
+.	32ff# 32fff#	.
+8BB^ 8B^	32ff# 32fff#	.
+.	32gg 32ggg	.
+.	32aa 32aaa	.
+.	32bb 32bbb	.
+8D^ 8d^	32bb 32bbb	.
+.	32aa 32aaa	.
+.	32gg 32ggg	.
+.	32ff# 32fff#	.
+*clefG2	*	*
+8G^ 8g^	32ff# 32fff#	.
+.	32gg 32ggg	.
+.	32aa 32aaa	.
+.	32bb 32bbb	.
+8B^ 8b^	32bb 32bbb	.
+.	32aa 32aaa	.
+.	32gg 32ggg	.
+.	32ff# 32fff#	.
+8d^ 8dd^	32ff# 32fff#	.
+.	32gg 32ggg	.
+.	32aa 32aaa	.
+.	32bb 32bbb	.
+*clefF4	*	*
 =55	=55	=55
-8GG	4g 4b 4dd 4gg	fff
-8D	.	.
-8GG	8f# 8dd 8ff#	.
-8D	8e 8b 8ee	.
-8GG	4d 4b 4dd	.
-8D	.	.
-8GG	8c 8g 8cc	.
-8D	8B 8g 8b	.
+*	*^	*
+32EE 32GG 32BB	4gg	2bb 2ddd 2ggg	fff
+32E	.	.	.
+32EE 32GG 32BB	.	.	.
+32E	.	.	.
+32EE 32GG 32BB	.	.	.
+32E	.	.	.
+32EE 32GG 32BB	.	.	.
+32E	.	.	.
+32EE 32GG 32BB	8ff#	.	sf
+32E	.	.	.
+32EE 32GG 32BB	.	.	.
+32E	.	.	.
+32EE 32GG 32BB	8ee	.	sf
+32E	.	.	.
+32EE 32GG 32BB	.	.	.
+32E	.	.	.
+32GG 32BB 32D	8dd	4gg 4bb 4ddd	sf
+32G	.	.	.
+32GG 32BB 32D	.	.	.
+32G	.	.	.
+32GG 32BB 32D	[8cc	.	sf
+32G	.	.	.
+32GG 32BB 32D	.	.	.
+32G	.	.	.
+32GG 32BB 32D	8cc]	4ee 4gg 4bb	.
+32G	.	.	.
+32GG 32BB 32D	.	.	.
+32G	.	.	.
+32GG 32BB 32D	16b^	.	.
+32G	.	.	.
+32GG 32BB 32D	16a^	.	.
+32G	.	.	.
+*	*v	*v	*
 =56	=56	=56
-8CC	4c 4e 4g 4cc	.
-8G	.	.
-8CC	4B 4d 4g 4b	.
-8G	.	.
-8DD	4A 4d 4f# 4a	.
-8A	.	.
-8DD	4G 4B 4d 4g	.
-8A	.	.
+32C 32E 32G	32cc 32ee 32gg	.
+32c	32g	.
+32C 32E 32G	32cc 32ee 32gg	.
+32c	32g	.
+32C 32E 32G	32cc 32ee 32gg	.
+32c	32g	.
+32C 32E 32G	32cc 32ee 32gg	.
+32c	32g	.
+32C 32E 32G	32cc 32ee 32gg	.
+32c	32g	.
+32C 32E 32G	32cc 32ee 32gg	.
+32c	32g	.
+32C 32E 32G	32cc 32ee 32gg	.
+32c	32g	.
+32C 32E 32G	32cc 32ee 32gg	.
+32c	32g	.
+32AA 32C 32E	32cc 32ee 32aa	.
+32A	32a	.
+32AA 32C 32E	32cc 32ee 32aa	.
+32A	32a	.
+32AA 32C 32E	32cc 32ee 32aa	.
+32A	32a	.
+32AA 32C 32E	32cc 32ee 32aa	.
+32A	32a	.
+32AA 32C 32E	32ee 32aa 32ccc	.
+32A	32cc	.
+32AA 32C 32E	32ee 32aa 32ccc	.
+32A	32cc	.
+32AA 32C 32E	32ee 32aa 32ccc	.
+32A	32cc	.
+32AA 32C 32E	32ee 32aa 32ccc	.
+32A	32cc	.
 =57	=57	=57
-8GG	4g 4b 4dd 4gg	fff
-8D	.	.
-8GG	8f# 8dd 8ff#	.
-8D	8e 8b 8ee	.
-8EE	4d 4b 4dd	.
-8B	.	.
-8EE	8c 8g 8cc	.
-8B	8B 8g 8b	.
+*	*^	*
+32EE 32GG 32BB	4gg	2bb 2ddd 2ggg	sf
+32E	.	.	.
+32EE 32GG 32BB	.	.	.
+32E	.	.	.
+32EE 32GG 32BB	.	.	.
+32E	.	.	.
+32EE 32GG 32BB	.	.	.
+32E	.	.	.
+32EE 32GG 32BB	8ff#	.	sf
+32E	.	.	.
+32EE 32GG 32BB	.	.	.
+32E	.	.	.
+32EE 32GG 32BB	8ee	.	sf
+32E	.	.	.
+32EE 32GG 32BB	.	.	.
+32E	.	.	.
+32GG 32BB 32D	8dd	4gg 4bb 4ddd	sf
+32G	.	.	.
+32GG 32BB 32D	.	.	.
+32G	.	.	.
+32GG 32BB 32D	[8cc	.	sf
+32G	.	.	.
+32GG 32BB 32D	.	.	.
+32G	.	.	.
+32GG 32BB 32D	8cc]	4ee 4gg 4bb	.
+32G	.	.	.
+32GG 32BB 32D	.	.	.
+32G	.	.	.
+32GG 32BB 32D	16b^	.	.
+32G	.	.	.
+32GG 32BB 32D	16a^	.	.
+32G	.	.	.
+*	*v	*v	*
 =58	=58	=58
-4GG	4g 4b 4dd	f
-.	.	.
-.	.	.
-4D	12G	.
-.	12B	.
-.	12d	.
-4G	12g	.
-.	12b	.
-.	12dd	.
-4D	6r	.
-.	.	.
-.	12dd 12gg	.
+32GGG	8g 8b 8dd 8gg	>
+32GG	.	.
+32GGG	.	.
+32GG	.	.
+32GGG	8r	.
+32GG	.	.
+32GGG	.	.
+32GG	.	.
+32GGG	(24G	.
+32GG	.	.
+.	24B	.
+32GGG	.	.
+.	24d	.
+32GG	.	.
+32GGG	24g	.
+32GG	.	.
+.	24b	.
+32GGG	.	.
+.	24dd	.
+32GG	.	.
+32GG	8gg)	]
+32Fn	.	.
+32GG	.	.
+32Fn	.	.
+32GG	8r	.
+32Fn	.	.
+32GG	.	.
+32Fn	.	.
+32GG	(8d 8g 8dd	f
+32Fn	.	.
+32GG	.	.
+32Fn	.	.
+32GG	8c 8cc)	.
+32Fn	.	.
+32GG	.	.
+32Fn	.	.
 =59	=59	=59
-8GG	4b 4dd 4gg	.
-8D	.	.
-8GG	8r	.
-8D	8r	.
-8GG	4r	.
-8D	.	.
-8GG	8dd 8bb	.
-8D	8dd 8aa	.
+32GG	8.B^ 8.e 8.g 8.b	.
+32E	.	.
+32GG	.	.
+32E	.	.
+32GG	.	.
+32E	.	.
+32GG	16c 16cc	.
+32E	.	.
+32GG	8B 8e 8g 8b	.
+32E	.	.
+32GG	.	.
+32E	.	.
+32GG	8r	.
+32E	.	.
+32GG	.	.
+32E	.	.
+32GG	4r	.
+32E-	.	.
+32GG	.	.
+32E-	.	.
+32GG	.	.
+32E-	.	.
+32GG	.	.
+32E-	.	.
+32GG	(8a 8aa	.
+32E-	.	.
+32GG	.	.
+32E-	.	.
+32GG	8g 8gg)	.
+32E-	.	.
+32GG	.	.
+32E-	.	.
 =60	=60	=60
-8GG	4dd 4gg 4bb	.
-8D	.	.
-8GG	8r	.
-8D	8r	.
-8GG	4r	.
-8D	.	.
-8GG	8gg 8ddd	.
-8D	8ff# 8ccc	.
+32GG	(8.f#^ 8.dd 8.ff#	.
+32D	.	.
+32GG	.	.
+32D	.	.
+32GG	.	.
+32D	.	.
+32GG	16g 16gg	.
+32D	.	.
+32GG	8f# 8a 8dd 8ff#)	.
+32D	.	.
+32GG	.	.
+32D	.	.
+32GG	8r	.
+32D	.	.
+32GG	.	.
+32D	.	.
+32GG	4r	.
+32Fn	.	.
+32GG	.	.
+32Fn	.	.
+32GG	.	.
+32Fn	.	.
+32GG	.	.
+32Fn	.	.
+32GG	(8cc 8ccc	.
+32Fn	.	.
+32GG	.	.
+32Fn	.	.
+32GG	8b 8bb)	.
+32Fn	.	.
+32GG	.	.
+32Fn	.	.
 =61	=61	=61
-8GG	4gg 4bb 4ddd	ff
-8D	.	.
-8GG	8r	.
-8D	8r	.
-8GG	4r	.
-8D	.	.
-8GG	8gg 8eee	.
-8D	8ff# 8ddd	.
+32GG	(8.a^ 8.ee 8.aa	<
+32En	.	.
+32GG	.	.
+32En	.	.
+32GG	.	.
+32En	.	.
+32GG	16b 16bb	.
+32En	.	.
+32GG	8a 8cc 8ee 8aa)	.
+32En	.	.
+32GG	.	.
+32En	.	.
+32GG	8r	.
+32En	.	.
+32GG	.	.
+32En	.	.
+32GG	4r	.
+32E-	.	.
+32GG	.	.
+32E-	.	.
+32GG	.	.
+32E-	.	.
+32GG	.	.
+32E-	.	.
+*	*8va	*
+32GG	(8aa 8aaa	ff
+32E-	.	.
+32GG	.	.
+32E-	.	.
+32GG	8gg 8ggg)	.
+32E-	.	.
+32GG	.	.
+32E-	.	.
 =62	=62	=62
-8GG	4bb 4ddd 4ggg	.
-8D	.	.
-8GG	8r	.
-8D	8r	.
-8GG	4r	.
-8D	.	.
-8GG	8bb 8eee	.
-8D	8aa 8ddd	.
+32GG	(8.gg^ 8.bb 8.eee 8.ggg	.
+32E	.	.
+32GG	.	.
+32E	.	.
+32GG	.	.
+32E	.	.
+32GG	16aa 16aaa	.
+32E	.	.
+32GG	8gg 8bb 8eee 8ggg)	.
+32E	.	.
+32GG	.	.
+32E	.	.
+32GG	8r	.
+32E	.	.
+32GG	.	.
+32E	.	.
+32GG	4r	.
+32E-	.	.
+32GG	.	.
+32E-	.	.
+32GG	.	.
+32E-	.	.
+32GG	.	.
+32E-	.	.
+32GG	(8aa^ 8aaa	.
+32E-	.	.
+32GG	.	.
+32E-	.	.
+32GG	8gg 8ggg)	.
+32E-	.	.
+32GG	.	.
+32E-	.	.
 =63	=63	=63
-8GG	4bb 4ddd 4ggg	.
-8D	.	.
-8GG	8r	.
-8D	8r	.
-8GG	4r	.
-8D	.	.
-8GG	8aa 8ddd	.
-8D	8gg 8ccc	.
+32GG	(8.gg^ 8.bb 8.eee 8.ggg	.
+32E	.	.
+32GG	.	.
+32E	.	.
+32GG	.	.
+32E	.	.
+32GG	16aa 16aaa	.
+32E	.	.
+32GG	8gg 8bb 8eee 8ggg)	.
+32E	.	.
+32GG	.	.
+32E	.	.
+32GG	8r	.
+32E	.	.
+32GG	.	.
+32E	.	.
+32GG	4r	.
+32E-	.	.
+32GG	.	.
+32E-	.	.
+32GG	.	.
+32E-	.	.
+32GG	.	.
+32E-	.	.
+32GG	(8aa 8aaa	.
+32E-	.	.
+32GG	.	.
+32E-	.	.
+32GG	8gg 8ggg)	.
+32E-	.	.
+32GG	.	.
+32E-	.	.
 =64	=64	=64
-8GG	4gg 4bb 4ddd	.
-8D	.	.
-8GG	4ff# 4aa 4ddd	.
-8D	.	.
-8EE	4ee 4gg 4bbb	.
-8B	.	.
-8EE	4dd 4gg 4bbb	.
-8B	.	.
+*	*^	*
+32GG	2eee	(8bb	.
+32E	.	.	.
+32GG	.	.	.
+32E	.	.	.
+32GG	.	4gg 4ggg	.
+32E	.	.	.
+32GG	.	.	.
+32E	.	.	.
+32GG	.	.	.
+32E	.	.	.
+32GG	.	.	.
+32E	.	.	.
+32GG	.	8gg 8fff#)	.
+32E	.	.	.
+32GG	.	.	.
+32E	.	.	.
+*	*X8va	*X8va	*
+32GG	2ccc#	(8aa	.
+32D	.	.	.
+32GG	.	.	.
+32D	.	.	.
+32GG	.	4gg# 4eee	.
+32D	.	.	.
+32GG	.	.	.
+32D	.	.	.
+32GG	.	.	.
+32D	.	.	.
+32GG	.	.	.
+32D	.	.	.
+32GG	.	8aa 8ddd)	.
+32D	.	.	.
+32GG	.	.	.
+32D	.	.	.
+*	*v	*v	*
 =65	=65	=65
-8CC	4ee 4gg 4ccc	.
-8G	.	.
-8CC	4dd 4gg 4bbb	.
-8G	.	.
-8DD	4cc 4ff# 4aaa	.
-8A	.	.
-8DD	4b 4gg 4ggg	.
-8A	.	.
+*	*^	*
+32FF#	2aa#	(8ff#	.
+32AA	.	.	.
+32FF#	.	.	.
+32AA	.	.	.
+32FF#	.	4dd# 4cccn	.
+32AA	.	.	.
+32FF#	.	.	.
+32AA	.	.	.
+32FF#	.	.	.
+32AA	.	.	.
+32FF#	.	.	.
+32AA	.	.	.
+32FF#	.	8ee 8bb)	.
+32AA	.	.	.
+32FF#	.	.	.
+32AA	.	.	.
+32DD	2gg	(8ddn	.
+32FF#	.	.	.
+32DD	.	.	.
+32FF#	.	.	.
+32DD	.	4cc 4aan	.
+32FF#	.	.	.
+32DD	.	.	.
+32FF#	.	.	.
+32DD	.	.	.
+32FF#	.	.	.
+32DD	.	.	.
+32FF#	.	.	.
+32DD	.	8cc 8gg)	.
+32FF#	.	.	.
+32DD	.	.	.
+32FF#	.	.	.
+*	*v	*v	*
 =66	=66	=66
-12EE- 12G 12B-	12g	p
-12EE- 12G 12B-	12a	.
-12EE- 12G 12B-	12b-	.
-12EE 12G 12B	12b	.
-12EE 12G 12B	12cc	.
-12EE 12G 12B	12cc#	.
-12FF 12A 12c	12dd	<
-12FF 12A 12c	12ee-	.
-12FF 12A 12c	12ee	.
-12FF# 12A 12c	12ff	.
-12FF# 12A 12c	12ff#	.
-12FF# 12A 12c	12gg	.
+12GGG 12BBB- 12DD 12GG	12g 12b 12cc# 12ee	ff
+12GG 12BB- 12D	12G	p
+12GG 12BB- 12D	12G	.
+12GG 12BB- 12D 12G	12A	.
+12GG 12BB- 12D 12G	12A	.
+12GG 12BB- 12D 12G	12A	.
+16GG 16BB- 16D 16G	16B- 16d	<
+16GG 16BB- 16D 16G	16Bn 16d	.
+16GG 16BB- 16D 16G	16c# 16e	.
+16GG 16BB- 16D 16G	16d 16f#	.
+16GG 16BB- 16D 16G	16d 16g	.
+16GG 16BB- 16D 16G	16d 16b	.
+16GG 16BB- 16D 16G	16d 16cc	.
+16GG 16BB- 16D 16G	16d 16dd	.
 =67	=67	=67
-12GG 12B 12d	12gg	mp
-12GG 12B 12d	12aa-	.
-12GG 12B 12d	12aa	.
-12AA- 12c 12e-	12bb-	.
-12AA- 12c 12e-	12bb	.
-12AA- 12c 12e-	12ccc	.
-12AA 12c# 12e	12ccc#	fff
-12AA 12c# 12e	12ddd	.
-12AA 12c# 12e	12eee-	.
-12DD 12A 12d	12eee	.
-12DD 12A 12d	12fff#	.
-12DD 12A 12d	12ggg	.
+24GG 24BB- 24D 24G	24e- 24ee-	mp
+24GG 24BB- 24D 24G	24en 24een	<
+24GG 24BB- 24D 24G	24f# 24ff#	.
+24GG 24BB- 24D 24G	24g 24gg	.
+24GG 24BB- 24D 24G	24a 24aa	.
+24GG 24BB- 24D 24G	24b 24bb	.
+24GG 24BB- 24D 24G	24cc 24ccc	.
+24G 24B- 24d	24dd 24ddd	.
+24G 24B- 24d	24ee- 24eee-	.
+24G 24B- 24d	24een 24eeen	.
+24G 24B- 24d	24ff# 24fff#	.
+24G 24B- 24d	24gg 24ggg	.
+*	*8va	*
+16G 16B- 16d	16bb 16bbb	fff
+16G 16B- 16d	16ccc 16cccc	.
+16G 16B- 16d	16ddd 16dddd	.
+16G 16B- 16d	16eee- 16eeee-	.
+*	*X8va	*
+(32G	8r	.
+32d	.	.
+32g	.	.
+32b-)	.	.
+8r	(32gg	.
+.	32dd	.
+.	32b-	.
+.	32g)	.
 =68	=68	=68
-12GG	1ddT	ff
-12D	.	.
-12G	.	.
-12B	.	.
-12G	.	.
-12D	.	.
-12GG	.	.
-12D	.	.
-12G	.	.
-12B	.	.
-12G	.	.
-12D	.	.
+(24G	1ggT	ff
+24c	.	.
+24e-	.	.
+24g	.	.
+24e-	.	.
+24c)	.	.
+(24G	.	.
+24c	.	.
+24e-	.	.
+24g	.	.
+24e-	.	.
+24c)	.	.
+(24G	.	.
+24c	.	.
+24e-	.	.
+24g	.	.
+24e-	.	.
+24c)	.	.
+(24G	.	.
+24c	.	.
+24e-	.	.
+24g	.	.
+24e-	.	.
+24c)	.	.
+.	32ff#q	.
+.	32ggq	.
 =69	=69	=69
-12CC	1eeT	.
-12G	.	.
-12c	.	.
-12e	.	.
-12c	.	.
-12G	.	.
-12CC	.	.
-12G	.	.
-12c	.	.
-12e	.	.
-12c	.	.
-12G	.	.
+(24G	1aaT	.
+24c	.	.
+24e-	.	.
+24g	.	.
+24e-	.	.
+24c)	.	.
+(24G	.	.
+24c	.	.
+24e-	.	.
+24g	.	.
+24e-	.	.
+24c)	.	.
+(24G	.	.
+24c	.	.
+24e-	.	.
+24g	.	.
+24e-	.	.
+24c)	.	.
+(24G	.	.
+24c	.	.
+24e-	.	.
+24g	.	.
+24e-	.	.
+24c)	.	.
+.	32ggq	.
+.	32aaq	.
 =70	=70	=70
-12DD	1ff#T	.
-12A	.	.
-12d	.	.
-12f#	.	.
-12d	.	.
-12A	.	.
-12DD	.	.
-12A	.	.
-12d	.	.
-12f#	.	.
-12d	.	.
-12A	.	.
+(24G	1bbT	.
+24B	.	.
+24d	.	.
+24g	.	.
+24d	.	.
+24B)	.	.
+(24G	.	.
+24B	.	.
+24d	.	.
+24g	.	.
+24d	.	.
+24B)	.	.
+(24D	.	.
+24G	.	.
+24B	.	.
+24d	.	.
+24B	.	.
+24G)	.	.
+(24BB	.	.
+24D	.	.
+24G	.	.
+24B	.	.
+24G	.	.
+24D)	.	.
+.	32aa#q	.
+.	32bbq	.
 =71	=71	=71
-12GG	1ggT	.
-12D	.	.
-12G	.	.
-12B	.	.
-12G	.	.
-12D	.	.
-12GG	.	.
-12D	.	.
-12G	.	.
-12B	.	.
-12G	.	.
-12D	.	.
+(24GG	1dddT	.
+24BB	.	.
+24D	.	.
+24G	.	.
+24D	.	.
+24BB)	.	.
+(24GG	.	.
+24BB	.	.
+24D	.	.
+24G	.	.
+24D	.	.
+24BB)	.	.
+(24DD	.	.
+24GG	.	.
+24BB	.	.
+24D	.	.
+24BB	.	.
+24GG)	.	.
+(24BBB	.	.
+24DD	.	.
+24GG	.	.
+24BB	.	.
+24GG	.	.
+24DD)	.	.
+.	32ccc#q	.
+.	32dddq	.
 =72	=72	=72
-12GG	1bbT	.
-12D	.	.
-12G	.	.
-12D	.	.
-12GG	.	.
-12D	.	.
-12GG	.	.
-12D	.	.
-12G	.	.
-12D	.	.
-12GG	.	.
-12D	.	.
+(24GGG	1gggT	.
+24BBB	.	.
+24DD	.	.
+24GG	.	.
+24DD	.	.
+24BBB)	.	.
+(24GGG	.	.
+24BBB	.	.
+24DD	.	.
+24GG	.	.
+24DD	.	.
+24BBB)	.	.
+(24GGG	.	.
+24BBB	.	.
+24DD	.	.
+24GG	.	.
+24DD	.	.
+24BBB)	.	.
+(24GGG	.	.
+24BBB	.	.
+24DD	.	.
+24GG	.	.
+24DD	.	.
+24BBB)	.	.
 =73	=73	=73
-4GG 4DD 4GG	4g 4b 4dd 4gg	ff
-4r	4r	.
-4DD 4AA 4D	4f# 4a 4dd 4ff#	.
-4r	4r	.
+32GGG	8ggg	.
+32GG	.	.
+32GGG	.	.
+32GG	.	.
+32GGG	8r	.
+32GG	.	.
+32GGG	.	.
+32GG	.	.
+32GGG	4r	.
+32GG	.	.
+32GGG	.	.
+32GG	.	.
+32GGG	.	.
+32GG	.	.
+32GGG	.	.
+32GG	.	.
+32GGG	8gg 8bb 8ddd 8ggg	ff
+32GG	.	.
+32GGG	.	.
+32GG	.	.
+32GGG	8r	.
+32GG	.	.
+32GGG	.	.
+32GG	.	.
+32GGG	4r	.
+32GG	.	.
+32GGG	.	.
+32GG	.	.
+32GGG	.	.
+32GG	.	.
+32GGG	.	.
+32GG	.	.
 =74	=74	=74
-4GG 4DD 4GG	4g 4b 4dd 4gg	.
-4r	4r	.
-4GG 4DD 4GG	4G 4B 4d 4g	.
+32GGG	8g 8b 8dd 8gg	.
+32GG	.	.
+32GGG	.	.
+32GG	.	.
+32GGG	8r	.
+32GG	.	.
+32GGG	.	.
+32GG	.	.
+32GGG	4r	.
+32GG	.	.
+32GGG	.	.
+32GG	.	.
+32GGG	.	.
+32GG	.	.
+32GGG	.	.
+32GG	.	.
+8GGG	8G 8B 8d 8g	.
+8r	8r	.
 4r;	4r;	.
 ==	==	==
 *-	*-	*-

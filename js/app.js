@@ -6,7 +6,7 @@ import {
   DEFAULT_PIECE_ID,
   formatMeasureRange,
   findExcerptIndexForMeasure,
-} from './pieces.js?v=29';
+} from './pieces.js?v=30';
 import { KernScore } from './kernSlicer.js';
 import { MetronomeEngine } from './metronome.js';
 import { PracticeStore } from './storage.js?v=4';
@@ -803,13 +803,23 @@ function renderPracticeMeta() {
   el.nextBtn.disabled = ui.exIdx >= list.length - 1;
 
   el.activeExcerptTitle.textContent = rangeLabel;
-  el.activeModeChip.textContent = ui.scopeMode === 'combined' ? `${handName} · Fluidity` : handName;
+  const handSwitch = document.getElementById('practiceHandSwitch');
 
   if (ui.scopeMode === 'combined') {
+    if (handSwitch) handSwitch.hidden = true;
+    el.activeModeChip.hidden = false;
+    el.activeModeChip.textContent = `${handName} · Fluidity`;
     el.activeSeamChip.hidden = false;
     el.activeSeamChip.textContent = `Seam m.${item.seamAfter} → m.${item.seamBefore}`;
     el.activeExcerptSubtitle.textContent = `${piece.shortLabel} · Combined Consecutive Excerpts · ${ui.exIdx + 1} / ${piece.combinedExcerpts.length}`;
   } else {
+    if (handSwitch) {
+      handSwitch.hidden = false;
+      handSwitch.querySelectorAll('.phs-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.hand === ui.handMode);
+      });
+    }
+    el.activeModeChip.hidden = true;
     el.activeSeamChip.hidden = true;
     el.activeExcerptSubtitle.textContent = `${piece.shortLabel} · ${item.label} · ${ui.exIdx + 1} / ${piece.singleExcerpts.length}`;
   }
@@ -970,6 +980,19 @@ function bindEvents() {
   // Practice navigation
   el.practiceBackBtn.addEventListener('click', () => navigateTo('selector'));
   el.practiceMindmapBtn.addEventListener('click', () => navigateTo('mindmap'));
+
+  const handSwitch = document.getElementById('practiceHandSwitch');
+  if (handSwitch) {
+    handSwitch.addEventListener('click', (e) => {
+      const btn = e.target.closest('.phs-btn');
+      if (!btn || ui.scopeMode === 'combined') return;
+      const nextHand = btn.dataset.hand;
+      if (!nextHand || nextHand === ui.handMode) return;
+      ui.handMode = nextHand;
+      renderPracticeMeta();
+      renderScore();
+    });
+  }
 
   el.prevBtn.addEventListener('click', () => {
     if (ui.exIdx > 0) {
