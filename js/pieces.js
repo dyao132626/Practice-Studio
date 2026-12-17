@@ -256,7 +256,7 @@ export const PIECES = {
     scoreTempo: 69,
     totalMeasures: 74,
     renderMode: 'kern',
-    kernPath: 'data/pas_de_deux.krn?v=2',
+    kernPath: 'data/pas_de_deux.krn?v=3',
     excerptUnitLabel: '1-Bar Excerpts',
     branchTitleLeft: 'SINGLE EXCERPTS · 1-BAR PHRASES',
     sections: [
