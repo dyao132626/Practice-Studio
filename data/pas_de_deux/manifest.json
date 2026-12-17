@@ -1,0 +1,522 @@
+{
+  "measures" : [
+    {
+      "file" : "m01.png",
+      "measure" : 1,
+      "splitY" : 0.59299999999999997,
+      "width" : 735,
+      "height" : 321
+    },
+    {
+      "height" : 321,
+      "file" : "m02.png",
+      "splitY" : 0.59299999999999997,
+      "measure" : 2,
+      "width" : 769
+    },
+    {
+      "file" : "m03.png",
+      "width" : 746,
+      "measure" : 3,
+      "height" : 344,
+      "splitY" : 0.61799999999999999
+    },
+    {
+      "file" : "m04.png",
+      "height" : 344,
+      "width" : 801,
+      "measure" : 4,
+      "splitY" : 0.61799999999999999
+    },
+    {
+      "splitY" : 0.58599999999999997,
+      "file" : "m05.png",
+      "measure" : 5,
+      "width" : 780,
+      "height" : 353
+    },
+    {
+      "file" : "m06.png",
+      "splitY" : 0.58599999999999997,
+      "width" : 767,
+      "measure" : 6,
+      "height" : 353
+    },
+    {
+      "measure" : 7,
+      "height" : 342,
+      "file" : "m07.png",
+      "width" : 752,
+      "splitY" : 0.58299999999999996
+    },
+    {
+      "file" : "m08.png",
+      "splitY" : 0.58299999999999996,
+      "height" : 342,
+      "measure" : 8,
+      "width" : 796
+    },
+    {
+      "file" : "m09.png",
+      "width" : 780,
+      "measure" : 9,
+      "height" : 360,
+      "splitY" : 0.56000000000000005
+    },
+    {
+      "file" : "m10.png",
+      "measure" : 10,
+      "width" : 768,
+      "splitY" : 0.56000000000000005,
+      "height" : 360
+    },
+    {
+      "measure" : 11,
+      "file" : "m11.png",
+      "height" : 361,
+      "width" : 743,
+      "splitY" : 0.56200000000000006
+    },
+    {
+      "measure" : 12,
+      "file" : "m12.png",
+      "splitY" : 0.56200000000000006,
+      "height" : 361,
+      "width" : 805
+    },
+    {
+      "file" : "m13.png",
+      "width" : 775,
+      "measure" : 13,
+      "height" : 379,
+      "splitY" : 0.60099999999999998
+    },
+    {
+      "splitY" : 0.60099999999999998,
+      "file" : "m14.png",
+      "width" : 774,
+      "measure" : 14,
+      "height" : 379
+    },
+    {
+      "splitY" : 0.624,
+      "width" : 762,
+      "height" : 360,
+      "file" : "m15.png",
+      "measure" : 15
+    },
+    {
+      "file" : "m16.png",
+      "measure" : 16,
+      "width" : 785,
+      "height" : 360,
+      "splitY" : 0.624
+    },
+    {
+      "measure" : 17,
+      "file" : "m17.png",
+      "splitY" : 0.58499999999999996,
+      "height" : 366,
+      "width" : 753
+    },
+    {
+      "file" : "m18.png",
+      "height" : 366,
+      "width" : 792,
+      "splitY" : 0.58499999999999996,
+      "measure" : 18
+    },
+    {
+      "file" : "m19.png",
+      "width" : 775,
+      "measure" : 19,
+      "splitY" : 0.60699999999999998,
+      "height" : 372
+    },
+    {
+      "measure" : 20,
+      "splitY" : 0.60699999999999998,
+      "width" : 774,
+      "height" : 372,
+      "file" : "m20.png"
+    },
+    {
+      "measure" : 21,
+      "file" : "m21.png",
+      "height" : 352,
+      "splitY" : 0.54100000000000004,
+      "width" : 755
+    },
+    {
+      "measure" : 22,
+      "width" : 796,
+      "height" : 352,
+      "splitY" : 0.54100000000000004,
+      "file" : "m22.png"
+    },
+    {
+      "measure" : 23,
+      "height" : 324,
+      "file" : "m23.png",
+      "width" : 759,
+      "splitY" : 0.54500000000000004
+    },
+    {
+      "width" : 790,
+      "file" : "m24.png",
+      "splitY" : 0.54500000000000004,
+      "measure" : 24,
+      "height" : 324
+    },
+    {
+      "file" : "m25.png",
+      "width" : 803,
+      "splitY" : 0.58999999999999997,
+      "measure" : 25,
+      "height" : 295
+    },
+    {
+      "height" : 295,
+      "splitY" : 0.58999999999999997,
+      "measure" : 26,
+      "width" : 743,
+      "file" : "m26.png"
+    },
+    {
+      "measure" : 27,
+      "file" : "m27.png",
+      "splitY" : 0.55600000000000005,
+      "width" : 713,
+      "height" : 280
+    },
+    {
+      "measure" : 28,
+      "width" : 831,
+      "splitY" : 0.55600000000000005,
+      "file" : "m28.png",
+      "height" : 280
+    },
+    {
+      "splitY" : 0.52400000000000002,
+      "file" : "m29.png",
+      "height" : 340,
+      "measure" : 29,
+      "width" : 870
+    },
+    {
+      "measure" : 30,
+      "height" : 340,
+      "splitY" : 0.52400000000000002,
+      "file" : "m30.png",
+      "width" : 674
+    },
+    {
+      "splitY" : 0.48899999999999999,
+      "file" : "m31.png",
+      "width" : 728,
+      "height" : 328,
+      "measure" : 31
+    },
+    {
+      "splitY" : 0.48899999999999999,
+      "file" : "m32.png",
+      "width" : 816,
+      "measure" : 32,
+      "height" : 328
+    },
+    {
+      "measure" : 33,
+      "width" : 876,
+      "height" : 368,
+      "splitY" : 0.54700000000000004,
+      "file" : "m33.png"
+    },
+    {
+      "file" : "m34.png",
+      "measure" : 34,
+      "width" : 660,
+      "height" : 368,
+      "splitY" : 0.54700000000000004
+    },
+    {
+      "splitY" : 0.61199999999999999,
+      "width" : 862,
+      "measure" : 35,
+      "height" : 362,
+      "file" : "m35.png"
+    },
+    {
+      "height" : 362,
+      "measure" : 36,
+      "splitY" : 0.61199999999999999,
+      "file" : "m36.png",
+      "width" : 673
+    },
+    {
+      "file" : "m37.png",
+      "width" : 803,
+      "height" : 365,
+      "measure" : 37,
+      "splitY" : 0.64800000000000002
+    },
+    {
+      "measure" : 38,
+      "height" : 365,
+      "file" : "m38.png",
+      "width" : 736,
+      "splitY" : 0.64800000000000002
+    },
+    {
+      "file" : "m39.png",
+      "splitY" : 0.625,
+      "width" : 638,
+      "height" : 371,
+      "measure" : 39
+    },
+    {
+      "measure" : 40,
+      "width" : 586,
+      "height" : 371,
+      "splitY" : 0.625,
+      "file" : "m40.png"
+    },
+    {
+      "height" : 371,
+      "file" : "m41.png",
+      "splitY" : 0.625,
+      "measure" : 41,
+      "width" : 497
+    },
+    {
+      "splitY" : 0.59599999999999997,
+      "measure" : 42,
+      "file" : "m42.png",
+      "height" : 367,
+      "width" : 548
+    },
+    {
+      "measure" : 43,
+      "width" : 552,
+      "height" : 367,
+      "splitY" : 0.59599999999999997,
+      "file" : "m43.png"
+    },
+    {
+      "measure" : 44,
+      "file" : "m44.png",
+      "width" : 619,
+      "height" : 367,
+      "splitY" : 0.59599999999999997
+    },
+    {
+      "measure" : 45,
+      "width" : 638,
+      "splitY" : 0.54600000000000004,
+      "file" : "m45.png",
+      "height" : 360
+    },
+    {
+      "file" : "m46.png",
+      "width" : 906,
+      "splitY" : 0.54600000000000004,
+      "measure" : 46,
+      "height" : 360
+    },
+    {
+      "file" : "m47.png",
+      "splitY" : 0.60999999999999999,
+      "measure" : 47,
+      "width" : 528,
+      "height" : 355
+    },
+    {
+      "width" : 635,
+      "measure" : 48,
+      "height" : 355,
+      "splitY" : 0.60999999999999999,
+      "file" : "m48.png"
+    },
+    {
+      "width" : 562,
+      "height" : 355,
+      "splitY" : 0.60999999999999999,
+      "measure" : 49,
+      "file" : "m49.png"
+    },
+    {
+      "file" : "m50.png",
+      "measure" : 50,
+      "width" : 528,
+      "splitY" : 0.61699999999999999,
+      "height" : 376
+    },
+    {
+      "height" : 376,
+      "file" : "m51.png",
+      "splitY" : 0.61699999999999999,
+      "measure" : 51,
+      "width" : 435
+    },
+    {
+      "measure" : 52,
+      "file" : "m52.png",
+      "height" : 376,
+      "splitY" : 0.61699999999999999,
+      "width" : 757
+    },
+    {
+      "width" : 715,
+      "height" : 362,
+      "splitY" : 0.61599999999999999,
+      "file" : "m53.png",
+      "measure" : 53
+    },
+    {
+      "height" : 362,
+      "file" : "m54.png",
+      "splitY" : 0.61599999999999999,
+      "measure" : 54,
+      "width" : 834
+    },
+    {
+      "file" : "m55.png",
+      "measure" : 55,
+      "height" : 370,
+      "width" : 592,
+      "splitY" : 0.63700000000000001
+    },
+    {
+      "width" : 543,
+      "file" : "m56.png",
+      "height" : 370,
+      "splitY" : 0.63700000000000001,
+      "measure" : 56
+    },
+    {
+      "file" : "m57.png",
+      "splitY" : 0.63700000000000001,
+      "height" : 370,
+      "width" : 592,
+      "measure" : 57
+    },
+    {
+      "measure" : 58,
+      "file" : "m58.png",
+      "width" : 535,
+      "splitY" : 0.56499999999999995,
+      "height" : 326
+    },
+    {
+      "height" : 326,
+      "measure" : 59,
+      "splitY" : 0.56499999999999995,
+      "file" : "m59.png",
+      "width" : 462
+    },
+    {
+      "measure" : 60,
+      "file" : "m60.png",
+      "height" : 326,
+      "splitY" : 0.56499999999999995,
+      "width" : 447
+    },
+    {
+      "measure" : 61,
+      "width" : 467,
+      "file" : "m61.png",
+      "splitY" : 0.56499999999999995,
+      "height" : 326
+    },
+    {
+      "width" : 457,
+      "height" : 308,
+      "file" : "m62.png",
+      "measure" : 62,
+      "splitY" : 0.56699999999999995
+    },
+    {
+      "width" : 456,
+      "height" : 308,
+      "splitY" : 0.56699999999999995,
+      "file" : "m63.png",
+      "measure" : 63
+    },
+    {
+      "height" : 308,
+      "file" : "m64.png",
+      "width" : 483,
+      "splitY" : 0.56699999999999995,
+      "measure" : 64
+    },
+    {
+      "file" : "m65.png",
+      "height" : 308,
+      "splitY" : 0.56699999999999995,
+      "measure" : 65,
+      "width" : 510
+    },
+    {
+      "splitY" : 0.54300000000000004,
+      "file" : "m66.png",
+      "height" : 368,
+      "measure" : 66,
+      "width" : 686
+    },
+    {
+      "measure" : 67,
+      "width" : 866,
+      "splitY" : 0.54300000000000004,
+      "file" : "m67.png",
+      "height" : 368
+    },
+    {
+      "splitY" : 0.54300000000000004,
+      "width" : 764,
+      "measure" : 68,
+      "height" : 290,
+      "file" : "m68.png"
+    },
+    {
+      "file" : "m69.png",
+      "width" : 784,
+      "measure" : 69,
+      "height" : 290,
+      "splitY" : 0.54300000000000004
+    },
+    {
+      "measure" : 70,
+      "width" : 776,
+      "file" : "m70.png",
+      "height" : 308,
+      "splitY" : 0.56699999999999995
+    },
+    {
+      "file" : "m71.png",
+      "width" : 772,
+      "height" : 308,
+      "splitY" : 0.56699999999999995,
+      "measure" : 71
+    },
+    {
+      "file" : "m72.png",
+      "height" : 306,
+      "splitY" : 0.55300000000000005,
+      "width" : 759,
+      "measure" : 72
+    },
+    {
+      "splitY" : 0.55300000000000005,
+      "width" : 439,
+      "measure" : 73,
+      "file" : "m73.png",
+      "height" : 306
+    },
+    {
+      "width" : 453,
+      "height" : 306,
+      "file" : "m74.png",
+      "measure" : 74,
+      "splitY" : 0.55300000000000005
+    }
+  ]
+}

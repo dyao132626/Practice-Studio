@@ -255,8 +255,8 @@ export const PIECES = {
     tempoMarking: 'Andante maestoso',
     scoreTempo: 69,
     totalMeasures: 74,
-    renderMode: 'kern',
-    kernPath: 'data/pas_de_deux.krn?v=3',
+    renderMode: 'image',
+    imageBasePath: 'data/pas_de_deux',
     excerptUnitLabel: '1-Bar Excerpts',
     branchTitleLeft: 'SINGLE EXCERPTS · 1-BAR PHRASES',
     sections: [

@@ -6,7 +6,7 @@ import {
   DEFAULT_PIECE_ID,
   formatMeasureRange,
   findExcerptIndexForMeasure,
-} from './pieces.js?v=32';
+} from './pieces.js?v=33';
 import { KernScore } from './kernSlicer.js';
 import { MetronomeEngine } from './metronome.js';
 import { PracticeStore } from './storage.js?v=4';
