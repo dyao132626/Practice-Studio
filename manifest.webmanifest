@@ -1,0 +1,22 @@
+{
+  "name": "Armonía · Piano Practice Studio",
+  "short_name": "Armonía",
+  "description": "Practice piano repertoire one bar at a time with isolated hands, fluidity seams, and tempo mastery tracking.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

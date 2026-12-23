@@ -1057,6 +1057,12 @@ function bindEvents() {
 
   // Cloud Sync UI
   const updateCloudPill = (status, errMsg = '') => {
+    if (!navigator.onLine) {
+      el.cloudDot.className = 'cloud-dot idle';
+      el.cloudStatusText.textContent = 'Offline · Saved Locally';
+      el.cloudSyncBtn.title = 'Working offline. Your progress is saved locally and will sync when you reconnect.';
+      return;
+    }
     el.cloudDot.className = `cloud-dot ${status}`;
     if (status === 'synced') el.cloudStatusText.textContent = 'Cloud Synced';
     else if (status === 'syncing') el.cloudStatusText.textContent = 'Syncing…';
@@ -1068,6 +1074,20 @@ function bindEvents() {
 
   store.cloud.onStatusChange(updateCloudPill);
   updateCloudPill(store.cloud.status);
+
+  window.addEventListener('offline', () => {
+    updateCloudPill(store.cloud.status);
+    showToast('Offline mode · Progress saves locally');
+  });
+
+  window.addEventListener('online', () => {
+    updateCloudPill(store.cloud.status);
+    if (store.cloud.isConfigured()) {
+      store.syncFromCloud()
+        .then(() => showToast('Back online · Progress synced'))
+        .catch(() => {});
+    }
+  });
 
   el.cloudSyncBtn.addEventListener('click', () => {
     el.cloudUrlInput.value = store.cloud.config.supabaseUrl || '';
@@ -1167,8 +1187,20 @@ async function boot() {
   initHomeAnimations();
   renderMindMap();
 
-  if (store.cloud.isConfigured()) {
+  if (store.cloud.isConfigured() && navigator.onLine) {
     store.syncFromCloud().catch((err) => console.warn('Initial cloud sync failed:', err));
+  }
+
+  // Register offline Service Worker (PWA)
+  if (
+    'serviceWorker' in navigator &&
+    (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')
+  ) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch((err) => {
+        console.warn('Service worker registration failed:', err);
+      });
+    });
   }
 
   try {
