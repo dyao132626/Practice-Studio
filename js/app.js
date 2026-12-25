@@ -7,7 +7,7 @@ import {
   formatMeasureRange,
   findExcerptIndexForMeasure,
 } from './pieces.js?v=34';
-import { KernScore } from './kernSlicer.js';
+import { KernScore } from './kernSlicer.js?v=2';
 import { MeiScore } from './meiSlicer.js?v=1';
 import { MetronomeEngine } from './metronome.js?v=2';
 import { PracticeStore } from './storage.js?v=4';

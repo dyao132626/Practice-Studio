@@ -1,6 +1,7 @@
 // Generic Humdrum **kern parser & slicer for Chopin Études (4-spine and 5-spine NIFC editions)
 // Automatically detects spine roles (LH kern, optional LH fing, RH kern, RH fing, dynam),
-// tracks clef & 8va state across measures, and supports Both Hands, RH Only, and LH Only modes.
+// tracks clef, 8va, AND open spine-split (*^ / *v) state across measure boundaries,
+// and supports Both Hands, RH Only, and LH Only modes.
 
 export class KernScore {
   constructor(rawText) {
@@ -15,7 +16,7 @@ export class KernScore {
       metSign: '*met(c)',
     };
     this.baseSpines = []; // array of role names: 'lh', 'lhfing', 'rh', 'rhfing', 'dynam'
-    this.measures = new Map(); // measureNum -> { lines, startLhClef, startRhClef, start8va }
+    this.measures = new Map(); // measureNum -> { lines, startLhClef, startRhClef, start8va, startRoles }
     this.rdfLines = [];
     this._parse(rawText);
   }
@@ -31,6 +32,7 @@ export class KernScore {
     let mStartLhClef = lhClef;
     let mStartRhClef = rhClef;
     let mStart8va = in8va;
+    let mStartRoles = [];
 
     // Active column roles (dynamically updated on *^ and *v)
     let activeRoles = [];
@@ -42,7 +44,6 @@ export class KernScore {
       }
       if (line.startsWith('**')) {
         const toks = line.split('\t');
-        // Map exclusive interpretations to logical roles
         let kernCount = 0;
         this.baseSpines = toks.map((t) => {
           if (t === '**kern') {
@@ -86,12 +87,14 @@ export class KernScore {
             startLhClef: mStartLhClef,
             startRhClef: mStartRhClef,
             start8va: mStart8va,
+            startRoles: mStartRoles,
           });
         }
         currentMeasure = parseInt(barMatch[1], 10);
         mStartLhClef = lhClef;
         mStartRhClef = rhClef;
         mStart8va = in8va;
+        mStartRoles = [...activeRoles];
         currentLines = [line];
         continue;
       }
@@ -103,6 +106,7 @@ export class KernScore {
             startLhClef: mStartLhClef,
             startRhClef: mStartRhClef,
             start8va: mStart8va,
+            startRoles: mStartRoles,
           });
           currentMeasure = null;
           currentLines = [];
@@ -113,7 +117,6 @@ export class KernScore {
       if (currentMeasure !== null) {
         if (line.startsWith('*') && !line.startsWith('**')) {
           const cols = line.split('\t');
-          // Track clef & 8va by column role
           for (let i = 0; i < cols.length && i < activeRoles.length; i++) {
             const role = activeRoles[i];
             const tok = cols[i];
@@ -122,7 +125,6 @@ export class KernScore {
             if (role === 'rh' && tok === '*8va') in8va = true;
             if (role === 'rh' && tok === '*X8va') in8va = false;
           }
-          // Update activeRoles on *^ or *v
           activeRoles = this._updateRoles(activeRoles, cols);
         }
         currentLines.push(line);
@@ -157,6 +159,62 @@ export class KernScore {
     return line;
   }
 
+  // Compute expected output roles for a given source roles array in grand-staff mode
+  _toGrandOutRoles(srcRoles, rhOnly) {
+    if (!rhOnly) return [...srcRoles];
+    // Collapse all 'lh' spines into a single leading 'lh' spine
+    return ['lh', ...srcRoles.filter((r) => r !== 'lh')];
+  }
+
+  // Emit *^ split lines until curRoles has the same per-role counts as targetRoles
+  _emitSplitsToMatch(out, curRoles, targetRoles) {
+    const countRole = (arr, r) => arr.filter((x) => x === r).length;
+    let cur = [...curRoles];
+    let guard = 0;
+    while (cur.length < targetRoles.length && guard++ < 8) {
+      const manip = cur.map((r) => '*');
+      let didSplit = false;
+      const seen = new Set();
+      for (let i = 0; i < cur.length; i++) {
+        const r = cur[i];
+        if (seen.has(r)) continue;
+        seen.add(r);
+        if (countRole(cur, r) < countRole(targetRoles, r)) {
+          manip[i] = '*^';
+          didSplit = true;
+        }
+      }
+      if (!didSplit) break;
+      out.push(manip.join('\t'));
+      cur = this._updateRoles(cur, manip);
+    }
+    return cur;
+  }
+
+  // Emit *v merge lines until curRoles collapses back to 1 column per base role
+  _emitMergesToBase(out, curRoles, baseRoles) {
+    let cur = [...curRoles];
+    let guard = 0;
+    while (cur.length > baseRoles.length && guard++ < 8) {
+      const manip = cur.map(() => '*');
+      let didMerge = false;
+      let i = 0;
+      while (i < cur.length) {
+        let j = i + 1;
+        while (j < cur.length && cur[j] === cur[i]) j++;
+        if (j - i > 1) {
+          for (let k = i; k < j; k++) manip[k] = '*v';
+          didMerge = true;
+        }
+        i = j;
+      }
+      if (!didMerge) break;
+      out.push(manip.join('\t'));
+      cur = this._updateRoles(cur, manip);
+    }
+    return cur;
+  }
+
   slice(start, end, handMode = 'both') {
     if (handMode === 'lh') return this._sliceLeftHand(start, end);
     return this._sliceGrandStaff(start, end, handMode === 'rh');
@@ -186,6 +244,12 @@ export class KernScore {
     const startRhClef = firstM ? firstM.startRhClef : '*clefG2';
     const out = this._buildBaseHeader(startLhClef, startRhClef, start === 1);
 
+    let outRoles = [...this.baseSpines];
+    if (firstM && firstM.startRoles) {
+      const targetStartOut = this._toGrandOutRoles(firstM.startRoles, rhOnly);
+      outRoles = this._emitSplitsToMatch(out, outRoles, targetStartOut);
+    }
+
     let active8va = false;
     let activePed = false;
 
@@ -193,7 +257,7 @@ export class KernScore {
       const mData = this.measures.get(m);
       if (!mData) continue;
 
-      let roles = [...this.baseSpines];
+      let roles = mData.startRoles ? [...mData.startRoles] : [...this.baseSpines];
       let firstDataInMeasure = true;
 
       for (const raw0 of mData.lines) {
@@ -203,9 +267,9 @@ export class KernScore {
         const cols = rawLine.split('\t');
 
         if (rawLine.startsWith('=')) {
-          out.push(this.baseSpines.map(() => `=${m}`).join('\t'));
+          out.push(outRoles.map(() => `=${m}`).join('\t'));
           if (m === start && firstM && firstM.start8va && !active8va) {
-            out.push(this.baseSpines.map((r) => (r === 'rh' ? '*8va' : '*')).join('\t'));
+            out.push(outRoles.map((r) => (r === 'rh' ? '*8va' : '*')).join('\t'));
             active8va = true;
           }
           continue;
@@ -216,7 +280,6 @@ export class KernScore {
           if (hasManip) {
             const nextRoles = this._updateRoles(roles, cols);
             if (rhOnly) {
-              // Keep non-LH manipulators; collapse LH columns into a single LH spine
               const nonLhManip = cols.some((c, idx) => roles[idx] !== 'lh' && (c === '*^' || c === '*v'));
               if (nonLhManip) {
                 const filtered = ['*'];
@@ -225,10 +288,12 @@ export class KernScore {
                   filtered.push(cols[i]);
                 }
                 out.push(filtered.join('\t'));
+                outRoles = this._updateRoles(outRoles, filtered);
               }
               roles = nextRoles;
             } else {
               roles = nextRoles;
+              outRoles = this._updateRoles(outRoles, cols);
               out.push(rawLine);
             }
             continue;
@@ -257,7 +322,6 @@ export class KernScore {
           if (outCols.every((c) => c === '*')) skipLine = true;
           if (!skipLine) {
             if (rhOnly) {
-              // Keep LH clef changes on col 0 so cross-staff RH notes stay in the right clef
               let lhClefTok = '*';
               const rest = [];
               for (let i = 0; i < outCols.length && i < roles.length; i++) {
@@ -322,15 +386,18 @@ export class KernScore {
       }
     }
 
+    // Close any open spine splits cleanly before ending the excerpt
+    outRoles = this._emitMergesToBase(out, outRoles, this.baseSpines);
+
     if (active8va) {
-      out.push(this.baseSpines.map((r) => (r === 'rh' ? '*X8va' : '*')).join('\t'));
+      out.push(outRoles.map((r) => (r === 'rh' ? '*X8va' : '*')).join('\t'));
     }
     if (activePed) {
-      out.push(this.baseSpines.map((r) => (r === 'lh' ? '*Xped' : '*')).join('\t'));
+      out.push(outRoles.map((r) => (r === 'lh' ? '*Xped' : '*')).join('\t'));
     }
 
-    out.push(this.baseSpines.map(() => '==').join('\t'));
-    out.push(this.baseSpines.map(() => '*-').join('\t'));
+    out.push(outRoles.map(() => '==').join('\t'));
+    out.push(outRoles.map(() => '*-').join('\t'));
     for (const r of this.rdfLines) out.push(r);
     return out.join('\n');
   }
@@ -355,13 +422,23 @@ export class KernScore {
       out.push(lhBase.map((r) => (r === 'lh' ? `*MM${this.meta.tempo}` : '*')).join('\t'));
     }
 
+    let outRoles = [...lhBase];
+    if (firstM && firstM.startRoles) {
+      const lhCount = firstM.startRoles.filter((r) => r === 'lh').length;
+      const targetStart = [
+        ...Array(Math.max(1, lhCount)).fill('lh'),
+        ...(hasLhFing ? ['lhfing', 'dynam'] : ['dynam']),
+      ];
+      outRoles = this._emitSplitsToMatch(out, outRoles, targetStart);
+    }
+
     let activePed = false;
 
     for (let m = start; m <= end; m++) {
       const mData = this.measures.get(m);
       if (!mData) continue;
 
-      let roles = [...this.baseSpines];
+      let roles = mData.startRoles ? [...mData.startRoles] : [...this.baseSpines];
       let firstDataInMeasure = true;
 
       for (const raw0 of mData.lines) {
@@ -371,7 +448,7 @@ export class KernScore {
         const cols = rawLine.split('\t');
 
         if (rawLine.startsWith('=')) {
-          out.push(lhBase.map(() => `=${m}`).join('\t'));
+          out.push(outRoles.map(() => `=${m}`).join('\t'));
           continue;
         }
 
@@ -382,7 +459,9 @@ export class KernScore {
             if (lhHasManip) {
               const lhParts = cols.filter((_, i) => roles[i] === 'lh');
               const pad = hasLhFing ? ['*', '*'] : ['*'];
-              out.push([...lhParts, ...pad].join('\t'));
+              const manipRow = [...lhParts, ...pad];
+              out.push(manipRow.join('\t'));
+              outRoles = this._updateRoles(outRoles, manipRow);
             }
             roles = this._updateRoles(roles, cols);
             continue;
@@ -433,12 +512,15 @@ export class KernScore {
       }
     }
 
+    // Close any open LH spine splits before ending the excerpt
+    outRoles = this._emitMergesToBase(out, outRoles, lhBase);
+
     if (activePed) {
-      out.push(lhBase.map((r) => (r === 'lh' ? '*Xped' : '*')).join('\t'));
+      out.push(outRoles.map((r) => (r === 'lh' ? '*Xped' : '*')).join('\t'));
     }
 
-    out.push(lhBase.map(() => '==').join('\t'));
-    out.push(lhBase.map(() => '*-').join('\t'));
+    out.push(outRoles.map(() => '==').join('\t'));
+    out.push(outRoles.map(() => '*-').join('\t'));
     for (const r of this.rdfLines) out.push(r);
     return out.join('\n');
   }
