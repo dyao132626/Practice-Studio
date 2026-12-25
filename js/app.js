@@ -6,8 +6,9 @@ import {
   DEFAULT_PIECE_ID,
   formatMeasureRange,
   findExcerptIndexForMeasure,
-} from './pieces.js?v=33';
+} from './pieces.js?v=34';
 import { KernScore } from './kernSlicer.js';
+import { MeiScore } from './meiSlicer.js?v=1';
 import { MetronomeEngine } from './metronome.js';
 import { PracticeStore } from './storage.js?v=4';
 
@@ -21,6 +22,7 @@ const ui = {
   sortWeakest: false,
   vrvToolkit: null,
   kernCache: new Map(), // pieceId -> KernScore
+  meiCache: new Map(),  // pieceId -> MeiScore
   manifestCache: new Map(), // pieceId -> Map(measureNum -> {file, width, height, splitY})
 };
 
@@ -179,11 +181,22 @@ function getLevelClass(bpm, goal) {
 async function ensureKernLoaded(pieceId) {
   if (ui.kernCache.has(pieceId)) return ui.kernCache.get(pieceId);
   const piece = PIECES[pieceId];
-  if (piece.renderMode === 'image') return null;
+  if (piece.renderMode !== 'kern') return null;
   const resp = await fetch(piece.kernPath);
   if (!resp.ok) throw new Error(`Failed to load ${piece.kernPath} (${resp.status})`);
   const score = new KernScore(await resp.text());
   ui.kernCache.set(pieceId, score);
+  return score;
+}
+
+async function ensureMeiLoaded(pieceId) {
+  if (ui.meiCache.has(pieceId)) return ui.meiCache.get(pieceId);
+  const piece = PIECES[pieceId];
+  if (piece.renderMode !== 'mei') return null;
+  const resp = await fetch(piece.meiPath);
+  if (!resp.ok) throw new Error(`Failed to load ${piece.meiPath} (${resp.status})`);
+  const score = new MeiScore(await resp.text());
+  ui.meiCache.set(pieceId, score);
   return score;
 }
 
@@ -225,6 +238,8 @@ async function selectPiece(pieceId) {
   // Preload score asset in background
   if (piece.renderMode === 'image') {
     ensureManifestLoaded(pieceId).catch((err) => console.error(err));
+  } else if (piece.renderMode === 'mei') {
+    ensureMeiLoaded(pieceId).catch((err) => console.error(err));
   } else {
     ensureKernLoaded(pieceId).catch((err) => console.error(err));
   }
@@ -359,8 +374,14 @@ async function renderScore() {
   el.scoreLoading.innerHTML = '<div class="spinner"></div><span>Engraving sheet music…</span>';
 
   try {
-    const kernScore = await ensureKernLoaded(piece.id);
-    const kernText = kernScore.slice(item.start, item.end, ui.handMode);
+    let scoreData = '';
+    if (piece.renderMode === 'mei') {
+      const meiScore = await ensureMeiLoaded(piece.id);
+      scoreData = meiScore.slice(item.start, item.end, ui.handMode);
+    } else {
+      const kernScore = await ensureKernLoaded(piece.id);
+      scoreData = kernScore.slice(item.start, item.end, ui.handMode);
+    }
 
     const stageW = Math.max(720, (el.scoreStage.clientWidth || 1200) - 48);
     const measureCount = item.end - item.start + 1;
@@ -368,7 +389,7 @@ async function renderScore() {
     const pageWidth = Math.round((stageW * 100) / scale);
 
     ui.vrvToolkit.setOptions({
-      inputFrom: 'auto',
+      inputFrom: piece.renderMode === 'mei' ? 'mei' : 'auto',
       pageWidth,
       pageHeight: 2400,
       pageMarginTop: 28,
@@ -387,7 +408,7 @@ async function renderScore() {
       barLineWidth: 0.28,
     });
 
-    const loaded = ui.vrvToolkit.loadData(kernText);
+    const loaded = ui.vrvToolkit.loadData(scoreData);
     const svg = ui.vrvToolkit.renderToSVG(1);
     if (!loaded || !svg || !svg.includes('<svg')) {
       const log = typeof ui.vrvToolkit.getLog === 'function' ? ui.vrvToolkit.getLog() : '';
@@ -413,9 +434,11 @@ function renderHomeStats() {
   const s25 = new PracticeStore(PIECES['chopin-op25-no11']).getSummary();
   const s10 = new PracticeStore(PIECES['chopin-op10-no1']).getSummary();
   const sPas = new PracticeStore(PIECES['tchaikovsky-pas-de-deux']).getSummary();
+  const sElise = new PracticeStore(PIECES['beethoven-fur-elise']).getSummary();
   const p25 = `${Math.round(s25.totalPct)}%`;
   const p10 = `${Math.round(s10.totalPct)}%`;
   const pPas = `${Math.round(sPas.totalPct)}%`;
+  const pElise = `${Math.round(sElise.totalPct)}%`;
   ['homePctOp25', 'swissPctOp25'].forEach((id) => {
     const node = document.getElementById(id);
     if (node) node.textContent = p25;
@@ -427,6 +450,10 @@ function renderHomeStats() {
   ['homePctPas', 'swissPctPas'].forEach((id) => {
     const node = document.getElementById(id);
     if (node) node.textContent = pPas;
+  });
+  ['homePctElise', 'swissPctElise'].forEach((id) => {
+    const node = document.getElementById(id);
+    if (node) node.textContent = pElise;
   });
 }
 

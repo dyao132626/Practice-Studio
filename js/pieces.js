@@ -194,6 +194,102 @@ function buildPasDeDeuxExcerpts() {
 
 const PAS_DE_DEUX_SINGLE = buildPasDeDeuxExcerpts();
 
+// Beethoven — Bagatelle No. 25 in A Minor, WoO 59 ("Für Elise", Breitkopf & Härtel, 103 measures)
+// Rondo Form (A – B – A′ – C – A″):
+// 2-bar excerpts in lyrical 3/8 Refrain passages; 1-bar excerpts in the 32nd-note Episode B runs
+// and dramatic Episode C chords, triplet arpeggios, and chromatic descent.
+function buildFurEliseExcerpts() {
+  const list = [];
+  const push = (start, end, section, label) => {
+    const idx = list.length;
+    list.push({ id: `ex-${idx + 1}`, index: idx, start, end, section, label });
+  };
+
+  // Refrain A (mm. 1–22, with anacrusis m. 0 included in mm. 1–2)
+  push(1, 2,   'Refrain A', 'Poco moto · opening E–D# motif');
+  push(3, 4,   'Refrain A', 'A minor arpeggio & E major cadence');
+  push(5, 6,   'Refrain A', 'Response to C major harmony');
+  push(7, 8,   'Refrain A', 'Cadence in A minor (1st & 2nd endings)');
+  push(9, 10,  'Refrain A', 'C major contrasting phrase');
+  push(11, 12, 'Refrain A', 'G major to E octave leap');
+  push(13, 14, 'Refrain A', 'Octave echo & chromatic lead-in');
+  push(15, 16, 'Refrain A', 'Main theme return');
+  push(17, 18, 'Refrain A', 'E major turn & A minor answer');
+  push(19, 20, 'Refrain A', 'Second phrase peak');
+  push(21, 22, 'Refrain A', 'Refrain A close (1st & 2nd endings)');
+
+  // Episode B — F Major & 32nd-Note Flourishes (mm. 23–37)
+  push(23, 24, 'Episode B', 'F major lyrical cantabile');
+  push(25, 26, 'Episode B', 'C major gentle suspension');
+  push(27, 28, 'Episode B', 'F major cadence to G7');
+  push(29, 29, 'Episode B', '32nd-note turn into C major');
+  push(30, 30, 'Episode B', 'Rapid 32nd-note arpeggio & G pedal');
+  push(31, 31, 'Episode B', 'High C6 descending 32nd-note cascade');
+  push(32, 32, 'Episode B', 'Second 32nd-note arpeggio surge');
+  push(33, 33, 'Episode B', 'High C6 cascade to F');
+  push(34, 34, 'Episode B', 'Chromatic 16th-note descent');
+  push(35, 37, 'Episode B', 'Retransition · E–D# oscillation');
+
+  // Refrain A′ (mm. 38–58)
+  push(38, 39, 'Refrain A′', 'Main theme return in A minor');
+  push(40, 41, 'Refrain A′', 'E major turn');
+  push(42, 43, 'Refrain A′', 'Second phrase continuation');
+  push(44, 45, 'Refrain A′', 'A minor cadence to C major');
+  push(46, 47, 'Refrain A′', 'C major middle phrase');
+  push(48, 49, 'Refrain A′', 'G major to E octave leap');
+  push(50, 51, 'Refrain A′', 'Octave echo & E–D# lead-in');
+  push(52, 53, 'Refrain A′', 'Theme restatement');
+  push(54, 55, 'Refrain A′', 'A minor arpeggio & response');
+  push(56, 58, 'Refrain A′', 'Closing phrase into Episode C');
+
+  // Episode C — Dramatic A Minor / D Minor & Arpeggio Cadenza (mm. 59–81)
+  const epCLabels = {
+    59: 'Persistent LH A pedal entry',
+    60: 'Diminished harmony over A pedal',
+    61: 'Rising chordal tension',
+    62: 'Dramatic A minor chord peak',
+    63: 'Chromatic resolution over A pedal',
+    64: 'Modulatory turn to D minor',
+    65: 'D minor dark bass pedal',
+    66: 'D minor harmonic surge',
+    67: 'Chromatic dominant build',
+    68: 'Tension peak over bass pedal',
+    69: 'Return to A pedal',
+    70: 'Syncopated upper-register chords',
+    71: 'Descending chordal sequence',
+    72: 'A minor dramatic swell',
+    73: 'Diminished seventh climax',
+    74: 'B-pedal pre-cadential drive',
+    75: 'C major / A minor resolution',
+    76: 'Dominant E7 dramatic pause',
+    77: 'pp ascending A minor triplet arpeggio I',
+    78: 'Ascending A minor triplet arpeggio II',
+    79: 'High A minor arpeggio crest',
+    80: 'Top A5–C6 triplet peak',
+    81: 'Descending chromatic scale into Refrain',
+  };
+  for (let m = 59; m <= 81; m++) {
+    push(m, m, 'Episode C', epCLabels[m] || `Episode C · bar ${m}`);
+  }
+
+  // Refrain A″ (mm. 82–103)
+  push(82, 83,   'Refrain A″', 'Final theme return in A minor');
+  push(84, 85,   'Refrain A″', 'E major turn');
+  push(86, 87,   'Refrain A″', 'Second phrase continuation');
+  push(88, 89,   'Refrain A″', 'A minor cadence to C major');
+  push(90, 91,   'Refrain A″', 'C major middle phrase');
+  push(92, 93,   'Refrain A″', 'G major to E octave leap');
+  push(94, 95,   'Refrain A″', 'Octave echo & chromatic lead-in');
+  push(96, 97,   'Refrain A″', 'Final theme statement');
+  push(98, 99,   'Refrain A″', 'E major turn & quiet answer');
+  push(100, 101, 'Refrain A″', 'Closing phrase descent');
+  push(102, 103, 'Refrain A″', 'Final A minor cadence');
+
+  return list;
+}
+
+const FUR_ELISE_SINGLE = buildFurEliseExcerpts();
+
 export const PIECES = {
   'chopin-op25-no11': {
     id: 'chopin-op25-no11',
@@ -269,6 +365,30 @@ export const PIECES = {
     ],
     singleExcerpts: PAS_DE_DEUX_SINGLE,
     combinedExcerpts: buildCombinedExcerpts(PAS_DE_DEUX_SINGLE),
+  },
+  'beethoven-fur-elise': {
+    id: 'beethoven-fur-elise',
+    storageKey: 'beethoven_fur_elise_practice_v1',
+    shortLabel: 'Für Elise',
+    title: 'Für Elise',
+    subtitle: 'in A Minor · Bagatelle No. 25, WoO 59',
+    composer: 'Ludwig van Beethoven',
+    tempoMarking: 'Poco moto',
+    scoreTempo: 126, // 3/8 eighth-note pulse (♪ = 126, ~42 dotted-quarter bars/min)
+    totalMeasures: 103,
+    renderMode: 'mei',
+    meiPath: 'data/fur_elise.mei',
+    excerptUnitLabel: 'Phrase & 1-Bar Excerpts',
+    branchTitleLeft: 'SINGLE EXCERPTS · PHRASE & 1-BAR DRILLS',
+    sections: [
+      { value: 'Refrain A',  label: 'Refrain A — Poco moto in A Minor (mm. 1–22)' },
+      { value: 'Episode B',  label: 'Episode B — F Major & 32nd-Note Flourishes (mm. 23–37)' },
+      { value: 'Refrain A′', label: 'Refrain A′ — Main Theme Return (mm. 38–58)' },
+      { value: 'Episode C',  label: 'Episode C — Dramatic Pedal, Arpeggios & Chromatic Scale (mm. 59–81)' },
+      { value: 'Refrain A″', label: 'Refrain A″ — Final Return & Cadence (mm. 82–103)' },
+    ],
+    singleExcerpts: FUR_ELISE_SINGLE,
+    combinedExcerpts: buildCombinedExcerpts(FUR_ELISE_SINGLE),
   },
 };
 

@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=31" />
+  <link rel="stylesheet" href="styles.css?v=32" />
   <script src="vendor/verovio-toolkit-wasm.js" defer></script>
 </head>
 <body>
@@ -46,6 +46,7 @@
         <button class="piece-pill" data-open-piece="chopin-op10-no1">Op. 10, No. 1</button>
         <button class="piece-pill" data-open-piece="chopin-op25-no11">Op. 25, No. 11</button>
         <button class="piece-pill" data-open-piece="tchaikovsky-pas-de-deux">Pas de Deux</button>
+        <button class="piece-pill" data-open-piece="beethoven-fur-elise">Für Elise</button>
       </nav>
 
       <div class="topbar-actions">
@@ -120,6 +121,10 @@
             <span class="mp-name">Pas de Deux</span>
             <span class="mp-pct" id="homePctPas">0%</span>
           </button>
+          <button class="monolith-piece-pill" data-open-piece="beethoven-fur-elise">
+            <span class="mp-name">Für Elise</span>
+            <span class="mp-pct" id="homePctElise">0%</span>
+          </button>
         </div>
 
         <div class="monolith-scroll-hint reveal" style="--d:520ms">
@@ -174,6 +179,14 @@
               </div>
               <span class="swiss-row-pct"><span id="swissPctPas">0%</span> →</span>
             </button>
+
+            <button class="swiss-row" data-open-piece="beethoven-fur-elise">
+              <div class="swiss-row-left">
+                <span class="swiss-row-meta">04 · A MINOR · ♪ = 126 · 65 EXCERPTS</span>
+                <span class="swiss-row-title">Für Elise</span>
+              </div>
+              <span class="swiss-row-pct"><span id="swissPctElise">0%</span> →</span>
+            </button>
           </div>
 
           <div class="swiss-weights">
@@ -215,6 +228,7 @@
         <button class="piece-pill" data-piece="chopin-op10-no1">Op. 10, No. 1</button>
         <button class="piece-pill active" data-piece="chopin-op25-no11">Op. 25, No. 11</button>
         <button class="piece-pill" data-piece="tchaikovsky-pas-de-deux">Pas de Deux</button>
+        <button class="piece-pill" data-piece="beethoven-fur-elise">Für Elise</button>
       </nav>
 
       <div class="topbar-actions">
@@ -551,6 +565,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="js/app.js?v=37"></script>
+  <script type="module" src="js/app.js?v=38"></script>
 </body>
 </html>
