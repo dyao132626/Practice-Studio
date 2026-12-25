@@ -2,7 +2,7 @@
 // Pre-caches the entire app shell, local Verovio WASM, Chopin .krn scores,
 // and all 74 Pas de Deux clean-scan PNGs so the app works 100% offline.
 
-const CACHE_NAME = 'armonia-offline-v2';
+const CACHE_NAME = 'armonia-offline-v3';
 
 const CORE_ASSETS = [
   './',
@@ -12,11 +12,11 @@ const CORE_ASSETS = [
   './apple-touch-icon.png',
   './manifest.webmanifest',
   './vendor/verovio-toolkit-wasm.js',
-  './js/app.js?v=38',
+  './js/app.js?v=39',
   './js/pieces.js?v=34',
   './js/kernSlicer.js',
   './js/meiSlicer.js?v=1',
-  './js/metronome.js',
+  './js/metronome.js?v=2',
   './js/storage.js?v=4',
   './js/cloudSync.js?v=4',
   './js/cloudConfig.js?v=4',
